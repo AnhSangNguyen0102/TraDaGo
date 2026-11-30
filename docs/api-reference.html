@@ -99,7 +99,7 @@
 <hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;"/>
 <h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. API Architecture Overview &amp; Authentication Mechanism</h2>
 
-This document provides a detailed specification of the <b style="font-weight: bold; color: #000000;">RESTful API catalog</b> and <b style="font-weight: bold; color: #000000;">WebSocket real-time communication channel</b> for the <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>.
+This document provides a detailed specification of the <b style="font-weight: bold; color: #000000;">RESTful API catalog</b> and <b style="font-weight: bold; color: #000000;">RESTful communication endpoints</b> for the <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>.
 
 All APIs are built on top of the <b style="font-weight: bold; color: #000000;">FastAPI Framework (Python 3.10+)</b> and organized under the <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/routers/</code> and <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/api/</code> directories in the repository.
 
@@ -123,6 +123,8 @@ All APIs are built on top of the <b style="font-weight: bold; color: #000000;">F
 <h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Authentication &amp; User Subsystem APIs (Auth &amp; User Router)</h2>
 
 Source file: <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/routers/auth.py</code></b>
+
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;"><b style="font-weight: bold; color: #000000;">Token Refresh Notice:</b> The application does not expose an automated token refresh endpoint (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/refresh-token</code>). When JWT access tokens expire, clients must re-authenticate via <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/login</code> or <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/google-login</code>.</blockquote>
 <table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
 <thead>
 <tr style="background-color: #f2f2f2; text-align: left;">
@@ -141,7 +143,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">email</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">password</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">full_name</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">message</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Register a new traveler account; automatically sends verification OTP code via email</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Register a new traveler account; dispatches verification OTP code to email</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -149,7 +151,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">email</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">otp_code</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">message</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Verify registration OTP code to activate account for usage</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Verify registration OTP code to activate traveler account</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -157,7 +159,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">email</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">message</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Resend registration verification OTP code to traveler email</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Resend registration verification OTP code to registered email address</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -165,7 +167,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">email</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">password</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">access_token</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">token_type</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Authenticate account credentials, return JWT access token and user role profile</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Authenticate traveler credentials, return JWT access token and user role profile</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -173,7 +175,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">id_token</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">access_token</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">token_type</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Rapid single sign-on authentication via Google OAuth 2.0</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Single sign-on authentication via Google OAuth 2.0 id_token</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -181,7 +183,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer Token</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">message</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Terminate active user session and revoke authorization token</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Terminate active session and revoke authorization token on server</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -205,7 +207,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">reset_token</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">new_password</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">message</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Set a new secure password for the traveler account</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Set a new secure password for the account using reset token</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -229,7 +231,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">current_password</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">new_password</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">message</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Update password for currently authenticated traveler account</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Change password for currently authenticated traveler account</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -243,6 +245,8 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 </table>
 <hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;"/>
 <h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Points of Interest &amp; Recommendation Subsystem APIs (POI &amp; Recommendation Router)</h2>
+
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;"><b style="font-weight: bold; color: #000000;">Location Details Flow:</b> The backend does not provide a single monolithic <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/locations/{location_id}</code> endpoint. Primary location summary objects are provided via list endpoints (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/daily-explore</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/suggestions/cities/{city_id}/locations</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/favorites</code>) and passed into <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationDetailScreen.js</code>, which then fetches auxiliary detail sub-endpoints (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/images</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/external-images</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/rating-summary</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/reviews</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/ambassador</code>) on demand.</blockquote>
 
 Source files: <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/routers/explore.py</code></b>, <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/routers/location_router.py</code></b> &amp; <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/api/locations.py</code></b>
 <table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
@@ -271,7 +275,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">lat</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">lon</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">address</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Reverse geocode GPS coordinates to obtain administrative address</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Reverse geocode GPS coordinates to obtain administrative address string</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -299,27 +303,11 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/{location_id}/reviews</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">page</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">limit</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">reviews</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve traveler ratings and review feedback for a tourist location</td>
-</tr>
-<tr style="background-color: #ffffff;">
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/{location_id}/reviews</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">rating</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">comment</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">review</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Submit a new rating (1-5 stars) and review feedback for a tourist attraction</td>
-</tr>
-<tr style="background-color: #f9f9f9;">
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/favorites</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">favorites</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve traveler personal saved favorites list</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve traveler personal saved favorite destinations list</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PUT</code></b></td>
@@ -336,6 +324,54 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Remove destination from traveler personal favorites list</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/{location_id}/images</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">images</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Fetch media gallery images uploaded for a specific destination</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/{location_id}/external-images</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">images</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Fetch external fallback images from Wikimedia Commons for a destination</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/{location_id}/rating-summary</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">rating_summary</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve aggregate rating summary, average score, and star distribution</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/{location_id}/reviews</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">page</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">limit</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">reviews</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve paginated traveler ratings and review feedback for a tourist location</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/locations/{location_id}/reviews</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">rating</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">comment</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">review</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Submit a new rating (1-5 stars) and review feedback for a tourist attraction</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/locations/{location_id}/ambassador</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Public</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ambassadors</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve designated local ambassadors representing a tourist destination</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -374,6 +410,8 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;"/>
 <h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Trips &amp; Gamification Subsystem APIs (Trip &amp; Gamification Router)</h2>
 
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;"><b style="font-weight: bold; color: #000000;">Active Trips & Hidden Chests Architecture:</b> There is no dedicated <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/trips/active</code> endpoint; the active/ongoing trip is derived on client side by filtering <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/trips/history</code> (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status != COMPLETED &amp;&amp; status != CANCELLED</code>), and full schedule data is fetched via <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/trips/{itinerary_id}</code>. For hidden chests, dynamic GPS 3D spawning and claims are managed via <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/hidden/*</code>, while static gamification lookups use <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/*</code>.</blockquote>
+
 Source files: <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/api/trips.py</code></b>, <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/routers/task_router.py</code></b>, <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gamification.py</code></b>, <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">hidden_quest.py</code></b> &amp; <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">social_quest.py</code></b>
 <table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
 <thead>
@@ -401,7 +439,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve traveler active, completed, and historical travel itineraries</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve all traveler itineraries (active and ongoing trips derived by filtering status != COMPLETED/CANCELLED)</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -409,7 +447,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_detail</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve full itinerary schedule details, stop sequences, and route geometry</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve full itinerary schedule details, stop sequences, and route geometries</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PUT</code></b></td>
@@ -417,7 +455,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mark active trip itinerary as successfully completed</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mark an active trip itinerary as successfully completed</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PUT</code></b></td>
@@ -433,7 +471,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stop_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">latitude</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">longitude</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">checkin_progress</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Submit real-time on-site GPS coordinates to verify geofence radius check-in</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Submit real-time on-site GPS coordinates to verify geofence proximity check-in</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -441,7 +479,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">progress_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">image_file</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submission_result</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Submit location photo for Gemini AI Vision automated validation</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Submit on-site photo for automated Gemini AI Vision landmark validation</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -449,7 +487,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stop_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">completion_status</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Complete stop task and finalize check-in progress rewards</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Finalize stop task completion and grant check-in progress rewards</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -484,20 +522,52 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Unlock bonus treasure chest upon completing all daily quests</td>
 </tr>
 <tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/hidden/ping-location</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">latitude</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">longitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">spawn_result</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Dynamic 3D Chests: Ping GPS coordinates to trigger nearby 3D treasure chest spawns</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/hidden/active</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">active_chests</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Dynamic 3D Chests: Retrieve active spawned 3D treasure chests and hidden quests for user</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/hidden/claim-chest</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">spawn_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">latitude</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">longitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">claim_result</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Dynamic 3D Chests: Unlock and claim a 3D hidden treasure chest verified by GPS coordinates</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/v1/hidden/verify-quest</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">quest_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">proof</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">verify_result</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Dynamic 3D Chests: Verify completion conditions for an interactive hidden quest</td>
+</tr>
+<tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/nearby-treasures/{user_id}</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">lat</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">lng</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">nearby_chests</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Query 3D hidden treasure chests spawned within physical GPS radius</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">treasures</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Static Gamification: Query static treasure locations cataloged near user</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/claim-treasure/{user_id}</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chest_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">lat</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">lng</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">spawn_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">item_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">claim_result</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Unlock and claim rewards from a discovered 3D hidden treasure chest</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Static Gamification: Claim rewards from a static treasure spawn item</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -519,7 +589,7 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/leaderboard</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">limit</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">category</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">limit</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">leaderboard</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Query top-ranking travelers on global EXP leaderboard</td>
 </tr>
@@ -544,6 +614,8 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;"/>
 <h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Social Networking &amp; Real-Time Chat Subsystem APIs (Social &amp; Chat Router)</h2>
 
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;"><b style="font-weight: bold; color: #000000;">Social & Messaging Architecture:</b> The community newsfeed supports posts, photo check-ins, likes, comments, and saved post bookmarks (the legacy itinerary cloning feature is not implemented). Companion matching operates via candidate discovery and direct friend connection requests (no swipe card decks). Chat messaging is handled via REST HTTP endpoints (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/messages</code>); no WebSocket chat server exists.</blockquote>
+
 Source file: <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/routers/community.py</code></b>
 <table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
 <thead>
@@ -563,7 +635,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">page</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">limit</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">posts</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve social feed news posts with pagination, images, and user comments</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve community social feed posts with pagination, images, and comments</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -571,7 +643,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">caption</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">image_url</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Publish a new travel story post with photos and check-in tag</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Publish a new travel story post with photos and optional location tag</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -587,7 +659,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">comments</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve user comments and discussions for a specified post</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve comments and discussions for a specified travel post</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -617,17 +689,17 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/companions</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">city_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travel_style</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">companions</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Discover compatible travel companions based on travel style and destination preferences</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Discover candidate travel companions matching preferences and travel styles</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/friend-request</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">target_user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">friend_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">request_status</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Send a travel companion friend connection request to another traveler</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Send a travel companion connection request to another traveler</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -641,9 +713,9 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/friend-requests/respond</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">request_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">action</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">friendship_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">action</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">result</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Accept or decline incoming companion connection request</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Accept (ACCEPT) or decline (REJECT) incoming companion request</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET</code></b></td>
@@ -659,7 +731,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">target_user_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">messages</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Retrieve direct chat conversation history between two travelers</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">REST Chat: Retrieve direct chat conversation history between two travelers</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST</code></b></td>
@@ -667,7 +739,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">receiver_id</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">content</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">message</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Send real-time direct chat message to a connected travel companion</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">REST Chat: Send a direct chat message to a connected travel companion</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">DELETE</code></b></td>
@@ -675,7 +747,7 @@ Source file: <b style="font-weight: bold; color: #000000;"><code style="backgrou
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bearer User</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">target_user_id</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">result</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Clear chat messaging conversation history with specified companion</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">REST Chat: Delete chat messaging conversation history with specified companion</td>
 </tr>
 </tbody>
 </table>
@@ -984,6 +1056,20 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/ExploreScreen.js</code></td>
 </tr>
 <tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Location Images</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/v1/locations/{location_id}/images</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/location_router.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationsImage</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/LocationDetailScreen.js</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Location Reviews</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/v1/locations/{location_id}/reviews</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/location_router.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationReviews</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/LocationDetailScreen.js</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Recommend Trip</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/suggestions/recommend</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/locations.py</code></td>
@@ -996,6 +1082,20 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/trips.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Itineraries</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ItineraryStops</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/PlanRecommendScreen.js</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Trip History (Active)</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/trips/history</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/trips.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Itineraries</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Travel_trip.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/HistoryScreen.js</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Trip Detail</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/trips/{itinerary_id}</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/trips.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Itineraries</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ItineraryStops</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/TripDetailScreen.js</code></td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">GPS Checkin</b></td>
@@ -1019,76 +1119,83 @@ Source files: <b style="font-weight: bold; color: #000000;"><code style="backgro
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/TaskDetail.js</code></td>
 </tr>
 <tr style="background-color: #ffffff;">
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Hidden Chest 3D</b></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/gamification/claim-treasure/{user_id}</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/gamification.py</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlayerHiddenTasks</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HiddenChests</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/Map/</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">3D Hidden Chest Ping</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/v1/hidden/ping-location</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/hidden_quest.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlayerHiddenTasks</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/hiddenQuestService.js</code></td>
 </tr>
 <tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">3D Hidden Chest Claim</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/v1/hidden/claim-chest</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/hidden_quest.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlayerHiddenTasks</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HiddenChests</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/HiddenQuest/ChestOpeningAnimation.jsx</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Social Newsfeed</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/social/posts</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/community.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialPosts</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PostLikes</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/SocialFeedScreen.jsx</code></td>
 </tr>
-<tr style="background-color: #ffffff;">
+<tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Companion Matching</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/social/companions</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/community.py</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MatchingRequests</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserProfiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Friendships</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/FindCompanionsScreen.jsx</code></td>
 </tr>
-<tr style="background-color: #f9f9f9;">
+<tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Direct Messaging</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/social/messages</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/community.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatMessages</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/ChatScreen.jsx</code></td>
 </tr>
-<tr style="background-color: #ffffff;">
+<tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Redeem Voucher</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/vouchers/{voucher_id}/claim</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/voucher.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Vouchers</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserVouchers</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VoucherModal</code></td>
 </tr>
-<tr style="background-color: #f9f9f9;">
+<tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Support Chatbot</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/support/chat</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/support.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/SupportChatbot/</code></td>
 </tr>
-<tr style="background-color: #ffffff;">
+<tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">CS Ticket</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/support/tickets</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/support.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserFeedbacks</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/UserProfile.js</code></td>
 </tr>
-<tr style="background-color: #f9f9f9;">
+<tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Health Check</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /health</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">main.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UptimeRobot Keep-Alive Service</code></td>
 </tr>
-<tr style="background-color: #ffffff;">
+<tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">B2B Location Submit</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/v1/locations/register</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/location_router.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationSubmissions</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationRegister.js</code></td>
 </tr>
-<tr style="background-color: #f9f9f9;">
+<tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Admin Review POI</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/admin/location-submissions/{submission_id}/approve</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/admin.py</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationSubmissions</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/AdminModerationScreen.jsx</code></td>
 </tr>
-<tr style="background-color: #ffffff;">
+<tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Admin User Ban</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PATCH /api/admin/users/{target_user_id}/status</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/admin.py</code></td>
