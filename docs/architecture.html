@@ -134,8 +134,8 @@ The system is designed with a microservices-ready architecture comprising 5 core
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Social Service</b></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Travel social network, card-swipe companion matching, and real-time WebSocket messaging.</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Newsfeed & Clone Trip, Companion Matching, Real-time WebSocket Chat</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Travel social network, companion discovery and friend requests, and direct chat messaging.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Newsfeed & Social Stories, Companion Discovery, Direct Messaging</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">System Management Service</b></td>
@@ -187,14 +187,14 @@ The Tracking Service manages traveler itineraries, distributes stops across trav
 
 <h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">6. Detailed Architecture: Social Service (Newsfeed, Companion & Chat)</h2>
 
-The Social Service provides community interaction channels, a social newsfeed for sharing travel stories, card-swiping travel companion matching, and real-time messaging.
+The Social Service provides community interaction channels, a social newsfeed for sharing travel stories, travel companion discovery, and direct messaging.
 
 <h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.1. Social Service Architecture Diagram</h3>
 
 <div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRbIkNsaWVudCBBcHAiXSAtLT4gRmVlZE1vZHVsZVsiTW9kdWxlIE5ld3NmZWVkICYgQ2xvbmUgVHJpcCJdCiAgICBDbGllbnQgLS0-IE1hdGNoTW9kdWxlWyJNb2R1bGUgQ29tcGFuaW9uIE1hdGNoaW5nIChIeWJyaWQgU2NvcmUpIl0KICAgIENsaWVudCAtLT4gQ2hhdE1vZHVsZVsiTW9kdWxlIFJlYWwtdGltZSBXZWJTb2NrZXQgQ2hhdCJdCgogICAgRmVlZE1vZHVsZSAtLT4gREJQb3N0c1siQmFuZyBzb2NpYWxfcG9zdHMsIHBvc3RfbGlrZXMsIHBvc3RfY29tbWVudHMiXQogICAgTWF0Y2hNb2R1bGUgLS0-IERCTWF0Y2hbIkJhbmcgbWF0Y2hpbmdfcmVxdWVzdHMiXQogICAgQ2hhdE1vZHVsZSAtLT4gREJDaGF0WyJCYW5nIGNoYXRfbWVzc2FnZXMgJiBTb2NrZXQgU2VydmVyIl0" alt="Social Service Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
 
 <h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.2. Component Modules</h3>
-<ul><li><b style="font-weight: bold; color: #000000;">Newsfeed & Clone Trip Module:</b> Enables travelers to publish check-in posts, like, comment, and duplicate public itineraries (Clone Trip).</li><li><b style="font-weight: bold; color: #000000;">Companion Matching Module:</b> Computes compatibility using a Hybrid Score algorithm to match travel companions via a swipe-card UI.</li><li><b style="font-weight: bold; color: #000000;">Real-time WebSocket Chat Module:</b> Maintains bi-directional real-time chat channels between matched companions and co-travelers in shared trips.</li></ul>
+<ul><li><b style="font-weight: bold; color: #000000;">Newsfeed & Social Stories Module:</b> Enables travelers to publish check-in posts, travel photos, likes, comments, and saved post bookmarks.</li><li><b style="font-weight: bold; color: #000000;">Companion Discovery Module:</b> Computes compatibility preferences to recommend companion profiles, enabling direct connection via friend requests.</li><li><b style="font-weight: bold; color: #000000;">Direct Messaging Module:</b> Delivers direct 1-on-1 chat channels between connected travel companions over secure REST API endpoints.</li></ul>
 
 <hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
 
