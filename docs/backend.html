@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Backend System Specification - Smart Tourism System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #fff2cc;
+            border-left: 5px solid #f1c40f;
+            margin: 20px 0;
+            padding: 14px 18px;
+            color: #333333;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">SMART TOURISM BACKEND SYSTEM SPECIFICATION</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. Backend Architecture & Tech Stack Overview</h2>
+
+This document provides a technical specification of the server-side service layer, business logic processing, database management, and security architecture of the <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>.
+
+The backend server is architected according to a <b style="font-weight: bold; color: #000000;">Layered Clean Architecture</b>, modularized within the <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend/</code> directory of the project.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.1. Core Backend Tech Stack</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Primary Framework:</b> <b style="font-weight: bold; color: #000000;">FastAPI 0.100+</b> on <b style="font-weight: bold; color: #000000;">Python 3.10+</b> (providing asynchronous Async/Await execution, dependency injection, and automated OpenAPI / Swagger documentation generation).</li><li><b style="font-weight: bold; color: #000000;">ORM & Database Client:</b> <b style="font-weight: bold; color: #000000;">SQLModel</b> (unifying Pydantic schema validation with SQLAlchemy Core) connected to a <b style="font-weight: bold; color: #000000;">Supabase Managed PostgreSQL</b> instance.</li><li><b style="font-weight: bold; color: #000000;">Web Server Runner:</b> <b style="font-weight: bold; color: #000000;">Uvicorn ASGI Server</b> configured with multi-worker concurrency.</li><li><b style="font-weight: bold; color: #000000;">Security & Token Lifecycle:</b> <b style="font-weight: bold; color: #000000;">PyJWT</b> (issuance and verification of JWT Access and Refresh Tokens) and <b style="font-weight: bold; color: #000000;">Passlib / Bcrypt</b> (salted password hashing).</li><li><b style="font-weight: bold; color: #000000;">Artificial Intelligence Integration:</b> <b style="font-weight: bold; color: #000000;">Google Gemini AI SDK</b> (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">google-generativeai</code>) serving as an AI Vision engine to validate on-site check-in photos.</li><li><b style="font-weight: bold; color: #000000;">Real-Time Communication:</b> <b style="font-weight: bold; color: #000000;">FastAPI WebSocket Engine</b> powering 1-on-1 direct messaging and group trip chat rooms.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.2. Backend Layered Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRSZXFbIkNsaWVudCBSZXF1ZXN0IEhUVFBTIl0gLS0-fENPUlMgTWlkZGxld2FyZXwgTWFpblB5WyJCYWNrZW5kIEVudHJ5cG9pbnQgbWFpbi5weSJdCiAgICBNYWluUHkgLS0-fFJvdXRlIERpc3BhdGNofCBSb3V0ZXJMYXllclsiUm91dGVycyBMYXllciBCYWNrZW5kL3JvdXRlcnMiXQogICAgUm91dGVyTGF5ZXIgLS0-fFNlY3VyaXR5IERlcGVuZGVuY3l8IFNlY3VyaXR5Q29yZVsiU2VjdXJpdHkgQ29yZSBKV1QgJiBSQkFDIENvcmUiXQogICAgUm91dGVyTGF5ZXIgLS0-fEludm9rZSBCdXNpbmVzcyBMb2dpY3wgU2VydmljZUxheWVyWyJTZXJ2aWNlcyBMYXllciBCYWNrZW5kL3NlcnZpY2VzIl0KICAgIFNlcnZpY2VMYXllciAtLT58SW52b2tlIERhdGEgQWNjZXNzfCBDUlVETGF5ZXJbIkNSVUQgTGF5ZXIgQmFja2VuZC9jcnVkIl0KICAgIENSVURMYXllciAtLT58U1FMTW9kZWwgRW5naW5lfCBEYXRhYmFzZVB5WyJEYXRhYmFzZSBFbmdpbmUgZGF0YWJhc2UucHkiXQogICAgRGF0YWJhc2VQeSAtLT58UG9zdGdyZVNRTCBDb25uZWN0aW9uIFBvb2x8IFN1cGFiYXNlREJbIlN1cGFiYXNlIE1hbmFnZWQgRGF0YWJhc2UiXQ" alt="Backend Layered Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Directory Structure & Source Code Files</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Source File Path</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Technical Role & Responsibilities</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Technologies & Libraries</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/main.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FastAPI application entrypoint. Configures CORS, security headers, rate limiting, lifespan background workers, registers 19 router modules (13 routers from <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/</code> and 6 from <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/</code>), defines health check endpoints (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/</code> and <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/health</code>), and handles global exceptions.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FastAPI, Starlette Middleware, Uvicorn</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/database.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Initializes the SQLAlchemy engine connecting to Supabase PostgreSQL. Configures connection pool parameters and exposes the <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_session()</code> dependency for request-scoped database transactions.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">SQLModel, SQLAlchemy Engine</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/models.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Single Source of Truth defining 73 SQLModel ORM tables and 30 custom Enum types covering all application domain models.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">SQLModel, Field, Relationship</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/schemas.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Defines Pydantic schemas for payload validation (Request DTOs) and serialized responses (Response DTOs).</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Pydantic, BaseModel, Field</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/core/config.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Centralized environment configuration management: Secret keys, database connection URLs, Gemini API key pools, and token expiration lifecycles.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Pydantic BaseSettings, os</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/core/security.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Implements Bcrypt hashing (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_password_hash</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">verify_password</code>), JWT token generation, and FastAPI security dependencies (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_user</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_enterprise</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_admin</code>).</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PyJWT, Passlib, OAuth2PasswordBearer</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/recommendation_engine.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Computes Jaccard Similarity scores between traveler preference tag vectors and POI tags, blended with budget filtering.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Python Math, Set Theory Logic</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/ai_vision_service.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">AI Vision Proxy service accepting check-in photo submissions, invoking Google Gemini API, and calculating confidence scores against POI landmarks.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Google Generative AI, PIL</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/companion_matching_service.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Hybrid Score matching algorithm calculating compatibility scores between travelers based on itineraries, preference weights, and demographics.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Python Scoring Algorithms</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/websocket_manager.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Manages active WebSocket connection pools (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ConnectionManager</code>), routing real-time chat broadcasts per room ID.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FastAPI WebSocket, asyncio</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Data Access Layer comprising modular CRUD query files: <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_auth.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_user.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_location.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_trip.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_itinerary.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_tracking.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_gamification.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_voucher.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud_enterprise.py</code>, etc.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">SQLModel select, exec, commit</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Directory housing 13 feature routers receiving client HTTP/WebSocket requests and delegating to service/CRUD layers.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FastAPI APIRouter, Depends</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Security Architecture & RBAC Specification</h2>
+
+The backend enforces multi-tiered defense-in-depth protection:
+
+1. <b style="font-weight: bold; color: #000000;">Password Hashing:</b> Uses <b style="font-weight: bold; color: #000000;">Bcrypt</b> with automatic per-user salt generation before database persistence. Plaintext passwords are never logged or stored.
+2. <b style="font-weight: bold; color: #000000;">JWT Token Lifecycle Management:</b>
+   - <b style="font-weight: bold; color: #000000;">Access Token:</b> Short-lived (default 60 minutes), carrying <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code> and <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">role</code> claims for authenticating every API request.
+   - <b style="font-weight: bold; color: #000000;">Refresh Token:</b> Long-lived (default 30 days), stored as a secure hash in <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code> to rotate access tokens without forcing re-login.
+3. <b style="font-weight: bold; color: #000000;">Role-Based Access Control (RBAC):</b>
+   FastAPI Dependency Injection enforces role authorization directly at the router level:
+   - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_user</code>: Validates that the request comes from an authenticated, active account.
+   - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_enterprise</code>: Restricts location creation, event hosting, and voucher issuance to verified enterprise accounts.
+   - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_admin</code>: Protects moderation endpoints, location approval, user bans, and audit history.
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Core Business Services Specification</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. AI Gemini Vision Proxy Service</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IExSCiAgICBBcHBSZXF1ZXN0WyJBcHAgUGhvdG8gVmVyaWZpY2F0aW9uIFJlcXVlc3QiXSAtLT58UE9TVCAvYXBpL3Rhc2tzL3N1Ym1pdC1waG90b3wgVGFza1JvdXRlclsidGFza19yb3V0ZXIucHkiXQogICAgVGFza1JvdXRlciAtLT58UGFzcyBJbWFnZSBCdWZmZXJ8IEFJVmlzaW9uU3ZjWyJhaV92aXNpb25fc2VydmljZS5weSJdCiAgICBBSVZpc2lvblN2YyAtLT58TG9hZCBHRU1JTklfQVBJX0tFWSBmcm9tIENvcmUgQ29uZmlnfCBHZW1pbmlBUElbIkdvb2dsZSBHZW1pbmkgVmlzaW9uIEFJIEFQSSJdCiAgICBHZW1pbmlBUEkgLS0-fFJldHVybiBDb25maWRlbmNlIFNjb3JlfCBBSVZpc2lvblN2YwogICAgQUlWaXNpb25TdmMgLS0-fFVwZGF0ZSBUYXNrU3VibWlzc2lvbnMgU3RhdHVzfCBEQlVwZGF0ZVsiRGF0YWJhc2UgVXBkYXRlIEFQUFJPVkVEIG9yIFJFSkVDVEVEIl0" alt="AI Gemini Vision Proxy Sequence Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Purpose:</b> Validates traveler-captured on-site check-in photographs against target location landmarks.</li><li><b style="font-weight: bold; color: #000000;">Proxy Pattern Execution:</b> Client applications (Android APK or Vercel Web App) do not store Google Gemini API keys. The captured image is submitted to the backend API -> The <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ai_vision_service.py</code> module injects the secure API key from environment variables -> Calls Google Gemini Vision API -> Evaluates landmark confidence score -> Updates check-in task status to <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">APPROVED</code> or <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REJECTED</code>.</li></ul>
+
+<blockquote style="background-color: #fff2cc; border-left: 5px solid #f1c40f; margin: 20px 0; padding: 14px 18px; color: #333333;"><b style="font-weight: bold; color: #b76e00;">⚠️ MANDATORY ADMINISTRATIVE NOTICE:</b><br><b style="font-weight: bold; color: #000000;">CRITICAL OPERATIONAL NOTICE ON GEMINI API KEYS (FREE TIER & KEY ROTATION):</b></blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">Gemini API keys (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1..6</code>) are provisioned under Google AI Studio's <b style="font-weight: bold; color: #000000;">Free Tier</b>. Free tier keys have fixed rate/quota limits and defined expiration lifecycles.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Periodic Replacement Requirement:</b> When a Gemini API key expires or exceeds its quota, system administrators must generate a new key on Google AI Studio and update <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code> on the server configuration.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Feature Disablement Warning:</b> If keys expire or exceed quota without replacement, check-in photo validation via Gemini Vision will be <b style="font-weight: bold; color: #000000;">disabled</b>, returning HTTP <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">503 Service Unavailable</code> or client verification failure errors.</blockquote>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.2. Location Recommendation Engine</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Purpose:</b> Recommends personalized location sets tailored to individual traveler profiles and budget constraints.</li><li><b style="font-weight: bold; color: #000000;">Algorithmic Formula:</b> Evaluates similarity using the <b style="font-weight: bold; color: #000000;">Jaccard Similarity Index</b> between user preference tags (U) and location attribute tags (P):</li></ul>
+<b style="font-weight: bold; color: #000000;">Jaccard Similarity Index Formula:</b>
+<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">J(U, P) = |U ∩ P| / |U ∪ P|</code>
+(Where: <b style="font-weight: bold; color: #000000;">U</b> is the user preference tag set, <b style="font-weight: bold; color: #000000;">P</b> is the POI tag set, <b style="font-weight: bold; color: #000000;">|U ∩ P|</b> is the tag intersection count, and <b style="font-weight: bold; color: #000000;">|U ∪ P|</b> is the tag union count).
+
+  The computed score is weighted against budget tier compatibility and sorted in descending order to return optimal POI recommendations for <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen.js</code>.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.3. Real-Time Communication (WebSocket Connection Manager)</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2VyQVsiRHUgS2hhY2ggQSBNb2JpbGUgQXBwIl0gPC0tPnxXUyBDb25uZWN0aW9uIC93cy9jaGF0fCBTb2NrZXRNZ3JbIldlYlNvY2tldCBDb25uZWN0aW9uIE1hbmFnZXIiXQogICAgVXNlckJbIkR1IEtoYWNoIEIgV2ViIEFwcCJdIDwtLT58V1MgQ29ubmVjdGlvbiAvd3MvY2hhdHwgU29ja2V0TWdyCiAgICBTb2NrZXRNZ3IgPC0tPnxCcm9hZGNhc3QgTWVzc2FnZSBQYXlsb2FkfCBDaGF0U2VydmljZVsiQ2hhdCBTZXJ2aWNlIExvZ2ljIl0KICAgIENoYXRTZXJ2aWNlIC0tPnxTYXZlIENoYXQgSGlzdG9yeXwgREJDaGF0WyJUYWJsZSBjaGF0X21lc3NhZ2VzIl0" alt="WebSocket Communication Flow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Purpose:</b> Powers continuous, bi-directional 1-on-1 and group chat rooms among travelers.</li><li><b style="font-weight: bold; color: #000000;">Mechanism:</b> The <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">websocket_manager.py</code> class manages a registry of active client sockets (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">dict[room_id, list[WebSocket]]</code>). When a message arrives, the manager persists the payload to <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chat_messages</code> and broadcasts it asynchronously to all active listeners in the room.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Database Engine & Connection Pool Specification</h2>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Connection Pool Configuration:</b> Configured via SQLAlchemy engine settings in <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/database.py</code>:</li></ul>
+  - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pool_size = 10</code>: Number of persistent connections kept open to Supabase.
+  - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">max_overflow = 20</code>: Additional burst connections allocated during peak traffic.
+  - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pool_recycle = 300</code>: Recycles connections every 5 minutes to prevent stale dropped connections.
+<ul><li><b style="font-weight: bold; color: #000000;">Transaction Scope Management:</b> Each HTTP request receives an isolated database session via <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_session()</code>. Upon completion (or exception), the session commits or rolls back and returns the connection to the pool.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">6. Deployment & Keep-Alive Specification</h2>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Render Cloud Server Deployment:</b> Configured to run via Uvicorn with multiple workers:</li></ul>
+  <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uvicorn main:app --host 0.0.0.0 --port 10000 --workers 4</code>
+<ul><li><b style="font-weight: bold; color: #000000;">Anti-Cold Start Keep-Alive Mechanism:</b> Render free-tier instances sleep after 15 minutes of inactivity. <b style="font-weight: bold; color: #000000;">UptimeRobot</b> pings <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /health</code> every 5 minutes, maintaining warm server instances and near-instant API response times.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">7. Frontend Screens & Backend API Component Matrix</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Frontend Screen</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Backend Router File</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Backend Service / CRUD File</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">SQLModel Tables (models.py)</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LoginScreen.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/auth.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/core/security.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_auth.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_user.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserProfile.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/auth.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/profile.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/crud_user.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">achievements</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Travel_trip.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/gamification.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/crud_user.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_gamification.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_daily_quests</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/explore.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/planning.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/recommendation_engine.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_planning.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">planning_sessions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripDetailScreen.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/task_router.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">api/trips.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/crud_trip.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_itinerary.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_stops</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TaskDetail.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/task_router.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/ai_vision_service.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_tracking.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">task_submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">checkin_progress</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialFeedScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">social_posts</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_likes</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FindCompanionsScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/companion_matching_service.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">matching_requests</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/websocket_manager.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chat_messages</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VoucherModal</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/voucher.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/crud_voucher.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">vouchers</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_vouchers</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationRegister.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/enterprise.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/crud_enterprise.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_location.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/admin.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/crud_user.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/crud_enterprise.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code></td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+</body>
+</html>
