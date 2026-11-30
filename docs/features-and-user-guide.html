@@ -329,5 +329,60 @@ The system serves 4 role tiers with distinct privileges:
 </table>
 <hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
 
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">7. Known Architectural &amp; Implementation Gaps</h2>
+
+<p>The following table and specifications document functional discrepancies where legacy design documentation or specifications described features that are <b>not implemented</b> in the actual codebase (verified by codebase audit across both <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Backend</code> and <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Source/Frontend</code>). All active system documentation has been updated to reflect the actual implementation.</p>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Feature / Capability</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Legacy Specification Claim</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Actual Implementation in Codebase</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Status / Recommended Action</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Automated Token Refresh</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/auth/refresh-token</code> for issuing new access tokens using a long-lived refresh token.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No token refresh endpoint exists in <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">routers/auth.py</code>. Refresh tokens are created and stored during login and revoked on logout, but cannot be exchanged for new access tokens.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><span style="color: #c0392b; font-weight: bold;">Not Implemented.</span> Clients must re-authenticate via <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/login</code> upon access token expiration.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Itinerary Cloning (Clone Trip)</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/community/posts/{post_id}/clone-itinerary</code> to copy public itineraries into personal trips.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Zero cloning logic exists in the backend or frontend. Social posts only maintain an optional foreign key (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_id</code>) for tagging itineraries.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><span style="color: #c0392b; font-weight: bold;">Not Implemented.</span> Removed from all active documentation. Post bookmarking is provided via <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/social/save/{post_id}</code>.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Card-Swipe Companion Matching</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Swipe-card interface (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/community/match/swipe</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/cards</code>) with automatic chat room provisioning on mutual right swipe.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Replaced by a list-based recommendation interface (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/social/companions</code>). Travelers send friend requests (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">POST /api/social/friend-request</code>) and accept/reject them in a Pending tab.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><span style="color: #d35400; font-weight: bold;">Architectural Pivot.</span> Swipe gestures and card decks do not exist; documented actual friend connection request workflow.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Real-Time WebSocket Chat</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">WS /ws/chat</code> with bi-directional socket broadcast managers for 1-on-1 and group chat rooms.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No chat WebSocket exists in backend or frontend. Direct messaging in <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen.jsx</code> is powered entirely by REST HTTP endpoints (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/messages</code>). The only WebSocket is <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/ws/social_quest/{user_id}</code> for co-op quest sync.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><span style="color: #d35400; font-weight: bold;">Architectural Pivot.</span> Documented chat as REST-based direct messaging between confirmed companions.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Monolithic Location Detail Endpoint</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/locations/{location_id}</code> returning all location data, gallery, ratings, and reviews in one payload.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No single location detail endpoint exists. The frontend passes location summaries from list endpoints (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">daily-explore</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">cities/{city_id}/locations</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">favorites</code>) into <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationDetailScreen.js</code>, which queries sub-endpoints (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/images</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/external-images</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/rating-summary</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/reviews</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/ambassador</code>) on demand.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><span style="color: #27ae60; font-weight: bold;">Documented Real Flow.</span> Modular sub-endpoints documented in API Reference and User Guide.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Dedicated Active Trip Endpoint</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/trips/active</code> dedicated endpoint returning the ongoing active trip.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No dedicated active trip endpoint exists. The frontend client queries <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/trips/history</code> and filters items where <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status != 'COMPLETED' &amp;&amp; status != 'CANCELLED'</code>, then queries <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /api/trips/{itinerary_id}</code> for full stop schedule details.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><span style="color: #27ae60; font-weight: bold;">Documented Real Flow.</span> History query + client-side status filter documented in API Reference and User Guide.</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
 </body>
 </html>
