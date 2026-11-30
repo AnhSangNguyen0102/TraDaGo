@@ -1,0 +1,273 @@
+/* src/components/LocationRegister.css */
+
+.register-container {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: 48rem; /* ~768px */
+    margin: 0 auto;
+    padding: calc(2rem + env(safe-area-inset-top, 0px)) 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.register-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.register-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: #2563eb; /* Màu xanh blue-600 */
+    margin-bottom: 1.5rem;
+}
+
+.alert-message {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.375rem;
+}
+
+.alert-success {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.form-section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    box-sizing: border-box; /* Đảm bảo input không bị tràn viền */
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 5rem;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px #3b82f6;
+}
+
+/* Chia 2 cột cho phần thời gian/giá */
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.6rem;
+}
+
+.choice-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    background: #f9fafb;
+    font-size: 0.875rem;
+    color: #374151;
+    cursor: pointer;
+}
+
+.choice-pill input {
+    accent-color: #2563eb;
+}
+
+.form-help {
+    display: block;
+    margin-top: 0.35rem;
+    color: #6b7280;
+    font-size: 0.8rem;
+}
+
+.gps-panel {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid #bfdbfe;
+    border-radius: 0.5rem;
+    background: #eff6ff;
+}
+
+.gps-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.8rem;
+}
+
+.gps-panel-header div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.gps-panel-header strong {
+    color: #1d4ed8;
+    font-size: 0.95rem;
+}
+
+.gps-panel-header span {
+    color: #475569;
+    font-size: 0.8rem;
+    line-height: 1.35;
+}
+
+.gps-btn {
+    flex-shrink: 0;
+    min-height: 38px;
+    border: 1px solid #2563eb;
+    border-radius: 0.45rem;
+    padding: 0 0.75rem;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gps-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    color: white;
+    font-weight: bold;
+    border-radius: 0.375rem;
+    border: none;
+    cursor: pointer;
+    background-color: #2563eb;
+    transition: background-color 0.2s;
+    margin-top: 1.5rem;
+}
+
+.submit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.submit-btn:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .register-container {
+        margin: 0;
+        padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .grid-2-cols {
+        grid-template-columns: 1fr;
+    }
+
+    .gps-panel-header {
+        flex-direction: column;
+    }
+
+    .gps-btn {
+        width: 100%;
+    }
+}
+
+/* Compact Time Input Wrapper Styles */
+.register-compact-time {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 40px; /* matches .form-control height */
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    background-color: #ffffff;
+    color: #374151;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.register-compact-time span {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.register-compact-time input[type="time"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0 !important;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+.register-compact-time:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px #3b82f6;
+}
+

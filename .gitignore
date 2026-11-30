@@ -1,0 +1,40 @@
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+**/core/jwks-cache.json
+
+# Node / React
+node_modules/
+build/
+dist/
+coverage/
+
+# Android (Capacitor)
+**/android/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/local.properties
+*.keystore
+*.jks
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+PROJECT_AUDIT.md
+
+**/android/app/release/
+**/android/app/debug/
+*.apk
+*.aab

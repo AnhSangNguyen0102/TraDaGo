@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Tài liệu Đặc tả Triển khai & Bảo mật Smart Tourism</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #fff2cc;
+            border-left: 5px solid #f1c40f;
+            margin: 20px 0;
+            padding: 14px 18px;
+            color: #333333;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">TÀI LIỆU ĐẶC TẢ TRIỂN KHAI & BẢO MẬT HỆ THỐNG SMART TOURISM</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. Kiến Trúc Triển Khai Tổng Thể (Deployment Architecture)</h2>
+
+Kiến trúc triển khai của hệ thống <b style="font-weight: bold; color: #000000;">Smart Tourism System</b> được phân tách rõ ràng thành các tầng độc lập, tối ưu hóa cho khả năng mở rộng, dễ dàng bảo trì, bảo mật dữ liệu và tiết kiệm chi phí vận hành.
+
+Hệ thống phục vụ người dùng trên 2 nền tảng Client chính: <b style="font-weight: bold; color: #000000;">Ứng dụng Di động Native App (Android APK)</b> và <b style="font-weight: bold; color: #000000;">Ứng dụng Web App (Vercel PWA Platform)</b>.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.1. Sơ Đồ Kiến Trúc Triển Khai Hệ Thống</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBBbmRyb2lkQXBwWyJNb2JpbGUgQXBwIEFuZHJvaWQgU3R1ZGlvIEFQSyJdIC0tPnxIVFRQUyBSRVNUIEFQSXwgUmVuZGVyQmFja2VuZFsiQmFja2VuZCBTZXJ2ZXIgUmVuZGVyIENsb3VkIEZhc3RBUEkiXQogICAgV2ViQXBwWyJXZWIgQXBwIFZlcmNlbCBDbG91ZCBQV0EiXSAtLT58SFRUUFMgUkVTVCBBUEl8IFJlbmRlckJhY2tlbmQKICAgIFJlbmRlckJhY2tlbmQgLS0-fENvbm5lY3Rpb24gU3RyaW5nfCBTdXBhYmFzZURCWyJDU0RMIFBvc3RncmVTUUwgU3VwYWJhc2UgQ2xvdWQiXQogICAgVXB0aW1lUm9ib3RbIlVwdGltZVJvYm90IFBpbmcgU2VydmljZSJdIC0tPnxIVFRQIEhlYWx0aC1DaGVjayA1IG1pbnwgUmVuZGVyQmFja2VuZAogICAgUmVuZGVyQmFja2VuZCAtLT58UHJveHkgUmVxdWVzdCBBUEkgS2V5IEhpZGRlbnwgR2VtaW5pQVBJWyJHb29nbGUgR2VtaW5pIEFJIFZpc2lvbiBBUEkiXQ" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.2. Phân Tầng Hạ Tầng Triển Khai</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Backend Server (Render Cloud):</b> Hệ thống API FastAPI (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uvicorn main:app</code>) phục vụ các xử lý logic nghiệp vụ (xác thực JWT, tư vấn gợi ý POI, xác minh ảnh AI, Gamification) được triển khai tự động hóa trên đám mây Render qua tệp cấu hình <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">render.yaml</code>. Khi có thay đổi mã nguồn trên nhánh chính (GitHub), Render tự động build và deploy lại dịch vụ.</li><li><b style="font-weight: bold; color: #000000;">Cơ Sở Dữ Liệu (Supabase Managed PostgreSQL):</b> Dữ liệu hệ thống được quản lý trên nền tảng Supabase Cloud. Server Backend kết nối tới CSDL qua chuỗi mã hóa Connection String, bảo đảm tốc độ truy xuất cao và khả năng mở rộng tự động.</li><li><b style="font-weight: bold; color: #000000;">Frontend Mobile App (Android Studio & Capacitor):</b> Ứng dụng di động dành cho người dùng được đóng gói thành tệp APK thông qua Capacitor Container và Android Studio. App hoạt động với vai trò Client, tương tác với hệ thống Backend thông qua các RESTful API endpoint bằng giao thức bảo mật HTTPS.</li><li><b style="font-weight: bold; color: #000000;">Frontend Web App (Vercel Cloud Platform):</b> Ứng dụng Web PWA được triển khai trên nền tảng đám mây Vercel Cloud. Quá trình CI/CD tích hợp trực tiếp với GitHub Repository, tự động biên dịch phiên bản Web thương mại từ mã nguồn React 19.</li><li><b style="font-weight: bold; color: #000000;">Cơ Chế Duy Trì Trạng Thái Hoạt Động (UptimeRobot Anti-Cold Start):</b> Do Server Backend sử dụng gói dịch vụ Cloud Render, dịch vụ sẽ tự động rơi vào trạng thái "ngủ đông" nếu không có truy cập trong 15 phút, gây ra độ trễ khởi động (cold start). Để giải quyết triệt để vấn đề này, hệ thống tích hợp dịch vụ UptimeRobot gửi request HTTP Ping định kỳ 5 phút/lần tới endpoint health-check <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/health</code> của Server, giữ Server luôn ở trạng thái "Awake", bảo đảm cả Mobile App và Web App nhận được phản hồi tức thời.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Triển Khai Phân Hệ Mobile App & Web App</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.1. Sơ Đồ Quy Trình Tự Động Hóa CI/CD & Build Sản Phẩm</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IExSCiAgICBHaXRSZXBvWyJHaXRIdWIgUmVwb3NpdG9yeSBNYWluIEJyYW5jaCJdIC0tPnxBdXRvIERlcGxveSBXZWJ8IFZlcmNlbFsiVmVyY2VsIENsb3VkIFdlYiBBcHAgUFdBIl0KICAgIEdpdFJlcG8gLS0-fEF1dG8gQnVpbGQgQVBJfCBSZW5kZXJbIlJlbmRlciBDbG91ZCBGYXN0QVBJIFNlcnZlciJdCiAgICBDYXBhY2l0b3JbIkNhcGFjaXRvciBDb250YWluZXIiXSAtLT58QW5kcm9pZCBTdHVkaW8gQnVpbGR8IEFQS1siRmlsZSBzbWFydC10b3VyaXNtLmFwayJd" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.2. Chi Tiết Triển Khai Phân Hệ Mobile App (Android Studio)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Đóng gói File APK:</b> Sử dụng Capacitor CLI (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">npx cap copy android</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">npx cap open android</code>) để chuyển đổi dự án React thành Android Project gốc, biên dịch qua Gradle thành bản cài đặt <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">smart-tourism-vietnam-release.apk</code>.</li><li><b style="font-weight: bold; color: #000000;">Tương tác API:</b> Kết nối độc quyền với Server Backend qua giao thức bảo mật SSL/TLS HTTPS.</li><li><b style="font-weight: bold; color: #000000;">Tích hợp phần cứng thiết bị:</b> Gọi camera thực địa (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">@capacitor/camera</code>), tọa độ GPS thực địa (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">@capacitor/geolocation</code>) và hệ thống thông báo đẩy cục bộ (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">@capacitor/local-notifications</code>).</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.3. Chi Tiết Triển Khai Phân Hệ Web App (Vercel Cloud Platform)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Cấu hình Vercel Deployment:</b> Tệp cấu hình <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">.vercelignore</code> loại bỏ các thư mục mã nguồn Backend, tệp APK và build artifact Android dư thừa nhằm tối ưu thời gian build và băng thông trên Vercel Cloud.</li><li><b style="font-weight: bold; color: #000000;">Công nghệ Progressive Web App (PWA):</b> Hỗ trợ lưu bản cache giao diện offline-first, phản hồi nhanh và khả năng cài đặt trực tiếp lên màn hình máy tính / thiết bị di động mà không cần thông qua cửa hàng ứng dụng.</li><li><b style="font-weight: bold; color: #000000;">Quét Mã QR & Bản Đồ Trên Web:</b> Tự động nhận diện thiết bị Web để kích hoạt Web QR Scanner (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">html5-qrcode</code> / <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">jsqr</code>) và bản đồ tương tác Leaflet.js mượt mà.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Quản Lý Biến Môi Trường (Environment Variables)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.1. Quản Lý Biến Môi Trường Tại Tầng Backend (Render Cloud)</h3>
+Toàn bộ các thông số cấu hình nhạy cảm được quản lý tập trung trên bảng điều khiển cấu hình Environment Variables của Render Dashboard và được khai báo trong <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">render.yaml</code>. Mã nguồn ứng dụng chỉ trích xuất các biến này trong thời gian chạy (Runtime):
+
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">DATABASE_URL</code></b>: Chuỗi kết nối bảo mật tới CSDL Supabase PostgreSQL.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SUPABASE_URL</code></b>: Endpoint quản lý dịch vụ lưu trữ file Supabase Storage.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REDIS_URL</code></b>: Kết nối máy chủ Redis Caching cho bộ đệm hệ thống.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1</code> đến <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_6</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code></b>: Tập hợp các API Key của Google AI Gemini phục vụ phân tích ảnh AI Vision và trợ lý tư vấn.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SECRET_KEY</code></b>: Khóa bí mật dùng cho thuật toán băm và xác thực JWT Token.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ENVIRONMENT</code></b>: Thiết lập môi trường vận hành (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">production</code>).</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RATE_LIMIT_ENABLED</code></b>: Kích hoạt bộ giới hạn tần suất truy vấn chống tấn công DDoS.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.2. Quản Lý Biến Môi Trường Tại Tầng Mobile App & Web App</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Tại Mobile App (Android Studio):</b> Cấu hình <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BASE_URL</code> trỏ tới Render Server được tách biệt khỏi mã nguồn chính, lưu trữ trong file cấu hình cục bộ và tự động sinh ra trong <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BuildConfig</code> khi biên dịch. Các file này được khai báo trong <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">.gitignore</code> tránh đẩy lên GitHub Repository.</li><li><b style="font-weight: bold; color: #000000;">Tại Web App (Vercel Cloud):</b> Khai báo biến <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REACT_APP_API_URL</code> trên Vercel Environment Variables Dashboard, tự động nạp vào ứng dụng khi thực hiện quy trình CI/CD build phiên bản Web.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Bảo Mật API & Cơ Chế API Key Rotation</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. Sơ Đồ Cơ Chế Ủy Quyền Proxy Pattern Cho API Key</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRbIkNsaWVudCBNb2JpbGUgb3IgV2ViIEFwcCJdIC0tPnwxLiBSZXF1ZXN0IGNoZWNrLWluIG9yIHN1Z2dlc3R8IEJhY2tlbmRQcm94eVsiQmFja2VuZCBQcm94eSBTZXJ2ZXIgUmVuZGVyIl0KICAgIEJhY2tlbmRQcm94eSAtLT58Mi4gSW5qZWN0IEdFTUlOSV9BUElfS0VZIGZyb20gRW52fCBHZW1pbmlTdHVkaW9bIkdvb2dsZSBHZW1pbmkgQUkgQVBJIl0KICAgIEdlbWluaVN0dWRpbyAtLT58My4gUmV0dXJuIEFJIEFuYWx5c2lzfCBCYWNrZW5kUHJveHkKICAgIEJhY2tlbmRQcm94eSAtLT58NC4gUmV0dXJuIFNhbml0aXplZCBKU09OfCBDbGllbnQ" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.2. Kiến Trúc Ủy Quyền Proxy Pattern Cho API Key</h3>
+Một thiết kế bảo mật nghiêm ngặt được áp dụng: <b style="font-weight: bold; color: #000000;">Cả Mobile App lẫn Web App đều không lưu trữ và không gọi trực tiếp các API của dịch vụ bên thứ ba (như Google Gemini API).</b>
+
+Nếu Client gọi trực tiếp, API Key sẽ bị nhúng trong file APK hoặc file JavaScript công khai trên trình duyệt, rất dễ bị hacker dịch ngược (decompile) hoặc F12 kiểm tra để đánh cắp.
+
+<b style="font-weight: bold; color: #000000;">Cơ chế thực thi:</b> Client chỉ gửi yêu cầu check-in / gợi ý lên Server Backend qua RESTful API. Server Backend đóng vai trò như một Proxy bảo mật, lấy API Key giấu trong biến môi trường hệ thống để tương tác với Google AI Studio, lấy kết quả xử lý và trả về dữ liệu cho Client.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.3. Quy Trình API Key Rotation (Không Gián Đoạn Hệ Thống)</h3>
+Hệ thống được thiết kế để luôn sẵn sàng thay đổi khóa bảo mật bất cứ khi nào cần thiết (khi nghi ngờ lộ khóa hoặc khi vượt quá giới hạn tài nguyên) mà không cần can thiệp mã nguồn hay build lại ứng dụng:
+
+<ul><li><b style="font-weight: bold; color: #000000;">Bước 1:</b> Quản trị viên truy cập Google AI Studio để thu hồi khóa cũ và khởi tạo API Key mới.</li><li><b style="font-weight: bold; color: #000000;">Bước 2:</b> Truy cập Render Dashboard và cập nhật giá trị mới cho biến môi trường <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code>.</li><li><b style="font-weight: bold; color: #000000;">Bước 3 (Zero-code change & Minimal Downtime):</b> Render tự động thực hiện quá trình khởi động lại dịch vụ (Zero-downtime rolling update). Các tiến trình mới tự động nạp API Key mới mà không đòi hỏi người dùng phải cập nhật lại Mobile App hay tải lại Web App.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Ma Trận Cấu Hình Triển Khai & Bảo Mật (Configuration Matrix)</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Thành Phần Triển Khai</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Nền Tảng Hosting / Container</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Cấu Hình / File Gốc</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Cơ Chế Bảo Mật & Vận Hành</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Backend Server</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Render Cloud Platform</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">render.yaml</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/main.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Giao thức HTTPS, JWT Authentication, Proxy Pattern cho Gemini API</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Database Server</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Supabase Managed PostgreSQL</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/models.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/database.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Kết nối SSL/TLS Connection String, Row Level Security (RLS)</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Mobile App Client</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Android Studio / APK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Frontend/android/</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Capacitor</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Nạp API URL từ BuildConfig, Không lưu API Key nhạy cảm trong APK</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Web App Client</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Vercel Cloud Platform</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">.vercelignore</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Frontend/package.json</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">HTTPS SSL tự động, CI/CD GitHub Integration, PWA Caching</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Keep-Alive Monitor</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">UptimeRobot Ping Service</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Health-Check Endpoint <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/health</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Send HTTP Ping 5 phút/lần chống Render Free Tier ngủ đông</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">AI Vision Proxy</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Google AI Studio Proxy</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Render Env (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1..6</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Rotation API Key Zero-code change, Giấu Key hoàn toàn ở Backend</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+
+<blockquote style="background-color: #fff2cc; border-left: 5px solid #f1c40f; margin: 20px 0; padding: 14px 18px; color: #333333;"><b style="font-weight: bold; color: #b76e00;">⚠️ LƯU Ý BẮT BUỘC QUẢN TRỊ:</b><br><b style="font-weight: bold; color: #000000;">LƯU Ý VẬN HÀNH QUAN TRỌNG VỀ GEMINI API KEY (FREE TIER & KEY ROTATION):</b></blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">Khóa Gemini API Key (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1..6</code>) hiện tại được đăng ký trên gói <b style="font-weight: bold; color: #000000;">Free Tier (Miễn phí)</b> từ Google AI Studio. Gói miễn phí này có hạn mức yêu cầu giới hạn (Quota/Rate Limit) và có thời hạn sử dụng nhất định.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Yêu cầu thay thế định kỳ:</b> Khi khóa Gemini API Key hết hạn hoặc vượt quá hạn mức miễn phí, Quản trị viên hệ thống bắt buộc phải đăng ký khóa mới trên Google AI Studio và cập nhật lại biến môi trường <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code> trên cấu hình máy chủ Render Cloud Server.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Cảnh báo vô hiệu hóa tính năng:</b> Nếu khóa bị hết hạn hoặc quá hạn mức mà không được thay thế kịp thời, toàn bộ chức năng gọi API xác thực ảnh check-in thực địa qua AI Gemini Vision sẽ bị <b style="font-weight: bold; color: #000000;">vô hiệu hóa (Disabled)</b> hoàn toàn, hệ thống sẽ trả về mã lỗi <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">503 Service Unavailable</code> hoặc thông báo lỗi xác thực AI phía Client.</blockquote>
+
+
+</body>
+</html>

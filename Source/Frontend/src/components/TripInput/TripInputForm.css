@@ -1,0 +1,406 @@
+.trip-plan-screen {
+    min-height: 100%;
+    height: 100%;
+    padding: 14px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    background: #0abde3; /* Đổi màu nền thành xanh dương */
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.wizard-container {
+    background-color: #ffffff;
+    border: none;
+    outline: none;
+    border-radius: 28px;
+    padding: 56px 24px 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 0 auto;
+    width: 100%;
+    max-width: 430px;
+    min-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 88px);
+    position: relative;
+    box-sizing: border-box;
+}
+
+.back-wizard-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    border: 2.5px solid #2c3e50;
+    border-radius: 12px;
+    min-width: 44px;
+    height: 34px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #2c3e50;
+    transition: transform 0.1s ease;
+}
+
+.back-wizard-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #2c3e50;
+}
+
+
+.step-indicator {
+    display: none;
+}
+
+.wizard-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    -webkit-text-stroke: 0.5px #2c3e50;
+}
+
+.inline-icon {
+    color: #ff9f1a;
+    flex-shrink: 0;
+}
+
+.input-group {
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.cartoon-input, .cartoon-input-select {
+    padding: 12px 14px;
+    border: 2.5px solid #2c3e50;
+    border-radius: 16px;
+    font-size: 14px;
+    outline: none;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-weight: 700;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.cartoon-input:focus, .cartoon-input-select:focus {
+    border-color: #1e90ff;
+}
+
+.planning-date-input {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    padding: 9px 14px;
+    border: 2.5px solid #2c3e50;
+    border-radius: 16px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.planning-date-input span {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.planning-date-input input[type="date"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.planning-date-input:focus-within {
+    border-color: #1e90ff;
+}
+
+.input-row-grid, .input-row-grid-2 {
+    display: flex;
+    gap: 12px;
+}
+
+.input-row-grid .input-group, .input-row-grid-2 .input-group {
+    flex: 1;
+}
+
+.input-row-grid-2 .input-group label {
+    min-height: 30px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.cartoon-helper-text {
+    font-size: 10px;
+    color: #747d8c;
+    margin-top: 4px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Kỹ năng thám hiểm (Preferences) */
+.budget-preset-group {
+    margin-top: 10px;
+}
+
+.budget-preset-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #2c3e50;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.budget-preset-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.budget-add-buttons {
+    margin-top: 8px;
+}
+
+.budget-preset-btn {
+    min-width: 0;
+    min-height: 36px;
+    padding: 6px 2px;
+    border: 2px solid #2c3e50;
+    border-radius: 11px;
+    color: #2c3e50;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #2c3e50;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.budget-preset-btn.add {
+    background-color: #dff9fb;
+}
+
+.budget-preset-btn.set {
+    background-color: #ffffff;
+}
+
+.budget-preset-btn.set.selected {
+    background-color: #ff9f1a;
+    color: #ffffff;
+}
+
+.budget-preset-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tag-btn-cartoon {
+    padding: 8px 14px;
+    border-radius: 16px;
+    border: 2.5px solid #2c3e50;
+    background-color: #ffffff;
+    color: #2c3e50;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 0 3px 0 #2c3e50;
+    min-height: 38px;
+}
+
+.tag-btn-cartoon.selected {
+    background-color: #ff9f1a;
+    color: #ffffff;
+}
+
+.tag-btn-cartoon:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.loading-tags {
+    font-size: 12px;
+    color: #747d8c;
+    font-weight: 700;
+}
+
+/* Nút bấm chuyển bước */
+.btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.btn-next, .btn-back {
+    font-size: 12px !important;
+    padding: 10px 16px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border-radius: 16px !important;
+}
+
+.btn-next {
+    box-shadow: 0 4px 0 #2c3e50 !important;
+}
+
+.btn-back {
+    box-shadow: 0 4px 0 #2c3e50 !important;
+}
+
+/* ============================================================
+   DARK THEME OVERRIDES FOR TripInputForm
+   ============================================================ */
+body.dark-theme .trip-plan-screen {
+    background: var(--st-bg);
+    color: var(--st-text);
+}
+
+body.dark-theme .wizard-container {
+    background-color: var(--st-bg);
+}
+
+body.dark-theme .back-wizard-btn {
+    background-color: var(--st-surface);
+    color: var(--st-text);
+    border-color: var(--game-border-color);
+    box-shadow: 0 3px 0 var(--game-border-color);
+}
+
+body.dark-theme .back-wizard-btn:active {
+    box-shadow: 0 0 0 var(--game-border-color);
+}
+
+body.dark-theme .wizard-title {
+    color: var(--st-text);
+    -webkit-text-stroke: 0.5px var(--st-text);
+}
+
+body.dark-theme .input-group label {
+    color: var(--st-text);
+}
+
+body.dark-theme .cartoon-input, 
+body.dark-theme .cartoon-input-select {
+    background-color: var(--st-surface);
+    color: var(--st-text);
+    border-color: var(--game-border-color);
+}
+
+body.dark-theme .cartoon-input:focus, 
+body.dark-theme .cartoon-input-select:focus {
+    border-color: var(--st-primary);
+}
+
+/* For calendar picker icon in dark mode */
+body.dark-theme .cartoon-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+body.dark-theme .cartoon-helper-text {
+    color: var(--st-text-muted);
+}
+
+body.dark-theme .budget-preset-label {
+    color: var(--st-text);
+}
+
+body.dark-theme .planning-date-input {
+    background-color: var(--st-surface);
+    color: var(--st-text);
+    border-color: var(--game-border-color);
+}
+
+body.dark-theme .planning-date-input:focus-within {
+    border-color: var(--game-blue);
+}
+
+body.dark-theme .budget-preset-btn {
+    color: var(--st-text);
+    border-color: var(--game-border-color);
+    box-shadow: 0 3px 0 var(--game-border-color);
+}
+
+body.dark-theme .budget-preset-btn.add,
+body.dark-theme .budget-preset-btn.set {
+    background-color: var(--st-surface);
+}
+
+body.dark-theme .budget-preset-btn.set.selected {
+    background-color: var(--game-orange);
+    color: #ffffff;
+}
+
+body.dark-theme .budget-preset-btn:active {
+    box-shadow: none;
+}
+
+body.dark-theme .tag-btn-cartoon {
+    background-color: var(--st-surface);
+    color: var(--st-text);
+    border-color: var(--game-border-color);
+    box-shadow: 0 3px 0 var(--game-border-color);
+}
+
+body.dark-theme .tag-btn-cartoon.selected {
+    background-color: var(--game-orange);
+    color: #ffffff;
+    box-shadow: 0 3px 0 var(--game-border-color);
+}
+
+body.dark-theme .tag-btn-cartoon:active {
+    box-shadow: 0 0 0 var(--game-border-color);
+}
+
+body.dark-theme .loading-tags {
+    color: var(--st-text-muted);
+}
+
+body.dark-theme .btn-next {
+    box-shadow: 0 4px 0 var(--game-border-color) !important;
+}
+
+body.dark-theme .btn-back {
+    box-shadow: 0 4px 0 var(--game-border-color) !important;
+}

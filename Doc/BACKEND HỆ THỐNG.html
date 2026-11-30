@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Tài liệu Đặc tả Backend Hệ thống - Smart Tourism System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #fff2cc;
+            border-left: 5px solid #f1c40f;
+            margin: 20px 0;
+            padding: 14px 18px;
+            color: #333333;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">TÀI LIỆU ĐẶC TẢ BACKEND HỆ THỐNG SMART TOURISM</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. Tổng Quan Kiến Trúc & Công Nghệ Backend (Backend Architecture & Tech Stack)</h2>
+
+Tài liệu này đặc tả chi tiết kiến trúc tầng dịch vụ máy chủ (Backend Service Layer), cơ chế xử lý nghiệp vụ, quản lý cơ sở dữ liệu và bảo mật của hệ thống <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>.
+
+Toàn bộ máy chủ Backend được thiết kế theo mô hình <b style="font-weight: bold; color: #000000;">Phân lớp sạch (Layered Clean Architecture)</b>, đóng gói 100% trong thư mục mã nguồn <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/</code> của dự án.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.1. Công Nghệ Nền Tảng (Core Backend Tech Stack)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Framework chính:</b> <b style="font-weight: bold; color: #000000;">FastAPI 0.100+</b> trên nền tảng <b style="font-weight: bold; color: #000000;">Python 3.10+</b> (Mang lại hiệu năng xử lý bất đồng bộ Async/Await vượt trội, hỗ trợ tự động sinh OpenAPI / Swagger Document).</li><li><b style="font-weight: bold; color: #000000;">ORM & Database Client:</b> <b style="font-weight: bold; color: #000000;">SQLModel 0.0.8</b> (kết hợp hoàn hảo giữa Pydantic validation và SQLAlchemy Core) kết nối CSDL <b style="font-weight: bold; color: #000000;">Supabase Managed PostgreSQL</b>.</li><li><b style="font-weight: bold; color: #000000;">Web Server Runner:</b> <b style="font-weight: bold; color: #000000;">Uvicorn ASGI Server</b> cấu hình đa tiến trình worker.</li><li><b style="font-weight: bold; color: #000000;">Cơ chế Bảo mật & Token:</b> <b style="font-weight: bold; color: #000000;">PyJWT</b> (Cấp phát và xác thực mã JWT Access/Refresh Token) và <b style="font-weight: bold; color: #000000;">Passlib / Bcrypt</b> (Mã hóa mật khẩu an toàn).</li><li><b style="font-weight: bold; color: #000000;">Tích hợp Trí tuệ Nhân tạo:</b> <b style="font-weight: bold; color: #000000;">Google Gemini AI SDK</b> (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">google-generativeai</code>) đóng vai trò máy thực thi AI Vision kiểm tra ảnh check-in thực địa.</li><li><b style="font-weight: bold; color: #000000;">Truyền thông Thời gian thực:</b> <b style="font-weight: bold; color: #000000;">FastAPI WebSocket Engine</b> phục vụ tính năng trò chuyện nhắn tin 1-1 và chat nhóm du lịch.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.2. Sơ Đồ Kiến Trúc Phân Lớp Máy Chủ Backend</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRSZXFbIkNsaWVudCBSZXF1ZXN0IEhUVFBTIl0gLS0-fENPUlMgTWlkZGxld2FyZXwgTWFpblB5WyJCYWNrZW5kIEVudHJ5cG9pbnQgbWFpbi5weSJdCiAgICBNYWluUHkgLS0-fFJvdXRlIERpc3BhdGNofCBSb3V0ZXJMYXllclsiUm91dGVycyBMYXllciBCYWNrZW5kL3JvdXRlcnMiXQogICAgUm91dGVyTGF5ZXIgLS0-fFNlY3VyaXR5IERlcGVuZGVuY3l8IFNlY3VyaXR5Q29yZVsiU2VjdXJpdHkgQ29yZSBKV1QgJiBSQkFDIENvcmUiXQogICAgUm91dGVyTGF5ZXIgLS0-fEludm9rZSBCdXNpbmVzcyBMb2dpY3wgU2VydmljZUxheWVyWyJTZXJ2aWNlcyBMYXllciBCYWNrZW5kL3NlcnZpY2VzIl0KICAgIFNlcnZpY2VMYXllciAtLT58SW52b2tlIERhdGEgQWNjZXNzfCBDUlVETGF5ZXJbIkNSVUQgTGF5ZXIgQmFja2VuZC9jcnVkIl0KICAgIENSVURMYXllciAtLT58U1FMTW9kZWwgRW5naW5lfCBEYXRhYmFzZVB5WyJEYXRhYmFzZSBFbmdpbmUgZGF0YWJhc2UucHkiXQogICAgRGF0YWJhc2VQeSAtLT58UG9zdGdyZVNRTCBDb25uZWN0aW9uIFBvb2x8IFN1cGFiYXNlREJbIlN1cGFiYXNlIE1hbmFnZWQgRGF0YWJhc2UiXQ" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Chi Tiết Cấu Trúc Thư Mục & Tệp Mã Nguồn Backend</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Đường Dẫn Tệp Mã Nguồn</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Vai Trò Kỹ Thuật & Trách Nhiệm Nghiệp Vụ</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Công Nghệ & Thư Viện Sử Dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/main.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tệp khởi chạy chính của ứng dụng FastAPI. Khai báo CORS Middleware, đăng ký 13 Router modules, định nghĩa endpoint Health Check (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/health</code>) và cấu hình Exception Handlers toàn cục</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FastAPI, Starlette CORS, Uvicorn</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/database.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Khởi tạo SQLAlchemy Engine kết nối CSDL Supabase PostgreSQL. Cấu hình Connection Pool và cung cấp hàm dependency <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_session()</code> quản lý vòng đời Session Context Manager</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">SQLModel, SQLAlchemy Engine</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/models.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Nguồn sự thật duy nhất (Single Source of Truth) định nghĩa 73 bảng SQLModel ORM và 30 kiểu Enum tùy chỉnh bao phủ toàn bộ thực thể dữ liệu dự án</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">SQLModel, Field, Relationship</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/schemas.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Định nghĩa các Pydantic Schemas phục vụ kiểm lỗi dữ liệu đầu vào (Request DTO) và chuẩn hóa dữ liệu đầu ra (Response DTO)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Pydantic, BaseModel, Field</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/core/config.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Quản lý tập trung các biến môi trường cấu hình hệ thống: Secret Key, Database Connection String, API Keys Gemini, thời hạn JWT Token</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Pydantic BaseSettings, os</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/core/security.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thực thi hàm băm mật khẩu Bcrypt (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">hash_password</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">verify_password</code>), sinh JWT Access/Refresh Token và các hàm Dependency kiểm tra vai trò người dùng (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_user</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_admin</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PyJWT, Passlib, OAuth2PasswordBearer</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/recommendation_engine.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thuật toán Jaccard Similarity tính toán điểm số tương đồng giữa bộ thẻ sở thích du khách và thẻ thuộc tính POI, kết hợp bộ lọc ngân sách</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Python Standard Math, Set Logic</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/ai_vision_service.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Dịch vụ AI Vision Proxy tiếp nhận ảnh minh chứng check-in, gọi Google Gemini API đối chiếu đặc trưng POI và tính Confidence Score</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Google Generative AI, PIL</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/companion_matching_service.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thuật toán Hybrid Score ghép đôi bạn đồng hành dựa trên điểm so khớp lịch trình, sở thích và độ tuổi du khách</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Python Math Scoring Algorithm</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/services/websocket_manager.py</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Quản lý danh sách các kết nối WebSocket đang hoạt động (Connection Pool), phân phối tin nhắn nhắn tin thời gian thực theo phòng chat</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FastAPI WebSocket, asyncio</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thư mục chứa các tệp thao tác dữ liệu độc lập (Data Access Layer): <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">trip.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gamification.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">community.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">SQLModel select, exec, commit</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thư mục chứa 13 tệp Router API tiếp nhận các yêu cầu HTTP/WebSocket từ phía Client và chuyển tiếp đến Service Layer</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FastAPI APIRouter, Depends</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Đặc Tả Cơ Chế Bảo Mật & Xác Thực (Security & RBAC)</h2>
+
+Backend ứng dụng cơ chế bảo mật đa lớp đảm bảo an toàn tuyệt đối cho hệ thống:
+
+1. <b style="font-weight: bold; color: #000000;">Mã hóa mật khẩu (Password Hashing):</b> Sử dụng thuật toán <b style="font-weight: bold; color: #000000;">Bcrypt</b> với Salt ngẫu nhiên tự động băm mật khẩu người dùng trước khi lưu trữ xuống CSDL. Mật khẩu thô không bao giờ xuất hiện trong database.
+2. <b style="font-weight: bold; color: #000000;">Quản lý Token JWT (Token Management):</b>
+   - <b style="font-weight: bold; color: #000000;">Access Token:</b> Thời hạn 60 phút, chứa <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code> và <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">role</code>. Sử dụng để xác thực mọi HTTP Request.
+   - <b style="font-weight: bold; color: #000000;">Refresh Token:</b> Thời hạn 30 ngày, lưu mã băm trong bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code>. Sử dụng để cấp mới Access Token khi hết hạn mà không bắt người dùng đăng nhập lại.
+3. <b style="font-weight: bold; color: #000000;">Phân quyền truy cập theo vai trò (Role-Based Access Control - RBAC):</b>
+   FastAPI Dependency Injection kiểm tra cờ vai trò trong JWT Token:
+   - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_user</code>: Đảm bảo yêu cầu xuất phát từ người dùng hợp lệ.
+   - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_enterprise</code>: Đảm bảo chỉ tài khoản Doanh nghiệp B2B mới có quyền tạo địa điểm/Voucher.
+   - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_current_admin</code>: Đảm bảo chỉ quản trị viên Admin mới có quyền duyệt POI B2B hoặc ban tài khoản.
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Đặc Tả Các Dịch Vụ Nghiệp Vụ Cốt Lõi (Core Services Architecture)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. Dịch Vụ AI Gemini Vision Proxy Service</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IExSCiAgICBBcHBSZXF1ZXN0WyJBcHAgUGhvdG8gVmVyaWZpY2F0aW9uIFJlcXVlc3QiXSAtLT58UE9TVCAvYXBpL3Rhc2tzL3N1Ym1pdC1waG90b3wgVGFza1JvdXRlclsidGFza19yb3V0ZXIucHkiXQogICAgVGFza1JvdXRlciAtLT58UGFzcyBJbWFnZSBCdWZmZXJ8IEFJVmlzaW9uU3ZjWyJhaV92aXNpb25fc2VydmljZS5weSJdCiAgICBBSVZpc2lvblN2YyAtLT58TG9hZCBHRU1JTklfQVBJX0tFWSBmcm9tIENvcmUgQ29uZmlnfCBHZW1pbmlBUElbIkdvb2dsZSBHZW1pbmkgVmlzaW9uIEFJIEFQSSJdCiAgICBHZW1pbmlBUEkgLS0-fFJldHVybiBDb25maWRlbmNlIFNjb3JlfCBBSVZpc2lvblN2YwogICAgQUlWaXNpb25TdmMgLS0-fFVwZGF0ZSBUYXNrU3VibWlzc2lvbnMgU3RhdHVzfCBEQlVwZGF0ZVsiRGF0YWJhc2UgVXBkYXRlIEFQUFJPVkVEIG9yIFJFSkVDVEVEIl0" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Mục đích:</b> Xác thực ảnh chụp thực tế của du khách tại trạm dừng check-in.</li><li><b style="font-weight: bold; color: #000000;">Cơ chế Proxy Pattern:</b> Client (Android APK hoặc Vercel Web App) không trực tiếp chứa Google Gemini API Key. Ảnh được gửi lên Backend API -> Service <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ai_vision_service.py</code> bổ sung API Key bảo mật từ môi trường Render -> Trình lên Google Gemini Vision API -> Trả về kết quả xác thực và điểm tin cậy (Confidence Score) -> Cập nhật trạng thái trạm dừng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">APPROVED</code>.</li></ul>
+
+<blockquote style="background-color: #fff2cc; border-left: 5px solid #f1c40f; margin: 20px 0; padding: 14px 18px; color: #333333;"><b style="font-weight: bold; color: #b76e00;">⚠️ LƯU Ý BẮT BUỘC QUẢN TRỊ:</b><br><b style="font-weight: bold; color: #000000;">LƯU Ý VẬN HÀNH QUAN TRỌNG VỀ GEMINI API KEY (FREE TIER & KEY ROTATION):</b></blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">Khóa Gemini API Key (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1..6</code>) hiện tại được đăng ký trên gói <b style="font-weight: bold; color: #000000;">Free Tier (Miễn phí)</b> từ Google AI Studio. Gói miễn phí này có hạn mức yêu cầu giới hạn (Quota/Rate Limit) và có thời hạn sử dụng nhất định.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Yêu cầu thay thế định kỳ:</b> Khi khóa Gemini API Key hết hạn hoặc vượt quá hạn mức miễn phí, Quản trị viên hệ thống bắt buộc phải đăng ký khóa mới trên Google AI Studio và cập nhật lại biến môi trường <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code> trên cấu hình máy chủ Render Cloud Server.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Cảnh báo vô hiệu hóa tính năng:</b> Nếu khóa bị hết hạn hoặc quá hạn mức mà không được thay thế kịp thời, toàn bộ chức năng gọi API xác thực ảnh check-in thực địa qua AI Gemini Vision sẽ bị <b style="font-weight: bold; color: #000000;">vô hiệu hóa (Disabled)</b> hoàn toàn, hệ thống sẽ trả về mã lỗi <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">503 Service Unavailable</code> hoặc thông báo lỗi xác thực AI phía Client.</blockquote>
+
+
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.2. Dịch Vụ Khuyến Nghị Địa Điểm (Recommendation Engine)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Mục đích:</b> Tư vấn tự động danh sách địa điểm du lịch tối ưu cho từng du khách.</li><li><b style="font-weight: bold; color: #000000;">Cơ chế thuật toán:</b> Sử dụng chỉ số tương đồng <b style="font-weight: bold; color: #000000;">Jaccard Similarity Index</b> để so sánh tập hợp thẻ sở thích người dùng (U) và tập hợp thẻ thuộc tính POI (P):</li></ul>
+<b style="font-weight: bold; color: #000000;">Công thức Jaccard Similarity Index:</b>
+<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">J(U, P) = |U ∩ P| / |U ∪ P|</code>
+(Trong đó: <b style="font-weight: bold; color: #000000;">U</b> là tập hợp thẻ sở thích du khách, <b style="font-weight: bold; color: #000000;">P</b> là tập hợp thẻ thuộc tính địa điểm du lịch, <b style="font-weight: bold; color: #000000;">|U ∩ P|</b> là số thẻ giao nhau, <b style="font-weight: bold; color: #000000;">|U ∪ P|</b> là tổng số thẻ hợp nhau).
+
+  Kết quả được nhân với trọng số ngân sách phù hợp và sắp xếp giảm dần để trả về Top địa điểm khuyến nghị cho màn hình <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen.js</code>.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.3. Dịch Vụ Truyền Thông Thời Gian Thực (WebSocket Connection Manager)</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2VyQVsiRHUgS2hhY2ggQSBNb2JpbGUgQXBwIl0gPC0tPnxXUyBDb25uZWN0aW9uIC93cy9jaGF0fCBTb2NrZXRNZ3JbIldlYlNvY2tldCBDb25uZWN0aW9uIE1hbmFnZXIiXQogICAgVXNlckJbIkR1IEtoYWNoIEIgV2ViIEFwcCJdIDwtLT58V1MgQ29ubmVjdGlvbiAvd3MvY2hhdHwgU29ja2V0TWdyCiAgICBTb2NrZXRNZ3IgPC0tPnxCcm9hZGNhc3QgTWVzc2FnZSBQYXlsb2FkfCBDaGF0U2VydmljZVsiQ2hhdCBTZXJ2aWNlIExvZ2ljIl0KICAgIENoYXRTZXJ2aWNlIC0tPnxTYXZlIENoYXQgSGlzdG9yeXwgREJDaGF0WyJUYWJsZSBjaGF0X21lc3NhZ2VzIl0" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Mục đích:</b> Duy trì kênh kết nối trò chuyện nhắn tin 1-1 và chat nhóm liên tục giữa các du khách.</li><li><b style="font-weight: bold; color: #000000;">Cơ chế:</b> Lớp <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">websocket_manager.py</code> quản lý từ điển các kết nối active socket (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">dict[room_id, list[WebSocket]]</code>). Khi có tin nhắn mới, manager vừa lưu bản ghi vào bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chat_messages</code>, vừa broadcast lập tức gói tin payload đến tất cả các client đang lắng nghe trong phòng chat.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Đặc Tả Cơ Sở Dữ Liệu & Quản Lý Kết Nối (Database Engine & Pool)</h2>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Cấu hình Connection Pool:</b> Để chịu tải đồng thời cao và tối ưu tài nguyên trên Cloud, tệp <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/database.py</code> cấu hình SQLAlchemy Connection Pool như sau:</li></ul>
+  - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pool_size = 10</code>: Số lượng kết nối thường trực giữ mở sẵn tới Supabase.
+  - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">max_overflow = 20</code>: Số kết nối phụ tối đa có thể mở thêm khi bị quá tải đột biến.
+  - <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pool_recycle = 300</code>: Tự động tái tạo kết nối sau 5 phút để tránh bị nắt kết nối ngầm.
+<ul><li><b style="font-weight: bold; color: #000000;">Quản lý Phiên giao dịch (Session Scope Context):</b> Mỗi yêu cầu HTTP gửi đến Backend được cấp một Session CSDL riêng biệt qua hàm <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">get_session()</code>. Khi HTTP Request kết thúc (hoặc xảy ra ngoại lệ), Session tự động Rollback/Commit và Close để trả kết nối lại cho Connection Pool.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">6. Đặc Tả Triển Khai & Duy Trì Hoạt Động (Deployment & Keep-Alive)</h2>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Triển khai máy chủ Render Cloud:</b> Cấu hình trong <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">render.yaml</code> với lệnh khởi chạy gunicorn/uvicorn:</li></ul>
+  <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uvicorn Backend.main:app --host 0.0.0.0 --port 10000 --workers 4</code>
+<ul><li><b style="font-weight: bold; color: #000000;">Cơ chế Chống Khởi Động Lạnh (Anti-Cold Start Keep-Alive):</b> Render Free Tier tự động ngắt máy chủ về trạng thái ngủ (Sleep) nếu không có request sau 15 phút. Hệ thống tích hợp dịch vụ <b style="font-weight: bold; color: #000000;">UptimeRobot</b> gửi HTTP Ping 5 phút/lần tới endpoint <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GET /health</code> của <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/main.py</code>. Giúp máy chủ luôn ở trạng thái Awake, đảm bảo tốc độ phản hồi tức thì cho du khách.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">7. Ma Trận Màn Hình Frontend và Component Backend API (Frontend-Backend Matrix)</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Màn Hình Giao Diện Frontend</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tệp Router Backend Phụ Trách</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Dịch Vụ / CRUD Backend Phụ Trách</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Bảng CSDL SQLModel (models.py)</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LoginScreen.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/auth.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/core/security.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/user.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserProfile.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/auth.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/user.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">achievements</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Travel_trip.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/auth.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/user.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/gamification.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_daily_quests</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/explore.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/recommendation_engine.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">planning_sessions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripDetailScreen.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/task_router.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/trip.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_stops</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TaskDetail.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/task_router.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/ai_vision_service.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">task_submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">checkin_progress</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialFeedScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">social_posts</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_likes</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FindCompanionsScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/companion_matching_service.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">matching_requests</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/community.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">services/websocket_manager.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chat_messages</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VoucherModal</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/voucher.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/enterprise.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">vouchers</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_vouchers</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationRegister.js</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/enterprise.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/enterprise.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/routers/admin.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/crud/user.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">crud/enterprise.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code></td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+# ============================================================
+# Du Lịch Thông Minh Việt Nam - Dependencies
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# Web framework
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+
+# ORM & Database
+sqlmodel>=0.0.18
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+
+# Environment & Network
+python-dotenv>=1.0.0
+requests>=2.31.0
+httpx>=0.27.0
+
+# Google Auth
+google-auth>=2.0.0
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.1.0
+
+# Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt<4.0.0
+
+# Validation
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+email-validator>=2.1.0
+
+# Gamification AI
+Pillow>=10.3.0
+google-generativeai>=0.5.4
+python-multipart>=0.0.9
+
+# Social Quest
+redis>=5.0.0
+
+# Supabase Auth
+PyJWT>=2.8.0
+cachetools>=5.3.0
+cryptography>=42.0.0

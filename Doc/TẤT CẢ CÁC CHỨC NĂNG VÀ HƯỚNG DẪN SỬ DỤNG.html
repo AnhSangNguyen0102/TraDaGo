@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Tài liệu Đặc tả Tất cả các Chức năng và Hướng dẫn Sử dụng - Smart Tourism System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #f9f9f9;
+            border-left: 4px solid #3d85c6;
+            margin: 20px 0;
+            padding: 12px 18px;
+            color: #444444;
+            font-style: italic;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">TÀI LIỆU ĐẶC TẢ TẤT CẢ CÁC CHỨC NĂNG VÀ HƯỚNG DẪN SỬ DỤNG SMART TOURISM</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. Tổng Quan Tất Cả Các Chức Năng & Vai Trò Truy Cập (Overview & Access Roles)</h2>
+
+Tài liệu này đặc tả toàn bộ danh mục chức năng nghiệp vụ và cung cấp <b style="font-weight: bold; color: #000000;">Hướng dẫn sử dụng chi tiết từng bước (Step-by-Step User Guide)</b> cho hệ thống <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>.
+
+Hệ thống phục vụ 4 nhóm phân quyền vai trò truy cập với các đặc quyền tương ứng:
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBHdWVzdFsiS2hhY2ggVmFuZyBMYWkgR3Vlc3QiXSAtLT58S2hhbSBwaGEgUE9JfCBNYXBWaWV3WyJMZWFmbGV0IE1hcCBWaWV3Il0KICAgIFVzZXJbIkR1IEtoYWNoIERhbmcgTmhhcCJdIC0tPnxGdWxsIFRyYWkgTmdoaWVtfCBNYWluVGFic1siTWFpblRhYnMgTmF2aWdhdGlvbiJdCiAgICBFbnRlcnByaXNlWyJEb2FuaCBOZ2hpZXAgQjJCIl0gLS0-fEIyQiBQb3J0YWx8IEVudGVycHJpc2VUYWJzWyJFbnRlcnByaXNlIERhc2hib2FyZCAmIFBPSXMiXQogICAgQWRtaW5bIkFkbWluIFF1YW4gVHJpIl0gLS0-fE1vZGVyYXRpb24gUGFuZWx8IEFkbWluU2NyZWVuWyJBZG1pbiBNb2RlcmF0aW9uIFNjcmVlbiJd" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Tổng Quan Danh Mục Chức Năng Theo Phân Hệ</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Phân Hệ Vai Trò</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Danh Mục Chức Năng Nghiệp Vụ Cốt Lõi</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Các Component / Router Tương Ứng</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Khách Vãng Lai (Guest)</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Xem danh mục địa điểm POI, tra cứu thông tin trên bản đồ Leaflet.js</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">WelcomeScreen.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/Map/</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Du Khách (Main User)</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đăng ký/Đăng nhập, Tạo chuyến đi AI gợi ý, Check-in GPS & AI Gemini, Mạng xã hội, Ghép đôi Tinder-swipe, Chat WebSocket, Gamification, Ví Voucher, Support Chatbot</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Travel_trip.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripInputForm</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripDetailScreen.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TaskDetail.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialFeedScreen.jsx</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FindCompanionsScreen.jsx</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen.jsx</code></td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Doanh Nghiệp (Enterprise B2B)</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đăng ký cơ sở kinh doanh POI, tạo sự kiện O2O, phát hành Voucher ưu đãi, xem Dashboard lưu lượng du khách</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EnterpriseDashboard.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationRegister.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EnterpriseTabs.js</code></td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Quản Trị Viên (Admin)</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phê duyệt/Từ chối POI B2B & Sự kiện, Quản lý & khóa tài khoản người dùng, Kiểm duyệt bài viết mạng xã hội, Phản hồi ticket CSKH</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/submissions</code></td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Đặc Tả Chi Tiết Các Chức Năng Phân Hệ Du Khách (Main User Features)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.1. Quy Trình Tạo Chuyến Đi & Check-in AI</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IExSCiAgICBGb3JtSW5wdXRbIlRyaXBJbnB1dEZvcm0gQnVkZ2V0ICYgVGFncyJdIC0tPnxBSSBKYWNjYXJkIFNjb3Jpbmd8IFJlY1BPSXNbIlBsYW5SZWNvbW1lbmRTY3JlZW4gUE9JIExpc3QiXQogICAgUmVjUE9JcyAtLT58U2VsZWN0IFBPSXN8IENyZWF0ZVRyaXBbIkFQSSAvYXBpL3RyaXBzL2NyZWF0ZSJdCiAgICBDcmVhdGVUcmlwIC0tPnxBdXRvIFNjaGVkdWxlIERheXN8IERhc2hib2FyZFsiVHJpcERldGFpbFNjcmVlbiBEYXNoYm9hcmQiXQogICAgRGFzaGJvYXJkIC0tPnxHUFMgJiBBSSBDaGVja2lufCBUYXNrU3VibWl0WyJUYXNrRGV0YWlsIEdlbWluaSBWaXNpb24iXQ" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Tạo Chuyến Đi Cá Nhân Hóa:</b> Du khách nhập ngân sách, số ngày, chọn thẻ sở thích -> Thuật toán Jaccard Similarity đề xuất danh sách POIs phù hợp -> Du khách tự chọn điểm đến -> Gọi API <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/trips/create</code> phân bổ trạm dừng vào từng ngày du lịch.</li><li><b style="font-weight: bold; color: #000000;">Check-in GPS Thực Địa & AI Gemini Vision:</b> Du khách di chuyển đến bán kính check-in -> Chụp ảnh thực tế -> Gửi ảnh lên Backend Proxy -> AI Gemini Vision kiểm tra điểm tin cậy (Confidence Score) -> Tự động xác thực hoàn thành trạm dừng và thưởng điểm EXP/Coins.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.2. Mạng Xã Hội, Ghép Đôi Đồng Hành & Chat WebSocket</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBOZXdzZmVlZFsiU3ViLXRhYiBCYW4gVGluIE5ld3NmZWVkIl0gLS0-fEFjdGlvbnN8IFNvY2lhbEFjdGlvbnNbIlBvc3QsIExpa2UsIENvbW1lbnQsIENsb25lIFRyaXAiXQogICAgU3dpcGVbIlN1Yi10YWIgR2hlcCBEb2kgU3dpcGUiXSAtLT58SHlicmlkIFNjb3JlIE1hdGNofCBNYXRjaFJlc3VsdFsiVHJpZ2dlciBNYXRjaCBTdWNjZXNzIl0KICAgIE1hdGNoUmVzdWx0IC0tPnxBdXRvIE9wZW4gUm9vbXwgV2ViU29ja2V0Q2hhdFsiUmVhbC10aW1lIFdlYlNvY2tldCBDaGF0Il0" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Nhật Ký Hành Trình & Clone Trip:</b> Đăng bài chia sẻ trải nghiệm check-in, thả tim, bình luận và nút <b style="font-weight: bold; color: #000000;">Clone Trip</b> (Sao chép lộ trình chuyến đi của người khác thành chuyến đi mới của mình).</li><li><b style="font-weight: bold; color: #000000;">Ghép Đôi Bạn Đồng Hành (Companion Swipe):</b> Tìm bạn đi du lịch chung qua giao diện quẹt thẻ Tinder-like Swipe, tính điểm tương đồng thuật toán Hybrid Score. Khi hai người dùng match thành công, hệ thống tự động mở phòng chat.</li><li><b style="font-weight: bold; color: #000000;">Trò Chuyện Thời Gian Thực (WebSocket Chat):</b> Nhắn tin 1-1 hoặc chat nhóm thời gian thực qua kết nối Socket bảo mật.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.3. Gamification, Tích Điểm & Đổi Voucher</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBBdHRlbmRhbmNlWyJEYWlseSBBdHRlbmRhbmNlIFN0cmVhayJdIC0tPnxBd2FyZCBFWFAgJiBDb2lufCBVc2VyUHJvZmlsZVsiVXNlciBMZXZlbCAmIEVYUCBCYXIiXQogICAgUXVlc3RzWyJEYWlseSBRdWVzdHMiXSAtLT58Q29tcGxldGUgVGFza3wgVXNlclByb2ZpbGUKICAgIEhpZGRlbkNoZXN0WyJNYXAgSGlkZGVuIENoZXN0IDNEIl0gLS0-fE9wZW4gQ2hlc3R8IFVzZXJQcm9maWxlCiAgICBVc2VyUHJvZmlsZSAtLT58UmVkZWVtIFN0b3JlfCBWb3VjaGVyU3RvcmVbIlZvdWNoZXJzIFdhbGxldCJd" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Điểm Danh Streak & Quest Hàng Ngày:</b> Điểm danh liên tiếp mỗi ngày nhận điểm thưởng tích lũy. Thực hiện các nhiệm vụ đơn giản trong <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_daily_quests</code>.</li><li><b style="font-weight: bold; color: #000000;">Rương Kho Báu Ẩn (Hidden Chests 3D):</b> Di chuyển trên bản đồ thực tế tự động phát hiện rương kho báu -> Kích hoạt hoạt ảnh mở rương 3D nhận điểm thưởng ngẫu nhiên.</li><li><b style="font-weight: bold; color: #000000;">Bảng Xếp Hạng Leaderboard & Cửa Hàng Voucher:</b> Xem vị thứ xếp hạng toàn cầu trên <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Leaderboard.jsx</code>. Sử dụng số dư Xu (Coin) đổi các mã giảm giá ưu đãi lưu vào ví <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_vouchers</code>.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Đặc Tả Chi Tiết Chức Năng Doanh Nghiệp B2B & Admin</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. Luồng Đề Xuất & Phê Duyệt POI B2B</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBCMkJGb3JtWyJTdWJtaXQgTG9jYXRpb24gJiBWb3VjaGVyIl0gLS0-fENyZWF0ZSBSZWNvcmR8IERCU3VibWlzc2lvbnNbImxvY2F0aW9uX3N1Ym1pc3Npb25zIFBFTkRJTkciXQogICAgQWRtaW5QYW5lbFsiQWRtaW4gTW9kZXJhdGlvbiBQYW5lbCJdIC0tPnxSZXZpZXcgRGV0YWlsc3wgRGVjaXNpb25bIkFwcHJvdmUgb3IgUmVqZWN0Il0KICAgIERlY2lzaW9uIC0tPnxBcHByb3ZlZHwgQWN0aXZlUE9JWyJEaXNwbGF5IEFjdGl2ZSBQT0kgb24gTWFwIl0" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Doanh Nghiệp B2B:</b> Đăng ký hồ sơ thương hiệu, đề xuất địa điểm kinh doanh mới (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code> ở trạng thái <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>), phát hành mã ưu đãi Voucher (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">vouchers</code>) và xem biểu đồ phân tích lưu lượng khách ghé thăm trên <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EnterpriseDashboard.js</code>.</li><li><b style="font-weight: bold; color: #000000;">Quản Trị Viên Admin:</b> Kiểm duyệt danh sách đề xuất B2B (Duyệt / Từ chối), quản lý tài khoản người dùng (Khóa / Kích hoạt / Phân quyền), kiểm duyệt bài viết vi phạm trên Newsfeed và xử lý các ticket khiếu nại CSKH.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Hướng Dẫn Sử Dụng Chi Tiết Dành Cho Du Khách (Step-by-Step User Guide)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.1. Bước 1: Đăng Ký, Đăng Nhập & Cài Đặt Hồ Sơ</h3>
+1. Mở ứng dụng (Mobile App hoặc Web App), tại màn hình <b style="font-weight: bold; color: #000000;">WelcomeScreen</b>, chọn <b style="font-weight: bold; color: #000000;">Đăng nhập</b> hoặc <b style="font-weight: bold; color: #000000;">Đăng ký</b>.
+2. <b style="font-weight: bold; color: #000000;">Đăng ký tài khoản:</b> Nhập Họ tên, Email, Mật khẩu -> Nhận mã xác minh OTP gửi về Email -> Nhập mã OTP để kích hoạt tài khoản. Bạn cũng có thể bấm <b style="font-weight: bold; color: #000000;">Đăng nhập Google</b> để truy cập nhanh.
+3. Sau khi đăng nhập, truy cập tab <b style="font-weight: bold; color: #000000;">Profile</b> -> Bấm <b style="font-weight: bold; color: #000000;">Chỉnh sửa hồ sơ</b> để cập nhật ảnh đại diện, tiểu sử (Bio), ngày sinh và phong cách du lịch yêu thích.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.2. Bước 2: Tạo Chuyến Đi Du Lịch & Tham Quan Trạm Dừng</h3>
+1. Tại tab <b style="font-weight: bold; color: #000000;">Home</b>, bấm nút <b style="font-weight: bold; color: #000000;">Tạo chuyến đi mới</b> để mở form <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripInputForm</code>.
+2. Nhập Thành phố mục tiêu (VD: Hà Nội, Đà Nẵng, Vũng Tàu), Ngân sách tối đa, Số lượng người đi, Số ngày di chuyển và chọn các Thẻ sở thích (Ẩm thực, Văn hóa, Cảnh quan, Cafe...).
+3. Bấm <b style="font-weight: bold; color: #000000;">Tư vấn địa điểm</b> -> Trợ lý AI sẽ hiển thị danh sách các điểm đến có điểm số so khớp cao nhất.
+4. Tích chọn các địa điểm bạn muốn ghé thăm -> Bấm <b style="font-weight: bold; color: #000000;">Tạo lịch trình</b> -> Hệ thống tự động phân bổ các trạm dừng vào từng ngày du lịch trên giao diện <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripDetailScreen</code>.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.3. Bước 3: Check-in GPS Thực Địa & Xác Thực Ảnh AI</h3>
+1. Trong ngày đi du lịch, mở tab <b style="font-weight: bold; color: #000000;">Location (Bản đồ)</b> để xem chỉ đường tới trạm dừng tiếp theo.
+2. Khi tới bán kính thực địa của địa điểm (dưới 100m), bấm nút <b style="font-weight: bold; color: #000000;">Check-in</b>.
+3. Chụp ảnh thực tế tại trạm dừng -> Bấm <b style="font-weight: bold; color: #000000;">Nộp minh chứng</b> -> Hệ thống tự động gửi ảnh lên AI Gemini Vision để đối chiếu. Khi kết quả đạt chuẩn (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">APPROVED</code>), bạn sẽ được cộng ngay điểm kinh nghiệm EXP và Xu thưởng!
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.4. Bước 4: Tương Tác Mạng Xã Hội, Sao Chép Chuyến Đi & Ghép Đôi</h3>
+1. Truy cập tab <b style="font-weight: bold; color: #000000;">Friends</b> -> Chọn sub-tab <b style="font-weight: bold; color: #000000;">Bản tin</b>: Đăng ảnh hành trình check-in, thả tim, bình luận. Nếu thấy chuyến đi của du khách khác hay, bấm nút <b style="font-weight: bold; color: #000000;">Clone Trip</b> để sao chép toàn bộ lịch trình đó thành chuyến đi của bạn.
+2. Chọn sub-tab <b style="font-weight: bold; color: #000000;">Ghép đôi</b>: Quẹt phải nếu muốn kết bạn đi chung chuyến đi, quẹt trái để bỏ qua. Khi hai người cùng quẹt phải (Match), ứng dụng tự động mở phòng chat trò chuyện.
+3. Chọn sub-tab <b style="font-weight: bold; color: #000000;">Trò chuyện</b>: Nhắn tin thời gian thực với bạn đồng hành hoặc nhóm du khách cùng chuyến đi.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.5. Bước 5: Tham Gia Gamification, Điểm Danh & Đổi Voucher</h3>
+1. Mỗi ngày mở ứng dụng, bấm nút <b style="font-weight: bold; color: #000000;">Điểm danh</b> tại tab Home để nhận chuỗi phần thưởng Streak.
+2. Kiểm tra danh sách <b style="font-weight: bold; color: #000000;">Nhiệm vụ hàng ngày</b> và thực hiện để nhận thêm xu thưởng.
+3. Truy cập tab <b style="font-weight: bold; color: #000000;">Profile</b> -> Bấm <b style="font-weight: bold; color: #000000;">Ví Voucher / Cửa hàng</b> -> Chọn mã giảm giá của nhãn hàng bạn thích -> Bấm <b style="font-weight: bold; color: #000000;">Đổi bằng Xu</b> để lưu mã giảm giá vào ví cá nhân và đưa cho nhân viên cửa hàng quét khi thanh toán!
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">6. Hướng Dẫn Sử Dụng Dành Cho Doanh Nghiệp B2B & Admin (Enterprise & Admin Guide)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.1. Hướng Dẫn Dành Cho Doanh Nghiệp B2B</h3>
+1. <b style="font-weight: bold; color: #000000;">Đăng ký tài khoản B2B:</b> Đăng ký tài khoản mới -> Truy cập mục Đăng ký Doanh nghiệp -> Tải lên giấy phép kinh doanh và mã số thuế để chờ Admin xét duyệt.
+2. <b style="font-weight: bold; color: #000000;">Khai báo địa điểm kinh doanh:</b> Truy cập tab <b style="font-weight: bold; color: #000000;">Locations</b> -> Bấm <b style="font-weight: bold; color: #000000;">Thêm địa điểm kinh doanh</b> -> Nhập tên cơ sở, địa chỉ, tọa độ GPS và hình ảnh -> Gửi hồ sơ đăng ký.
+3. <b style="font-weight: bold; color: #000000;">Phát hành Voucher ưu đãi:</b> Truy cập tab <b style="font-weight: bold; color: #000000;">Vouchers</b> -> Bấm <b style="font-weight: bold; color: #000000;">Tạo Voucher mới</b> -> Nhập mã code, phần trăm giảm giá, số lượng phát hành và hạn sử dụng -> Bấm <b style="font-weight: bold; color: #000000;">Phát hành</b>.
+4. <b style="font-weight: bold; color: #000000;">Xem thống kê:</b> Truy cập tab <b style="font-weight: bold; color: #000000;">Dashboard</b> để theo dõi số lượt du khách ghé thăm và số lượng Voucher đã được du khách quy đổi.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.2. Hướng Dẫn Dành Cho Admin Quản Trị Hệ Thống</h3>
+1. Đăng nhập tài khoản vai trò <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ADMIN</code> -> Truy cập màn hình <b style="font-weight: bold; color: #000000;">AdminModerationScreen</b>.
+2. <b style="font-weight: bold; color: #000000;">Kiểm duyệt POI B2B:</b> Chọn mục <b style="font-weight: bold; color: #000000;">Location Submissions</b> -> Xem chi tiết thông tin địa điểm doanh nghiệp gửi lên -> Bấm <b style="font-weight: bold; color: #000000;">Phê duyệt (Approve)</b> để hiển thị lên bản đồ du lịch hoặc <b style="font-weight: bold; color: #000000;">Từ chối (Reject)</b> kèm lý do.
+3. <b style="font-weight: bold; color: #000000;">Quản lý tài khoản:</b> Chọn mục <b style="font-weight: bold; color: #000000;">User Management</b> -> Tra cứu tài khoản -> Bấm <b style="font-weight: bold; color: #000000;">Khóa tài khoản (Ban)</b> với các tài khoản vi phạm hoặc cấp quyền Admin/Enterprise.
+4. <b style="font-weight: bold; color: #000000;">Phản hồi ticket CSKH:</b> Chọn mục <b style="font-weight: bold; color: #000000;">User Feedbacks</b> -> Xem danh sách ticket khiếu nại của du khách -> Cập nhật kết quả xử lý và phản hồi lại cho người dùng.
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">7. Ma Trận Chức Năng Tổng Hợp & Mã Nguồn Thực Tế (All-Features Matrix)</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Chức Năng Nghiệp Vụ</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Màn Hình / Component Frontend</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Bảng CSDL Backend (models.py)</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Router API Backend</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Mô Tả Quy Trình Xử Lý Mã Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Xác thực & OAuth</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LoginScreen.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RegisterScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/login</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/google</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đăng nhập Bcrypt/Google OAuth, kiểm tra JWT, lưu session</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Tạo chuyến đi AI</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripInputForm</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">planning_sessions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/trips/recommend</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tính điểm Jaccard Similarity so khớp sở thích du khách với POIs</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Phân bổ & Check-in GPS</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripDetailScreen.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TaskDetail.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">checkin_progress</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/trips/create</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/trips/checkin</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân bổ trạm dừng theo ngày, kiểm tra bán kính GPS thực địa</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Xác thực Ảnh AI Gemini</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TaskDetail.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">task_submissions</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/tasks/submit-photo</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Proxy Backend gọi Gemini Vision API đối chiếu ảnh check-in</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Bản tin & Clone Trip</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialFeedScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">social_posts</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_likes</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/community/posts</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/trips/clone</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đăng bài check-in, thả tim, bình luận và sao chép chuyến đi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Ghép đôi Tinder-swipe</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FindCompanionsScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">matching_requests</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/community/match</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Quẹt thẻ ghép đôi bạn đồng hành theo thuật toán Hybrid Score</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Chat WebSocket</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chat_messages</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/ws/chat</code> (WebSocket)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Kênh nhắn tin trò chuyện 1-1 và chat nhóm thời gian thực</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Điểm danh & Quest ngày</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Travel_trip.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_daily_quests</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/attendance</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Điểm danh streak hàng ngày, hoàn thành quest nhận EXP/Coins</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Rương kho báu 3D</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/Map/</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">hidden_chests</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">player_hidden_tasks</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/hidden-quests/claim</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mở rương 3D ngẫu nhiên trên bản đồ thực tế nhận xu thưởng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Leaderboard & Voucher</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Leaderboard.jsx</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VoucherModal</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">vouchers</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_vouchers</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/vouchers/redeem</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Xếp hạng Top EXP du khách và sử dụng Xu đổi Voucher ưu đãi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">AI Support & Ticket</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SupportChatbot/</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserProfile.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_feedbacks</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/support/chatbot</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/support/feedback</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">AI Chatbot hỗ trợ 24/7 và gửi ticket CSKH chờ Admin phản hồi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Doanh nghiệp B2B</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EnterpriseDashboard.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationRegister</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/enterprise/locations</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đăng ký địa điểm kinh doanh POI, tạo sự kiện O2O và Voucher</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Admin Moderation</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_feedbacks</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/users</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Kiểm duyệt POI B2B, quản lý/khóa tài khoản và phản hồi CSKH</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+</body>
+</html>

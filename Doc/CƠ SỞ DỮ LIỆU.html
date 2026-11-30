@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Tài liệu Đặc tả Cơ sở Dữ liệu Smart Tourism</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #f9f9f9;
+            border-left: 4px solid #3d85c6;
+            margin: 20px 0;
+            padding: 12px 18px;
+            color: #444444;
+            font-style: italic;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">TÀI LIỆU ĐẶC TẢ CƠ SỞ DỮ LIỆU SMART TOURISM</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. Tổng Quan Cơ Sở Dữ Liệu</h2>
+
+Tài liệu này đặc tả chi tiết lược đồ Cơ sở dữ liệu (Database Schema) cho hệ thống <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>. Cấu trúc dữ liệu được triển khai trên nền tảng <b style="font-weight: bold; color: #000000;">PostgreSQL 15+</b> (Supabase Cloud Managed Database), phân chia theo 5 Service kiến trúc cốt lõi.
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Các Extension & Kiểu Dữ Liệu Custom Enum</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.1. Các Extension Kích Hoạt (Database Extensions)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pg_stat_statements</code></b>: Giám sát hiệu năng và thời gian thực thi các truy vấn SQL.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid-ossp</code></b>: Thuật toán sinh mã định danh duy nhất toàn cầu UUIDv4 (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid_generate_v4()</code>).</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pgcrypto</code></b>: Hàm băm mật khẩu bảo mật và sinh mã ngẫu nhiên an toàn (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gen_random_uuid()</code>).</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">supabase_vault</code></b>: Quản lý lưu trữ mã hóa các khóa bảo mật và API Keys.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.2. Danh Mục Kiểu Dữ Liệu Tự Định Nghĩa (Custom Enum Types)</h3>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Kiểu Enum</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Danh Sách Giá Trị Hợp Lệ</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Sử Dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">userrole</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">USER</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ADMIN</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ENTERPRISE</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân cấp vai trò và quyền hạn người dùng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">userstatus</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ACTIVE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">INACTIVE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BANNED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái tài khoản trong hệ thống</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">registertype</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EMAIL</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CREDENTIALS</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SOCIAL</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phương thức đăng ký và xác thực tài khoản</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">kycstatus</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UNVERIFIED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">APPROVED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REJECTED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái xác minh danh tính KYC / B2B</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">genderenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MALE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FEMALE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">OTHER</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân loại giới tính du khách</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travelstyle</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BACKPACKER</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RESORT</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CULTURAL</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ECO</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ADVENTURE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FAMILY</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FOODIE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LUXURY</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">WELLNESS</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phong cách du lịch cá nhân hóa</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">privacystatus</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PUBLIC</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PRIVATE</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chế độ riêng tư cho bài viết và hồ sơ</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerarystatus</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">DRAFT</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CONFIRMED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">COMPLETED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CANCELLED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái vòng đời chuyến đi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stopstatus</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VISITING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">COMPLETED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SKIPPED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái quá trình tham quan trạm dừng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">progressstatusenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">IN_PROGRESS</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">COMPLETED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CANCELLED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tiến độ thực hiện nhiệm vụ trải nghiệm</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">tasktypeenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PHOTO</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CHECKIN</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">QUIZ</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Hình thức thử thách tại địa điểm</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">taskdifficultyenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EASY</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MEDIUM</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HARD</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mức độ khó của nhiệm vụ</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submissionstatusenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">APPROVED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REJECTED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Kết quả duyệt minh chứng check-in bằng AI</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">vouchertypeenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SYSTEM</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BUSINESS</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Nguồn phát hành mã ưu đãi Voucher</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">voucherstatusenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ACTIVE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EXPIRED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">DISABLED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái hiệu lực của Voucher</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uservoucherstatusenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">COLLECTED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">USED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EXPIRED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái Voucher trong ví cá nhân du khách</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">discounttypeenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PERCENT</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FIXED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BOGO</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CUSTOM</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Hình thức tính giá trị giảm giá Voucher</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">achievementtype</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BADGE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TITLE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MEDAL</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Loại phần thưởng thành tích đạt được</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itemtype</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VOUCHER</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SHARD</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">COSMETIC</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân loại vật phẩm túi đồ cá nhân</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprisestatus</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ACTIVE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REJECTED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái xét duyệt hồ sơ doanh nghiệp B2B</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">feedbacktype</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BUG</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SUGGESTION</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REPORT</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân loại ticket yêu cầu hỗ trợ</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">feedbackstatus</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PROCESSING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RESOLVED</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tiến độ xử lý ticket từ phía Admin</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">currencyenum</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VND</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">USD</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đơn vị tiền tệ giao dịch</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Lược Đồ Dữ Liệu Service User (User & Auth)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.1. Sơ Đồ Thực Thể ERD (Service User)</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2Vyc1siQmFuZyB1c2VycyAoVGFpIGtob2FuKSJdIDwtLT58MS0xIEhvIHNvfCBQcm9maWxlc1siQmFuZyB1c2VyX3Byb2ZpbGVzIChQcm9maWxlICYgRVhQKSJdCiAgICBVc2VycyAtLT58MS1OIFBoaWVufCBTZXNzaW9uc1siQmFuZyB1c2VyX3Nlc3Npb25zIChEZXZpY2UgVG9rZW4pIl0KICAgIFVzZXJzIC0tPnwxLU4gVHJvbmcgc298IFByZWZzWyJCYW5nIHByZWZlcmVuY2VfdGFnX3dlaWdodHMiXQogICAgVXNlcnMgLS0-fDEtTiBMaWNoIHN1fCBIaXN0b3J5WyJCYW5nIGNhdGVnb3J5X3Zpc2l0X2hpc3RvcnkiXQ" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.2. Chi Tiết Cấu Trúc Bảng Dữ Liệu</h3>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">3.2.1. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code> (Tài Khoản Đăng Nhập)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gen_random_uuid()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh duy nhất của tài khoản</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">full_name</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(100)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Họ và tên đầy đủ</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">email</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">UNIQUE</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Địa chỉ Email đăng nhập chính thức</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">passwordhash</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chuỗi băm mật khẩu bảo mật</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">social_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">UNIQUE (với != NULL)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">ID xác thực đăng nhập Google OAuth</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">register_type</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EMAIL</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CREDENTIALS</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SOCIAL</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phương thức đăng ký tài khoản</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">role</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'USER'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">USER</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ADMIN</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ENTERPRISE</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân cấp vai trò người dùng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(20)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'PENDING'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ACTIVE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">INACTIVE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BANNED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái hoạt động của tài khoản</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">create_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm tạo tài khoản</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">update_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm cập nhật thông tin</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">3.2.2. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code> (Hồ Sơ Cá Nhân & Cấp Độ Du Khách)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">profile_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gen_random_uuid()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh hồ sơ cá nhân</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK, UNIQUE -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Liên kết 1-1 với tài khoản đăng nhập</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">full_name</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tên hiển thị công khai trên hồ sơ</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">avatar_url</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đường dẫn ảnh đại diện</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">bio</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(500)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Đoạn tiểu sử giới thiệu bản thân</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date_of_birth</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày tháng năm sinh</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gender</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(20)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MALE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FEMALE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">OTHER</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Giới tính du khách</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">base_location</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(100)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tỉnh/Thành phố sinh sống hiện tại</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travel_style</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travelstyle</code> Enum)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phong cách du lịch ưu thích</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">privacy_status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'PUBLIC'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PUBLIC</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PRIVATE</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Quyền riêng tư hiển thị hồ sơ</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">identity_doc_url</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ảnh chụp giấy tờ định danh KYC</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">selfie_url</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ảnh chụp chân dung đối chiếu KYC</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">kyc_status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(20)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'UNVERIFIED'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">kycstatus</code> Enum)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái xác minh tài khoản thật</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">total_points</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng điểm tích lũy thành tích</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">points_balance</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Số điểm khả dụng dùng đổi Voucher</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">level</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">1</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Cấp độ du khách (Level)</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">current_exp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Điểm kinh nghiệm tích lũy hiện tại</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">last_attendance_date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày điểm danh gần nhất</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">attendance_streak</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Số ngày điểm danh liên tiếp</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">last_daily_chest_date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày nhận rương phần thưởng hàng ngày</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">updated_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời gian cập nhật hồ sơ</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">3.2.3. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code> (Quản Lý Phiên Hoạt Động & Device Token)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">session_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gen_random_uuid()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh phiên làm việc</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Người dùng sở hữu phiên</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">device_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh thiết bị truy cập</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">refresh_token_hash</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(512)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chuỗi băm mã Refresh Token</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">is_revoked</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">boolean</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">false</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Cờ đánh dấu phiên đã bị thu hồi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">expires_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm hết hạn phiên đăng nhập</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm khởi tạo phiên</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">3.2.4. Các Bảng Sở Thích Phụ Thuộc</h4>
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">preference_tag_weights</code></b>: (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code> FK, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">tag_id</code> FK, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">weight</code> numeric) - Trọng số yêu thích của du khách.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">category_visit_history</code></b>: (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code> FK, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">category_id</code> FK, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">visit_count</code> integer, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">last_visit</code> timestamptz) - Thống kê tần suất tương tác danh mục.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Lược Đồ Dữ Liệu Service Recommendation (POI Catalog & Matching)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. Sơ Đồ Thực Thể ERD (Service Recommendation)</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDaXRpZXNbIkJhbmcgY2l0aWVzIl0gLS0-fDEtTiBEaWEgZGllbXwgTG9jYXRpb25zWyJCYW5nIGxvY2F0aW9ucyAoUE9JKSJdCiAgICBMb2NhdGlvbnMgLS0-fDEtTiBCbyBhbmh8IEltYWdlc1siQmFuZyBsb2NhdGlvbnNfaW1hZ2UiXQogICAgTG9jYXRpb25zIDwtLT58Ti1OIFRoZSBsb2FpfCBDYXRlZ29yaWVzWyJCYW5nIGNhdGVnb3JpZXMiXQogICAgTG9jYXRpb25zIDwtLT58Ti1OIFRhZ3wgVGFnc1siQmFuZyB0YWdzIl0KICAgIExvY2F0aW9ucyAtLT58MS0xIFRob25nIGtlfCBTdGF0c1siQmFuZyBsb2NhdGlvbl9zdGF0cyJdCiAgICBVc2Vyc1siQmFuZyB1c2VycyJdIC0tPnwxLU4gUGhpZW4gZ29pIHl8IFBsYW5uaW5nWyJCYW5nIHBsYW5uaW5nX3Nlc3Npb25zIl0KICAgIENpdGllcyAtLT58MS1OIFBoaWVuIGdvaSB5fCBQbGFubmluZw" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.2. Chi Tiết Cấu Trúc Bảng Dữ Liệu</h3>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">4.2.1. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations</code> (Danh Mục Địa Điểm Du Lịch - POI)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh địa điểm du lịch</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">city_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK, Index -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">cities(city_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thuộc Tỉnh/Thành phố du lịch nào</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_name</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tên địa điểm du lịch / dịch vụ</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">address</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(500)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Địa chỉ chi tiết</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">latitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(10,6)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (-90 đến 90)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tọa độ Vĩ độ GPS</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">longitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(10,6)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (-180 đến 180)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tọa độ Kinh độ GPS</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">description</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bài viết giới thiệu chi tiết địa điểm</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">min_price</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(18,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chi phí vé/dịch vụ tối thiểu dự kiến</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">max_price</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(18,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chi phí vé/dịch vụ tối đa dự kiến</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">opening_time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Giờ mở cửa đón khách</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">closing_time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Giờ đóng cửa</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">average_rating</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(3,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Điểm đánh giá trung bình từ du khách (1-5)</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">review_count</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng số lượt đánh giá đã ghi nhận</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">is_active</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">boolean</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">true</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái hiển thị trên giao diện</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm khởi tạo bản ghi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">updated_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm cập nhật bản ghi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">deleted_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm xóa mềm (Soft Delete)</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">4.2.2. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">planning_sessions</code> (Phiên Yêu Cầu Tư Vấn Gợi Ý Địa Điểm)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">session_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh phiên yêu cầu gợi ý</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Du khách đưa ra yêu cầu</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">city_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">cities(city_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thành phố du khách dự định đến</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pax_adult</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">1</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Số lượng du khách người lớn</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">pax_children</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Số lượng trẻ em đi cùng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">budget</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(18,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngân sách chi tiêu tối đa cho phép</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">currency</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">currencyenum</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'VND'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Loại tiền tệ sử dụng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">start_day</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày dự kiến bắt đầu chuyến đi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">end_day</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày dự kiến kết thúc chuyến đi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">planningstatus</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'PENDING'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái xử lý gợi ý của phiên</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm tạo phiên yêu cầu</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">4.2.3. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">cities</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">categories</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">tags</code> (Master Data)</h4>
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">cities</code></b>: (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">city_id</code> PK, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">city_name</code> UNIQUE, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">region</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">country</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">description</code>) - Danh mục Thành phố du lịch.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations_image</code></b>: Bộ sưu tập ảnh địa điểm.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_categories</code></b>: Bảng liên kết N-N giữa Địa điểm và Thể loại.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_tags</code></b>: Bảng liên kết N-N giữa Địa điểm và Thẻ đặc trưng.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_stats</code></b>: Thống kê số lượt tương tác thực tế.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travel_request_preferences</code></b>: Thẻ sở thích du khách chọn trong phiên gợi ý.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_location_favorites</code></b>: Địa điểm du khách lưu vào mục yêu thích.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Lược Đồ Dữ Liệu Service Tracking (Trip & Gamification)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.1. Sơ Đồ Thực Thể ERD (Service Tracking)</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2Vyc1siQmFuZyB1c2VycyJdIC0tPnwxLU4gQ2h1eWVuIGRpfCBUcmlwc1siQmFuZyBpdGluZXJhcmllcyJdCiAgICBQbGFubmluZ1siQmFuZyBwbGFubmluZ19zZXNzaW9ucyJdIC0uLT58S2hvaSB0YW98IFRyaXBzCiAgICBUcmlwcyAtLT58MS1OIE5nYXl8IERheXNbIkJhbmcgaXRpbmVyYXJ5X2RheXMiXQogICAgRGF5cyAtLT58MS1OIFRyYW0gZHVuZ3wgU3RvcHNbIkJhbmcgaXRpbmVyYXJ5X3N0b3BzIl0KICAgIExvY2F0aW9uc1siQmFuZyBsb2NhdGlvbnMiXSAtLT58MS1OIFRyYW18IFN0b3BzCiAgICBTdG9wcyAtLT58MS1OIENoZWNraW58IENoZWNraW5bIkJhbmcgY2hlY2tpbl9wcm9ncmVzcyJdCiAgICBDaGVja2luIC0tPnwxLU4gQUkgTWluaCBjaHVuZ3wgU3VibWlzc2lvbnNbIkJhbmcgdGFza19zdWJtaXNzaW9ucyJdCiAgICBUYXNrc1siQmFuZyB0YXNrcyJdIC0tPnwxLU4gTmhpZW0gdnV8IFRhc2tQcm9ncmVzc1siQmFuZyB1c2VyX3Rhc2tfcHJvZ3Jlc3MiXQogICAgVXNlcnMgLS0-fDEtTiBTbyBodXV8IFVzZXJWb3VjaGVyc1siQmFuZyB1c2VyX3ZvdWNoZXJzIl0KICAgIFZvdWNoZXJzWyJCYW5nIHZvdWNoZXJzIl0gLS0-fDEtTiBQaGF0IGhhbmh8IFVzZXJWb3VjaGVycw" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.2. Chi Tiết Cấu Trúc Bảng Dữ Liệu Chuyến Đi & Check-in</h3>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.1. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries</code> (Bản Ghi Chuyến Đi)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh chuyến đi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Du khách sở hữu chuyến đi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">session_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">planning_sessions(session_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã phiên tư vấn gợi ý xuất phát</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">name</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tên chuyến đi (VD: "Chuyến đi Hà Nội 3 ngày 2 đêm")</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">total_travel_time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng thời gian di chuyển và tham quan (phút)</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">total_budget</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(18,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng ngân sách ước tính cho chuyến đi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">budget_category</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'MEDIUM'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LOW</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MEDIUM</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HIGH</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân loại phân khúc ngân sách</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerarystatus</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'DRAFT'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerarystatus</code> Enum)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái vòng đời chuyến đi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">score_earned</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng điểm thưởng đạt được sau chuyến đi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm tạo chuyến đi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">updated_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm cập nhật lịch trình</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.2. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_days</code> (Chi Tiết Các Ngày Du Lịch)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">day_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh ngày du lịch</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries(itinerary_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thuộc chuyến đi nào</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">day_order</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thứ tự ngày trong lịch trình (Ngày 1, Ngày 2...)</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travel_date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày dương lịch di chuyển thực tế</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">total_time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng thời gian vui chơi trong ngày (phút)</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">estimated_budget</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(18,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngân sách phân bổ dự tính cho ngày này</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.3. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_stops</code> (Các Trạm Dừng Tham Quan Trong Ngày)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stop_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">nextval(...)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh trạm dừng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">day_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_days(day_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thuộc ngày du lịch nào</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations(location_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Địa điểm đến tham quan</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stop_order</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thứ tự dừng chân trong ngày</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">arrival_time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Khung giờ đến dự kiến</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">departure_time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Khung giờ rời đi dự kiến</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">estimated_price</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(18,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chi phí phân bổ riêng cho trạm này</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stopstatus</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'PENDING'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stopstatus</code> Enum)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái trạm (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VISITING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">COMPLETED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SKIPPED</code>)</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.4. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">checkin_progress</code> (Ghi Nhận Check-in Thực Địa)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">progress_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">nextval(...)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh tiến độ check-in</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Du khách bấm check-in</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">stop_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_stops(stop_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạm dừng tương ứng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">is_completed</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">boolean</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">false</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái hoàn thành trạm</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">checkin_time</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm bấm check-in</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">latitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(10,6)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (-90 đến 90)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tọa độ GPS Vĩ độ thực tế lúc check-in</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">longitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(10,6)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (-180 đến 180)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tọa độ GPS Kinh độ thực tế lúc check-in</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.5. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">task_submissions</code> (Xác Minh Check-in Bằng AI Vision)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submission_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh bài nộp minh chứng</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">progress_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_task_progress(progress_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thuộc tiến độ bài làm nhiệm vụ nào</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submitted_image_url</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(500)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">URL hình ảnh thực tế du khách chụp</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submitted_latitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(10,6)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tọa độ latitude thiết bị lúc chụp ảnh</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submitted_longitude</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(10,6)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tọa độ longitude thiết bị lúc chụp ảnh</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">distance_meters</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">double precision</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Khoảng cách tính toán từ vị trí đến trạm (mét)</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">confidence_score</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">double precision</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Điểm tin cậy do AI Vision phân tích (0.0 - 1.0)</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submissionstatusenum</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">APPROVED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REJECTED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Kết quả xét duyệt tự động của AI</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm nộp bài</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.6. Các Bảng Gamification & Vouchers Phụ Thuộc</h4>
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">vouchers</code></b>: Kho mã giảm giá ưu đãi toàn hệ thống và doanh nghiệp.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_vouchers</code></b>: Ví lưu trữ Voucher đã thu thập của du khách.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">tasks</code></b>: Thử thách trải nghiệm tại địa điểm du lịch.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_daily_quests</code></b>: Nhiệm vụ hàng ngày.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">achievements</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_achievements</code></b>: Hệ thống danh hiệu thành tích.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">badges</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_badges</code></b>: Huy hiệu kỷ niệm đạt được sau các chuyến đi.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_events</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_quests</code></b>: Sự kiện & nhiệm vụ tài trợ B2B.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">hidden_chests</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">player_hidden_tasks</code></b>: Rương kho báu ẩn trên bản đồ.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">6. Lược Đồ Dữ Liệu Service Social (Newsfeed, Companion & Chat)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.1. Sơ Đồ Thực Thể ERD (Service Social)</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2Vyc1siQmFuZyB1c2VycyJdIC0tPnwxLU4gWWV1IGNhdSBNYXRjaHwgTWF0Y2hpbmdbIkJhbmcgbWF0Y2hpbmdfcmVxdWVzdHMiXQogICAgQ2l0aWVzWyJCYW5nIGNpdGllcyJdIC0tPnwxLU4gVGhhbmggcGhvfCBNYXRjaGluZwogICAgVXNlcnMgLS0-fDEtTiBCYW4gYmV8IEZyaWVuZHNoaXBzWyJCYW5nIGZyaWVuZHNoaXBzIl0KICAgIFVzZXJzIC0tPnwxLU4gVGluIG5oYW58IE1lc3NhZ2VzWyJCYW5nIGNoYXRfbWVzc2FnZXMiXQogICAgVXNlcnMgLS0-fDEtTiBCYWkgdmlldHwgUG9zdHNbIkJhbmcgc29jaWFsX3Bvc3RzIl0KICAgIFRyaXBzWyJCYW5nIGl0aW5lcmFyaWVzIl0gLS4tPnxDbG9uZSBUcmlwfCBQb3N0cwogICAgUG9zdHMgLS0-fDEtTiBCaW5oIGx1YW58IENvbW1lbnRzWyJCYW5nIHBvc3RfY29tbWVudHMiXQogICAgUG9zdHMgLS0-fDEtTiBMdW90IHRoaWNofCBMaWtlc1siQmFuZyBwb3N0X2xpa2VzIl0" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.2. Chi Tiết Cấu Trúc Bảng Dữ Liệu</h3>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">6.2.1. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">matching_requests</code> (Yêu Cầu Tìm Bạn Đồng Hành)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh yêu cầu ghép đôi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Người dùng tạo yêu cầu</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">city_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">cities(city_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thành phố muốn đi cùng nhau</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">start_date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày bắt đầu chuyến đi chung</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">end_date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">date</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngày kết thúc chuyến đi chung</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">budget</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">numeric(18,2)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Ngân sách dự kiến</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travel_style</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travelstyle</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">travelstyle</code> Enum)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phong cách chuyến đi</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MATCHED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">CANCELLED</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái yêu cầu</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm phát yêu cầu</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">6.2.2. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">social_posts</code> (Nhật Ký Hành Trình & Bài Đăng Cộng Đồng)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh bài viết</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK, Index -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tác giả đăng bài</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itinerary_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries(itinerary_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chuyến đi đính kèm (Cho phép Clone Trip)</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">caption</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Nội dung văn bản bài viết</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">image_url</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">URL ảnh check-in thực tế</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_name</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tên địa điểm check-in trong bài</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">likes_count</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng số lượt thích bài viết</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">comments_count</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">integer</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">0</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tổng số bình luận</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">privacy_status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(20)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PUBLIC</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PRIVATE</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chế độ hiển thị trên Newsfeed</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm đăng bài</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">6.2.3. Các Bảng Mạng Xã Hội Phụ Thuộc</h4>
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chat_messages</code></b>: Kênh tin nhắn trò chuyện 1-1 và chat nhóm thời gian thực qua WebSocket.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">friendships</code></b>: Mạng lưới bạn bè và theo dõi lẫn nhau.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_likes</code></b>, <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_comments</code></b>, <b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_saves</code></b>: Lượt thích, bình luận và lưu trữ bài viết.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">7. Lược Đồ Dữ Liệu Service System Management (B2B & Admin)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">7.1. Sơ Đồ Thực Thể ERD (Service System Management)</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2Vyc1siQmFuZyB1c2VycyJdIDwtLT58MS0xIFByb2ZpbGUgQjJCfCBFbnRlcnByaXNlWyJCYW5nIGVudGVycHJpc2VfcHJvZmlsZXMiXQogICAgRW50ZXJwcmlzZSA8LS0-fE4tTiBDbyBzbyBraW5oIGRvYW5ofCBMb2NhdGlvbnNbIkJhbmcgbG9jYXRpb25zIl0KICAgIEVudGVycHJpc2UgLS0-fDEtTiBEZSB4dWF0IFBPSXwgU3VibWlzc2lvbnNbIkJhbmcgbG9jYXRpb25fc3VibWlzc2lvbnMiXQogICAgVXNlcnMgLS0-fEFkbWluIGR1eWV0IFBPSXwgU3VibWlzc2lvbnMKICAgIFVzZXJzIC0tPnwxLU4gVGlja2V0IGhvIHRyb3wgRmVlZGJhY2tzWyJCYW5nIHVzZXJfZmVlZGJhY2tzIl0" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">7.2. Chi Tiết Cấu Trúc Bảng Dữ Liệu</h3>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">7.2.1. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_profiles</code> (Hồ Sơ Doanh Nghiệp Đối Tác B2B)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh doanh nghiệp</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK, UNIQUE -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tài khoản đại diện doanh nghiệp</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">company_name</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tên công ty / Thương hiệu đăng ký</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">tax_code</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã số thuế doanh nghiệp</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">business_license_url</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">URL ảnh giấy phép đăng ký kinh doanh</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">contact_email</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(255)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Email liên hệ chính thức</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">contact_phone</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Số điện thoại hotline doanh nghiệp</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">address</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Địa chỉ trụ sở chính</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">kyc_status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprisestatus</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'PENDING'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ACTIVE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REJECTED</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái xét duyệt đối tác của Admin</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm đăng ký hồ sơ B2B</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">7.2.2. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code> (Đề Xuất Địa Điểm Từ Doanh Nghiệp)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submission_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh hồ sơ đề xuất</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_profiles(enterprise_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Doanh nghiệp gửi đề xuất</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations(location_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Địa điểm liên kết (nếu có)</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submission_type</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Loại đề xuất (Tạo mới / Cập nhật)</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">details</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Nội dung mô tả thông tin địa điểm đề xuất</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">submissionstatusenum</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">APPROVED</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REJECTED</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Kết quả duyệt của Admin</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">reviewed_by</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">No</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Admin thực hiện kiểm duyệt</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamp</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm tạo đề xuất</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">7.2.3. Bảng <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_feedbacks</code> (Ticket Khiếu Nại & Hỗ Trợ Khách Hàng)</h4>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Tên Cột</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Kiểu Dữ Liệu</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Not Null</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Giá Trị Mặc Định</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Ràng Buộc Khóa</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Diễn Giải Mục Đích Dữ Liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">feedback_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">gen_random_uuid()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">PK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Mã định danh ticket hỗ trợ</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_id</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uuid</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">FK -> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users(user_id)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Du khách gửi phản hồi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">feedback_type</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BUG</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SUGGESTION</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REPORT</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Phân loại ticket yêu cầu</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">content</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">text</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Nội dung mô tả chi tiết lỗi/phản hồi</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">status</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">varchar(50)</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">'PENDING'</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">CHECK (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PENDING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PROCESSING</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RESOLVED</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trạng thái tiến độ xử lý</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">created_at</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">timestamptz</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Yes</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">now()</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">-</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Thời điểm gửi ticket</td>
+</tr>
+</tbody>
+</table>
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">7.2.4. Các Bảng Quản Trị Hệ Thống Phụ Thuộc</h4>
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">business_location</code></b>: Bảng ghép nối N-N giữa Doanh nghiệp và Địa điểm kinh doanh.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">verification_logs</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_verification_logs</code></b>: Nhật ký ghi vết phê duyệt B2B / POI.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">system_settings</code></b>: Cấu hình hệ thống, tham số AI và thuật toán.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">system_metrics</code></b>: Giám sát hiệu năng hệ thống.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">activity_log</code></b>: Audit Log nhật ký bảo mật hệ thống.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">8. Sơ Đồ ERD Tổng Thể & Quy Tắc Bảo Mật Dữ Liệu</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">8.1. Sơ Đồ ERD Tổng Thể Liên Kết Các Service</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2VyU3ZjWyJTZXJ2aWNlIFVzZXIgKHVzZXJzLCB1c2VyX3Byb2ZpbGVzKSJdIDwtLT58MS1OIENodXllbiBkaXwgVHJhY2tTdmNbIlNlcnZpY2UgVHJhY2tpbmcgKGl0aW5lcmFyaWVzLCBjaGVja2luKSJdCiAgICBSZWNTdmNbIlNlcnZpY2UgUmVjb21tZW5kYXRpb24gKGxvY2F0aW9ucywgY2l0aWVzKSJdIC0tPnwxLU4gVHJhbSBkdW5nfCBUcmFja1N2YwogICAgVHJhY2tTdmMgLS0-fENoaWEgc2UgQ2xvbmUgVHJpcHwgU29jaWFsU3ZjWyJTZXJ2aWNlIFNvY2lhbCAoc29jaWFsX3Bvc3RzLCBtYXRjaGluZykiXQogICAgU3lzU3ZjWyJTZXJ2aWNlIFN5c3RlbSBNYW5hZ2VtZW50IChlbnRlcnByaXNlX3Byb2ZpbGVzKSJdIC0tPnxDYXAgbmhhdCBQT0kgJiBWb3VjaGVyc3wgUmVjU3ZjCiAgICBTeXNTdmMgLS0-fFBoYXQgaGFuaCBWb3VjaGVyc3wgVHJhY2tTdmM" alt="Technical Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">8.2. Quy Tắc Ràng Buộc Toàn Vẹn & Tối Ưu Truy Vấn</h3>
+
+1. <b style="font-weight: bold; color: #000000;">Chỉ mục tối ưu tìm kiếm (B-Tree Indexes):</b>
+   - Chỉ mục <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">idx_locations_city</code> trên <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations(city_id)</code> tăng tốc truy vấn địa điểm.
+   - Chỉ mục <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">idx_itineraries_status</code> trên <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">itineraries(status)</code> hỗ trợ dọn dẹp chuyến đi quá hạn.
+   - Chỉ mục kép <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">idx_chat_messages_sender</code> và <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">idx_chat_messages_receiver</code> tối ưu lịch sử chat.
+   - Chỉ mục <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">idx_social_posts_user</code> hỗ trợ tải nhanh Newsfeed.
+
+2. <b style="font-weight: bold; color: #000000;">Chính sách bảo mật cấp dòng (Row Level Security - RLS):</b>
+   - Các bảng nhạy cảm (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code>) áp dụng RLS chỉ chính chủ nhân tài khoản truy cập.
+   - Các bảng Master Data public (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">cities</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">categories</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">tags</code>) cấp quyền Read công khai cho du khách và Write cho Admin/Enterprise.
+
+</body>
+</html>
