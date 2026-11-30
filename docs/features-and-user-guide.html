@@ -137,7 +137,7 @@ The system serves 4 role tiers with distinct privileges:
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Admin</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Approve or reject B2B location and event submissions, manage user accounts and suspensions, moderate community feed posts, and respond to support tickets.</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/submissions</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/location-submissions</code></td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ The system serves 4 role tiers with distinct privileges:
 
 <div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBOZXdzZmVlZFsiU3ViLXRhYiBCYW4gVGluIE5ld3NmZWVkIl0gLS0-fEFjdGlvbnN8IFNvY2lhbEFjdGlvbnNbIlBvc3QsIExpa2UsIENvbW1lbnQsIENsb25lIFRyaXAiXQogICAgU3dpcGVbIlN1Yi10YWIgR2hlcCBEb2kgU3dpcGUiXSAtLT58SHlicmlkIFNjb3JlIE1hdGNofCBNYXRjaFJlc3VsdFsiVHJpZ2dlciBNYXRjaCBTdWNjZXNzIl0KICAgIE1hdGNoUmVzdWx0IC0tPnxBdXRvIE9wZW4gUm9vbXwgV2ViU29ja2V0Q2hhdFsiUmVhbC10aW1lIFdlYlNvY2tldCBDaGF0Il0" alt="Social Feed, Companion Matching, and Chat Workflow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
 
-<ul><li><b style="font-weight: bold; color: #000000;">Travel Journal & Clone Trip:</b> Post check-in stories, like, comment, and use the <b style="font-weight: bold; color: #000000;">Clone Trip</b> feature to replicate public itineraries into personalized trips.</li><li><b style="font-weight: bold; color: #000000;">Travel Companion Matching:</b> Match with co-travelers via a card-swiping interface powered by Hybrid Score algorithms. Mutual right swipes automatically provision a private chat room.</li><li><b style="font-weight: bold; color: #000000;">Real-Time WebSocket Chat:</b> 1-on-1 direct messaging and group chat rooms over persistent, secure WebSocket connections.</li></ul>
+<ul><li><b style="font-weight: bold; color: #000000;">Travel Journal & Clone Trip:</b> Post check-in stories, like, comment, and use the <b style="font-weight: bold; color: #000000;">Clone Trip</b> feature to replicate public itineraries into personalized trips.</li><li><b style="font-weight: bold; color: #000000;">Travel Companion Matching:</b> Discover and match with compatible co-travelers based on destination preferences and travel styles.</li><li><b style="font-weight: bold; color: #000000;">Direct Messaging:</b> 1-on-1 direct messaging communication channels between connected travel companions.</li></ul>
 
 <h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.3. Gamification, Points & Voucher Redemption</h3>
 
@@ -238,14 +238,14 @@ The system serves 4 role tiers with distinct privileges:
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Auth & OAuth</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LoginScreen.js</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RegisterScreen.js</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_sessions</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/login</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/google</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/login</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/auth/google-login</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Bcrypt password verification, Google OAuth validation, JWT token issuance, session persistence.</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">AI Itinerary Planning</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripInputForm</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen.js</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">planning_sessions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">locations</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/locations/recommend</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/suggestions/recommend</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Computes Jaccard Similarity scores matching traveler tags against candidate POIs.</td>
 </tr>
 <tr style="background-color: #ffffff;">
@@ -259,56 +259,56 @@ The system serves 4 role tiers with distinct privileges:
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">AI Vision Check-in Validation</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TaskDetail.js</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">task_submissions</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/tasks/photo/submit</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/submissions/submit-photo</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Backend proxy service calls Gemini AI Vision API to validate on-site photographs.</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Community Feed & Clone Trip</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialFeedScreen.jsx</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">social_posts</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">post_likes</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/community/posts</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/community/posts/{post_id}/clone-itinerary</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Feed publishing, likes, comments, and cloning public itineraries into user trips.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/posts</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Feed publishing, likes, comments, and sharing travel stories.</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Card-Swipe Matching</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Travel Companion Matching</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FindCompanionsScreen.jsx</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">matching_requests</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/community/match</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Companion matching powered by the multi-criteria Hybrid Score algorithm.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/companions</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Companion matching powered by destination preferences and travel styles.</td>
 </tr>
 <tr style="background-color: #ffffff;">
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">WebSocket Chat</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Direct Messaging</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen.jsx</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">chat_messages</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/ws/chat</code> (WebSocket)</td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;">Real-time bi-directional messaging channels for direct chats and travel groups.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/social/messages</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Direct chat messaging channels between connected travel companions.</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Daily Check-in & Quests</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Travel_trip.js</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_daily_quests</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/attendance</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/daily-attendance/{user_id}</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Maintains daily attendance streaks and awards EXP and Coins for completed quests.</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">3D Treasure Chests</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/Map/</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">hidden_chests</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">player_hidden_tasks</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/hidden-quests/claim</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/gamification/claim-treasure/{user_id}</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Unlocks 3D treasure chest discoveries based on physical GPS proximity.</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Leaderboards & Vouchers</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Leaderboard.jsx</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VoucherModal</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_profiles</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">vouchers</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_vouchers</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/vouchers/claim</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/vouchers/{voucher_id}/claim</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Queries leaderboard standings and redeems earned Coins for enterprise vouchers.</td>
 </tr>
 <tr style="background-color: #ffffff;">
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">AI Support & Support Tickets</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SupportChatbot/</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserProfile.js</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_feedbacks</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/support/chatbot</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/support/feedback</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/support/chat</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/support/tickets</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Delivers 24/7 conversational support and routes escalated complaints to Admin.</td>
 </tr>
 <tr style="background-color: #f9f9f9;">
@@ -322,7 +322,7 @@ The system serves 4 role tiers with distinct privileges:
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Admin Moderation</b></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">location_submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">users</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">user_feedbacks</code></td>
-<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/users</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/location-submissions</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/admin/users</code></td>
 <td style="border: 1px solid #cccccc; padding: 9px 12px;">Moderates POI submissions, applies user account sanctions, and answers tickets.</td>
 </tr>
 </tbody>
