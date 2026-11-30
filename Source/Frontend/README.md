@@ -1,70 +1,122 @@
-# Getting Started with Create React App
+# Smart Tourism Vietnam – Frontend Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend client application for the **Smart Tourism Vietnam** platform, built with **React 19** and wrapped with **Capacitor** for Android mobile distribution.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ✨ Features
 
-### `npm start`
+- **Interactive Maps & Navigation:** Leaflet-based interactive maps displaying locations, points of interest, and itinerary stops with live routing.
+- **AI-Powered Check-in:** Camera integration for capturing on-site check-in photos verified by Google Gemini AI.
+- **Gamification & Quests:** Daily Quests, Daily Check-in streaks, Hidden Treasure Chest discovery, Leaderboards, and Achievements.
+- **Real-Time Social Quests & Chat:** Multiplayer co-op quests and live chat powered by WebSocket and Redis Pub/Sub.
+- **Automated Itinerary Planning:** Interactive step-by-step trip planner with budget and tag customization.
+- **Enterprise Portal:** Business location registration, event creation, and voucher campaign management.
+- **Admin Moderation:** Management dashboard for verifying enterprise profiles and moderating community posts.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Tech Stack
 
-### `npm test`
+| Category | Technology |
+|----------|------------|
+| UI Framework | **React 19** |
+| Mobile Runtime | **Capacitor 6+** (Android target) |
+| Mapping Engine | **Leaflet** / **React-Leaflet** |
+| Auth & Backend Services | **Supabase JS Client**, **Axios** |
+| UI Icons & Styling | **Lucide React**, Modern CSS |
+| Build Tooling | **Create React App** / **Webpack** |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 📁 Directory Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+Frontend/
+├── android/                    # Native Android Capacitor project
+├── public/                     # Static HTML template and public assets
+├── src/
+│   ├── components/             # Reusable UI components (Modals, Cards, Navbars)
+│   ├── config/                 # Application configuration & API endpoint settings
+│   ├── hooks/                  # Custom React hooks
+│   ├── lib/                    # Third-party integrations (Supabase client)
+│   ├── navigation/             # App navigation routing
+│   ├── platform/               # Platform-specific utilities (Web vs. Native Android)
+│   ├── screens/                # Main feature screens (Home, Explore, Planning, Quests, Admin)
+│   ├── services/               # API service clients (Axios requests)
+│   ├── utils/                  # Helper functions & formatting utilities
+│   ├── App.js                  # Root application component
+│   └── index.js                # React DOM entry point
+├── package.json                # Project dependencies and npm scripts
+└── .env.example                # Sample environment configuration
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🚀 Getting Started
 
-### `npm run eject`
+### Prerequisites
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **Node.js** >= 18.0.0
+- **npm** >= 9.0.0
+- **Android Studio & SDK** (optional, required only for native Android APK builds)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 1. Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+cd Source/Frontend
+npm install
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 2. Environment Configuration
 
-## Learn More
+Copy the example environment file and configure the backend URL and third-party keys:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+cp .env.example .env
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `REACT_APP_API_URL` | Backend API Base URL (e.g. `http://localhost:8000` or production URL) | Yes |
+| `REACT_APP_SUPABASE_URL` | Supabase project URL | Yes |
+| `REACT_APP_SUPABASE_ANON_KEY` | Supabase anonymous public key | Yes |
+| `REACT_APP_GOOGLE_CLIENT_ID` | Google OAuth Client ID for Google Login | Optional |
+| `REACT_APP_AUTH_REDIRECT_URL` | OAuth redirect callback URL | Optional |
 
-### Code Splitting
+### 3. Run Development Server
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm start
+```
 
-### Analyzing the Bundle Size
+Runs the application in development mode at [http://localhost:3000](http://localhost:3000).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 4. Build for Production
 
-### Making a Progressive Web App
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Compiles optimized production assets into the `build/` directory ready for deployment (e.g. Vercel).
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📱 Mobile APK Build (Android)
 
-### Deployment
+1. Build the production web bundle:
+   ```bash
+   npm run build
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+2. Sync assets with the Capacitor Android project:
+   ```bash
+   npx cap sync android
+   ```
 
-### `npm run build` fails to minify
+3. Open the Android project in Android Studio:
+   ```bash
+   npx cap open android
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+4. Build or run the signed APK directly from Android Studio.
