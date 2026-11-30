@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>System Architecture Specification - Smart Tourism System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #f9f9f9;
+            border-left: 4px solid #3d85c6;
+            margin: 20px 0;
+            padding: 12px 18px;
+            color: #444444;
+            font-style: italic;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">SMART TOURISM SYSTEM ARCHITECTURE SPECIFICATION</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. System Architecture Overview</h2>
+
+This document specifies the Services Structure and Module Decomposition for the <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>.
+
+The system is designed with a microservices-ready architecture comprising 5 core services adhering to the Single Responsibility Principle, supporting independent horizontal scalability, and guaranteeing high data security.
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Services & Component Modules Summary</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Service Name</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Core Business Responsibility</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Component Modules</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">User Service</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Account management, JWT authentication, RBAC authorization, profile maintenance, and preference tracking.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">User Management, User Preferences, Authentication & RBAC</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Recommendation Service</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Location (POI) catalog storage, automated planning, and personalized recommendations powered by Jaccard similarity algorithms.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">POI Catalog, Preference Matching Engine, Planning Session Manager</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Tracking Service</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Trip and itinerary records, day-by-day stop distribution, GPS check-in verification, AI Vision validation, and gamification mechanics.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Itinerary & Stop Manager, GPS Real-time Tracker, AI Check-in Validator, Gamification & Voucher Engine</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Social Service</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Travel social network, card-swipe companion matching, and real-time WebSocket messaging.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Newsfeed & Clone Trip, Companion Matching, Real-time WebSocket Chat</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">System Management Service</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">B2B enterprise portal, proposed location moderation, AI customer support, and system audit logging.</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">B2B Partner Portal, Moderation Engine, AI Customer Support, Audit & Monitoring Log</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Detailed Architecture: User Service (User & Authentication)</h2>
+
+The User Service oversees account registration, login verification, and role-based access control. It maintains user profiles (budget range, travel style preferences, travel pace) as input data for downstream recommendation algorithms.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.1. User Service Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRbIkNsaWVudCBBcHAgLyBXZWIiXSAtLT4gQXV0aE1vZHVsZVsiTW9kdWxlIEF1dGhlbnRpY2F0aW9uICYgUkJBQyAoSldUIFNlc3Npb24pIl0KICAgIENsaWVudCAtLT4gUHJvZmlsZU1vZHVsZVsiTW9kdWxlIFVzZXIgTWFuYWdlbWVudCAoUHJvZmlsZSAmIEVYUCkiXQogICAgQ2xpZW50IC0tPiBQcmVmTW9kdWxlWyJNb2R1bGUgVXNlciBQcmVmZXJlbmNlcyAoVGFnIFdlaWdodHMgJiBIaXN0b3J5KSJdCgogICAgQXV0aE1vZHVsZSAtLT4gREJVc2Vyc1siQmFuZyB1c2VycyAmIHVzZXJfc2Vzc2lvbnMiXQogICAgUHJvZmlsZU1vZHVsZSAtLT4gREJQcm9maWxlc1siQmFuZyB1c2VyX3Byb2ZpbGVzIl0KICAgIFByZWZNb2R1bGUgLS0-IERCUHJlZnNbIkJhbmcgcHJlZmVyZW5jZV90YWdfd2VpZ2h0cyAmIGNhdGVnb3J5X3Zpc2l0X2hpc3RvcnkiXQ" alt="User Service Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.2. Component Modules</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">User Management Module:</b> Manages public identity (full name, avatar, contact info, bio), identity verification (KYC), and traveler level statistics.</li><li><b style="font-weight: bold; color: #000000;">User Preferences Module:</b> Maintains tag weights (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">preference_tag_weights</code>) and automatically tracks category interaction history (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">category_visit_history</code>).</li><li><b style="font-weight: bold; color: #000000;">Authentication & RBAC Module:</b> Handles registration, Bcrypt / Google OAuth login, JWT refresh token lifecycle, and role-based permissions across 3 access roles (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">USER</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ENTERPRISE</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ADMIN</code>).</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Detailed Architecture: Recommendation Service (POI & Recommendation)</h2>
+
+The Recommendation Service manages the location and POI data repository, geospatial coordinates, and the personalized itinerary recommendation engine.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. Recommendation Service Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRbIkNsaWVudCBBcHAiXSAtLT4gU2Vzc2lvbk1vZHVsZVsiTW9kdWxlIFBsYW5uaW5nIFNlc3Npb24gTWFuYWdlciJdCiAgICBTZXNzaW9uTW9kdWxlIC0tPiBFbmdpbmVNb2R1bGVbIk1vZHVsZSBQcmVmZXJlbmNlIE1hdGNoaW5nIEVuZ2luZSAoSmFjY2FyZCBTaW1pbGFyaXR5KSJdCiAgICBDYXRhbG9nTW9kdWxlWyJNb2R1bGUgUE9JIENhdGFsb2ciXSAtLT4gRW5naW5lTW9kdWxlCiAgICBFbmdpbmVNb2R1bGUgLS0-IFRvcFBPSXNbIkRhbmggc2FjaCBQT0kgZ29pIHkgKFRvcCBTY29yaW5nIFBPSXMpIl0KCiAgICBDYXRhbG9nTW9kdWxlIC0tPiBEQlBvaVsiQmFuZyBsb2NhdGlvbnMsIGNpdGllcywgdGFncywgY2F0ZWdvcmllcyJdCiAgICBTZXNzaW9uTW9kdWxlIC0tPiBEQlNlc3Npb25bIkJhbmcgcGxhbm5pbmdfc2Vzc2lvbnMiXQ" alt="Recommendation Service Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.2. Component Modules</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">POI Catalog Module:</b> Stores GPS coordinates, addresses, price ranges, operating hours, descriptions, and media collections for locations.</li><li><b style="font-weight: bold; color: #000000;">Preference Matching Engine Module:</b> Utilizes Jaccard Similarity algorithms to match traveler preference tags against location characteristics.</li><li><b style="font-weight: bold; color: #000000;">Planning Session Manager Module:</b> Captures trip input parameters (budget, party size, travel dates) to generate recommended POI sets.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Detailed Architecture: Tracking Service (Trip & Gamification)</h2>
+
+The Tracking Service manages traveler itineraries, distributes stops across travel days, verifies on-site GPS coordinates, validates check-in photos with Gemini AI Vision, and powers gamification quests and reward mechanics.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.1. Tracking Service Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRbIkNsaWVudCBBcHAiXSAtLT4gVHJpcE1hbmFnZXJbIk1vZHVsZSBJdGluZXJhcnkgJiBTdG9wIE1hbmFnZXIiXQogICAgQ2xpZW50IC0tPiBHUFNUcmFja2VyWyJNb2R1bGUgR1BTIFJlYWwtdGltZSBUcmFja2VyIl0KICAgIEdQU1RyYWNrZXIgLS0-IEFJVmFsaWRhdG9yWyJNb2R1bGUgQUkgQ2hlY2staW4gVmFsaWRhdG9yIChHZW1pbmkgVmlzaW9uKSJdCiAgICBDbGllbnQgLS0-IEdhbWlmaWNhdGlvblsiTW9kdWxlIEdhbWlmaWNhdGlvbiAmIFZvdWNoZXIgRW5naW5lIl0KCiAgICBUcmlwTWFuYWdlciAtLT4gREJUcmlwc1siQmFuZyBpdGluZXJhcmllcywgaXRpbmVyYXJ5X2RheXMsIGl0aW5lcmFyeV9zdG9wcyJdCiAgICBBSVZhbGlkYXRvciAtLT4gREJTdWJtaXNzaW9uc1siQmFuZyBjaGVja2luX3Byb2dyZXNzICYgdGFza19zdWJtaXNzaW9ucyJdCiAgICBHYW1pZmljYXRpb24gLS0-IERCVm91Y2hlcnNbIkJhbmcgdm91Y2hlcnMsIHVzZXJfdm91Y2hlcnMsIHRhc2tzLCBjaGVzdHMiXQ" alt="Tracking Service Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.2. Component Modules</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Itinerary & Stop Manager Module:</b> Persists itineraries and breaks down selected POIs into chronological daily stops.</li><li><b style="font-weight: bold; color: #000000;">GPS Real-time Tracker & AI Validator Module:</b> Evaluates traveler GPS proximity against location geofences and submits captured photos to Gemini AI for anti-fraud validation.</li><li><b style="font-weight: bold; color: #000000;">Gamification & Voucher Engine Module:</b> Manages Daily Quests, Hidden Treasure Chests on the map, Reward Points / Badges, and voucher redemption.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">6. Detailed Architecture: Social Service (Newsfeed, Companion & Chat)</h2>
+
+The Social Service provides community interaction channels, a social newsfeed for sharing travel stories, card-swiping travel companion matching, and real-time messaging.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.1. Social Service Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRbIkNsaWVudCBBcHAiXSAtLT4gRmVlZE1vZHVsZVsiTW9kdWxlIE5ld3NmZWVkICYgQ2xvbmUgVHJpcCJdCiAgICBDbGllbnQgLS0-IE1hdGNoTW9kdWxlWyJNb2R1bGUgQ29tcGFuaW9uIE1hdGNoaW5nIChIeWJyaWQgU2NvcmUpIl0KICAgIENsaWVudCAtLT4gQ2hhdE1vZHVsZVsiTW9kdWxlIFJlYWwtdGltZSBXZWJTb2NrZXQgQ2hhdCJdCgogICAgRmVlZE1vZHVsZSAtLT4gREJQb3N0c1siQmFuZyBzb2NpYWxfcG9zdHMsIHBvc3RfbGlrZXMsIHBvc3RfY29tbWVudHMiXQogICAgTWF0Y2hNb2R1bGUgLS0-IERCTWF0Y2hbIkJhbmcgbWF0Y2hpbmdfcmVxdWVzdHMiXQogICAgQ2hhdE1vZHVsZSAtLT4gREJDaGF0WyJCYW5nIGNoYXRfbWVzc2FnZXMgJiBTb2NrZXQgU2VydmVyIl0" alt="Social Service Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.2. Component Modules</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Newsfeed & Clone Trip Module:</b> Enables travelers to publish check-in posts, like, comment, and duplicate public itineraries (Clone Trip).</li><li><b style="font-weight: bold; color: #000000;">Companion Matching Module:</b> Computes compatibility using a Hybrid Score algorithm to match travel companions via a swipe-card UI.</li><li><b style="font-weight: bold; color: #000000;">Real-time WebSocket Chat Module:</b> Maintains bi-directional real-time chat channels between matched companions and co-travelers in shared trips.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">7. Detailed Architecture: System Management Service (B2B & Admin)</h2>
+
+The System Management Service provides the B2B enterprise partner portal, administrative moderation tools, and automated customer support services.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">7.1. System Management Service Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBFbnRlcnByaXNlQ2xpZW50WyJCMkIgRW50ZXJwcmlzZSBQb3J0YWwiXSAtLT4gUGFydG5lck1vZHVsZVsiTW9kdWxlIEIyQiBQYXJ0bmVyIFBvcnRhbCAoTG9jYXRpb25zICYgQ2FtcGFpZ25zKSJdCiAgICBBZG1pbkNsaWVudFsiQWRtaW4gV2ViIFBhbmVsIl0gLS0-IE1vZGVyYXRpb25Nb2R1bGVbIk1vZHVsZSBNb2RlcmF0aW9uIEVuZ2luZSAoUE9JICYgVXNlciBCYW5zKSJdCiAgICBVc2VyQ2xpZW50WyJDbGllbnQgQXBwIl0gLS0-IFN1cHBvcnRNb2R1bGVbIk1vZHVsZSBBSSBTdXBwb3J0ICYgU3lzdGVtIE1vbml0b3JpbmciXQoKICAgIFBhcnRuZXJNb2R1bGUgLS0-IERCRW50ZXJwcmlzZVsiQmFuZyBlbnRlcnByaXNlX3Byb2ZpbGVzICYgbG9jYXRpb25fc3VibWlzc2lvbnMiXQogICAgTW9kZXJhdGlvbk1vZHVsZSAtLT4gREJMb2dzWyJCYW5nIHZlcmlmaWNhdGlvbl9sb2dzICYgdXNlcl9mZWVkYmFja3MiXQogICAgU3VwcG9ydE1vZHVsZSAtLT4gREJNZXRyaWNzWyJCYW5nIHN5c3RlbV9tZXRyaWNzICYgc3lzdGVtX3NldHRpbmdzIl0" alt="System Management Service Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">7.2. Component Modules</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">B2B Partner Portal Module:</b> Enterprises update legal business profiles, register commercial POIs, and launch O2O events and voucher promotions.</li><li><b style="font-weight: bold; color: #000000;">Moderation Engine Module:</b> Admins review proposed POI submissions (Approve / Reject) and handle account suspensions for terms-of-service violations.</li><li><b style="font-weight: bold; color: #000000;">AI Support & System Monitoring Module:</b> 24/7 AI conversational assistant answering inquiries, coupled with server health telemetry monitoring (CPU, RAM, latency).</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">8. High-Level Architecture & Inter-Service Data Flows</h2>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBVc2VyU3ZjWyJTZXJ2aWNlIFVzZXIgKFBoYW4gcXV5ZW4gJiBQcm9maWxlKSJdIDwtLT58QXV0aCAmIFByZWZzfCBSZWNTdmNbIlNlcnZpY2UgUmVjb21tZW5kYXRpb24gKEdvaSB5IFBPSSkiXQogICAgUmVjU3ZjIC0tPnxEYW5oIHNhY2ggUE9JfCBUcmFja1N2Y1siU2VydmljZSBUcmFja2luZyAoVGFvIHRyaXAgJiBDaGVjay1pbikiXQogICAgVXNlclN2YyA8LS0-fFVzZXIgSW5mb3wgVHJhY2tTdmMKICAgIFRyYWNrU3ZjIC0tPnxDbG9uZSBUcmlwICYgQWN0aXZpdHl8IFNvY2lhbFN2Y1siU2VydmljZSBTb2NpYWwgKE5ld3NmZWVkICYgQ2hhdCkiXQogICAgVXNlclN2YyA8LS0-fEZyaWVuZHNoaXBzICYgUHJvZmlsZXwgU29jaWFsU3ZjCiAgICBTeXNTdmNbIlNlcnZpY2UgU3lzdGVtIE1hbmFnZW1lbnQgKEVudGVycHJpc2UgJiBBZG1pbikiXSAtLT58RHV5ZXQgUE9JICYgVm91Y2hlcnN8IFJlY1N2YwogICAgU3lzU3ZjIC0tPnxQaGF0IGhhbmggVm91Y2hlcnMgJiBFdmVudHN8IFRyYWNrU3Zj" alt="High-Level Architecture and Data Communication Flow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+</body>
+</html>
