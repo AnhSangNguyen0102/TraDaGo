@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>UI/UX Design Specification - Smart Tourism System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #f9f9f9;
+            border-left: 4px solid #3d85c6;
+            margin: 20px 0;
+            padding: 12px 18px;
+            color: #444444;
+            font-style: italic;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">SMART TOURISM UI/UX DESIGN SPECIFICATION</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. User Interface Design Overview</h2>
+
+This document specifies the Frontend UI/UX Architecture, screen navigation hierarchy, and component matrix for the <b style="font-weight: bold; color: #000000;">Smart Tourism System</b>.
+
+The application is engineered with a mobile-first philosophy, incorporating gamification elements, interactive field maps, and real-time social networking.
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Frontend Architecture & Technology Stack</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.1. Cross-Platform Runtime</h3>
+The frontend client is built on <b style="font-weight: bold; color: #000000;">React 19</b> and encapsulated using the <b style="font-weight: bold; color: #000000;">Capacitor Container</b>, supporting native Android APK packaging alongside a Progressive Web App (PWA):
+
+<ul><li><b style="font-weight: bold; color: #000000;">Navigation Controller:</b> Managed via reactive <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">currentScreen</code> state coupled with <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screenHistoryRef</code> navigation stack tracking in root <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">App.js</code>.</li><li><b style="font-weight: bold; color: #000000;">Geospatial Mapping:</b> Leaflet.js paired with OpenStreetMap tiles displaying real-time GPS locations and itinerary stops.</li><li><b style="font-weight: bold; color: #000000;">Real-Time Communication:</b> WebSocket connections powering 1-on-1 direct messaging, trip group chat rooms, and push event notifications.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.2. UI/UX Design System Elements</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Floating Gamification Heads-Up Display (HUD Bar):</b> Persistent top status bar displaying Traveler Level, Tier Badge, Coin balance, and EXP progress bar.</li><li><b style="font-weight: bold; color: #000000;">Micro-Interaction Animations:</b> 3D Treasure Chest opening effects (HTML5 Canvas particles), Fog of War map discovery (SVG mask), and responsive elastic buttons ("Squishy Buttons").</li><li><b style="font-weight: bold; color: #000000;">Interactive Mascot Assistant:</b> Draggable floating mascot delivering contextual speech bubbles, hints, and travel recommendations.</li><li><b style="font-weight: bold; color: #000000;">Native Camera & QR Scanner Integration:</b> Automatically triggers native Capacitor hardware scanner on Android or fallback Web scanner on browsers.</li><li><b style="font-weight: bold; color: #000000;">Dark Mode & Audio FX (BGM/SFX):</b> Eye-friendly Dark Mode with optional ambient background music and gamified sound effects.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Core Screen Structure & Navigation Hierarchy</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.1. Main Screen Navigation Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBBcHBbIkFwcC5qcyAoQ3VycmVudFNjcmVlbiAmIEhpc3RvcnlTdGFjaykiXSAtLT4gQXV0aEZsb3dbIkx1b25nIEF1dGggJiBHdWVzdCJdCiAgICBBcHAgLS0-IE1haW5UYWJzWyJMdW9uZyBVc2VyIChNYWluVGFicykiXQogICAgQXBwIC0tPiBFbnRlcnByaXNlVGFic1siTHVvbmcgQjJCIChFbnRlcnByaXNlVGFicykiXQogICAgQXBwIC0tPiBBZG1pbk1vZGVyYXRpb25bIkx1b25nIEFkbWluIChBZG1pbk1vZGVyYXRpb25TY3JlZW4pIl0KCiAgICBBdXRoRmxvdyAtLT4gU3BsYXNoWyJTcGxhc2hTY3JlZW4iXQogICAgQXV0aEZsb3cgLS0-IFdlbGNvbWVbIldlbGNvbWVTY3JlZW4iXQogICAgQXV0aEZsb3cgLS0-IExvZ2luWyJMb2dpblNjcmVlbiAvIE9BdXRoIl0KICAgIEF1dGhGbG93IC0tPiBSZWdpc3RlclsiUmVnaXN0ZXJTY3JlZW4gKE9UUCkiXQoKICAgIE1haW5UYWJzIC0tPiBIb21lVGFiWyJUYWIgSG9tZSAoVHJhdmVsX3RyaXApIl0KICAgIE1haW5UYWJzIC0tPiBNYXBUYWJbIlRhYiBMb2NhdGlvbiAoTGVhZmxldCBNYXApIl0KICAgIE1haW5UYWJzIC0tPiBTb2NpYWxUYWJbIlRhYiBGcmllbmRzIChGZWVkLCBTd2lwZSwgQ2hhdCkiXQogICAgTWFpblRhYnMgLS0-IExlYWRlclRhYlsiVGFiIExlYWRlcmJvYXJkIl0KICAgIE1haW5UYWJzIC0tPiBQcm9maWxlVGFiWyJUYWIgUHJvZmlsZSAoVXNlclByb2ZpbGUpIl0" alt="Main Screen Navigation Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. Startup & Authentication Flow (Auth & Guest Flow)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. Authentication Process Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IExSCiAgICBTcGxhc2hbIlNwbGFzaFNjcmVlbiJdIC0tPiBXZWxjb21lWyJXZWxjb21lU2NyZWVuIl0KICAgIFdlbGNvbWUgLS0-fE9wdGlvbiAxOiBEYW5nIG5oYXB8IExvZ2luWyJMb2dpblNjcmVlbiJdCiAgICBXZWxjb21lIC0tPnxPcHRpb24gMjogRGFuZyBreXwgUmVnaXN0ZXJbIlJlZ2lzdGVyU2NyZWVuIl0KICAgIFdlbGNvbWUgLS0-fE9wdGlvbiAzOiBDaG9pIG5nYXl8IEd1ZXN0WyJNYWluVGFicyAoR3Vlc3QgTW9kZSkiXQogICAgTG9naW4gLS0-fFhhYyB0aHVjIHRoYW5oIGNvbmd8IE1haW5UYWJzWyJNYWluVGFicyAvIEVudGVycHJpc2VUYWJzIC8gQWRtaW4iXQogICAgUmVnaXN0ZXIgLS0-fFhhYyB0aHVjIE9UUHwgVHV0b3JpYWxbIlR1dG9yaWFsU2NyZWVuIl0KICAgIFR1dG9yaWFsIC0tPiBMb2dpbg" alt="Authentication Flow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.2. Authentication Screens Catalog</h3>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Screen Name</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Source File</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Access Permission</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Business Purpose & Description</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SplashScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/SplashScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">All</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Displays brand splash screen while preloading assets and initializing session state.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">WelcomeScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/WelcomeScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">All</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Onboarding welcome screen presenting 3 options: Sign In, Sign Up, or Explore as Guest.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LoginScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Auth/LoginScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Guest</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Email/Password login and one-tap Google OAuth 2.0 authentication.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RegisterScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Auth/RegisterScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Guest</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Account registration flow with 6-digit email OTP verification step.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ForgotPasswordScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Auth/ForgotPasswordScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Guest</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Three-step password recovery via email verification OTP.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TutorialScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/TutorialScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">New User</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Newbie onboarding tutorial walkthrough granting initial Welcome Gift rewards.</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Main User Flow (MainTabs)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.1. Trip Creation & Stop Exploration Workflow Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IExSCiAgICBIb21lWyJUYWIgSG9tZSAvIE1haW5UYWJzIl0gLS0-IEZvcm1bIlRyaXBJbnB1dEZvcm0gKEJ1ZGdldCAmIFRhZ3MpIl0KICAgIEZvcm0gLS0-IFJlY1siUGxhblJlY29tbWVuZFNjcmVlbiAoU2NvcmluZyBQT0kpIl0KICAgIFJlYyAtLT4gU2VsZWN0WyJEdSBraGFjaCBjaG9uIFBPSXMgdGh1IGNvbmciXQogICAgU2VsZWN0IC0tPiBDcmVhdGVUcmlwWyJBUEkgL2FwaS90cmlwcy9jcmVhdGUgKFBoYW4gYm8gbmdheSkiXQogICAgQ3JlYXRlVHJpcCAtLT4gRGV0YWlsWyJUcmlwRGV0YWlsU2NyZWVuIChUcmlwIERhc2hib2FyZCkiXQogICAgRGV0YWlsIC0tPiBUYXNrWyJUYXNrRGV0YWlsIChDaGVjay1pbiBHUFMgJiBBSSkiXQ" alt="Trip Creation and Stop Exploration Flow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">5.2. Primary MainTabs Components</h3>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.1. Home Tab – Travel Dashboard (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Travel_trip.js</code>)</h4>
+<ul><li>Monitors active itineraries and visit completion for planned stops.</li><li>Daily Check-in Streak widget awarding Coins and EXP.</li><li>Daily Quests Widget displaying actionable daily milestones.</li><li>Primary CTA button initiating new trip planning via <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripInputForm</code>.</li></ul>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.2. Trip Creation & Location Selection Pipeline</h4>
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripInputForm</code></b>: Captures trip constraints: Target City, Maximum Budget, Group Size, Travel Dates, and Preference Tags.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen</code></b>: Calls recommendation API to compute Jaccard Similarity scores and display personalized candidate POIs. Travelers manually select their preferred stops.</li><li><b style="font-weight: bold; color: #000000;">Itinerary Generation & Day Distribution:</b> Invokes <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/api/trips/create</code> to persist the itinerary and distribute selected stops evenly across scheduled days.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripDetailScreen</code></b>: Comprehensive trip management dashboard featuring route maps, day-by-day check-in progress, and budget summaries.</li></ul>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.3. Location Tab – Interactive Map & Field Exploration (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/Map/</code>)</h4>
+<ul><li>Interactive Leaflet.js map tracking live traveler GPS coordinates and plotted stop locations.</li><li>Background GPS geofencing detecting nearby Hidden Treasure Chests (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">hidden_chests</code>) and enterprise promotional campaigns (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">enterprise_events</code>).</li><li>Triggers 3D chest opening animations (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChestOpeningAnimation</code>) or quest modal dialogues (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">QuestModal</code>).</li></ul>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.4. Friends Tab – Community Feed & Companion Matching (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/MainTabs/</code>)</h4>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBGcmllbmRzWyJUYWIgRnJpZW5kcyBTdWItdGFicyJdIC0tPiBGZWVkWyJTdWItdGFiIEJhbiB0aW4gKFNvY2lhbEZlZWRTY3JlZW4pIl0KICAgIEZyaWVuZHMgLS0-IFN3aXBlWyJTdWItdGFiIEdoZXAgZG9pIChGaW5kQ29tcGFuaW9uc1NjcmVlbikiXQogICAgRnJpZW5kcyAtLT4gQ2hhdFsiU3ViLXRhYiBUcm8gY2h1eWVuIChDaGF0U2NyZWVuIFdlYlNvY2tldCkiXQoKICAgIEZlZWQgLS0-IENsb25lWyJBY3Rpb246IENsb25lIFRyaXAgKFRhbyBjaHV5ZW4gZGkgbW9pKSJdCiAgICBTd2lwZSAtLT4gSHlicmlkWyJBUEkgTWF0Y2ggSHlicmlkIFNjb3JlIl0KICAgIEh5YnJpZCAtLT4gTWF0Y2hTdWNjZXNzWyJUcmlnZ2VyIFNvY2tldCAtPiBBdXRvIENoYXQgUm9vbSJd" alt="Social Sub-tabs and Matching Flow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<ul><li><b style="font-weight: bold; color: #000000;">Community Feed Sub-tab (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialFeedScreen.jsx</code>):</b> Travel social feed featuring posts, photo check-ins, likes, comments, and the <b style="font-weight: bold; color: #000000;">Clone Trip</b> feature to copy public itineraries.</li><li><b style="font-weight: bold; color: #000000;">Companion Matching Sub-tab (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FindCompanionsScreen.jsx</code>):</b> Swipe-based travel companion matching powered by the Hybrid Score compatibility algorithm. Mutual matches immediately launch a private chat room.</li><li><b style="font-weight: bold; color: #000000;">Chat Sub-tab (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen.jsx</code>):</b> Real-time direct and group messaging interface over WebSocket.</li></ul>
+
+<h4 style="color: #274e13; font-size: 12pt; font-weight: bold; margin-top: 20px;">5.2.5. Leaderboard & Traveler Profile Tabs</h4>
+<ul><li><b style="font-weight: bold; color: #000000;">Leaderboard Tab (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Leaderboard.jsx</code>):</b> Regional and global rankings by Level, Reward Points, and Tier Badges.</li><li><b style="font-weight: bold; color: #000000;">Profile Tab (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserProfile.js</code>):</b> Displays traveler level, Coins balance, EXP bar, unlocked Achievement Badges, and preference settings.</li><li><b style="font-weight: bold; color: #000000;">Voucher Wallet (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">VoucherModal</code>):</b> Stores collected discount vouchers and facilitates voucher redemption via points.</li><li><b style="font-weight: bold; color: #000000;">Trip History Screens (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HistoryScreen</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HistoryDetail</code>):</b> Reviews logs and actual expenditures of completed trips.</li><li><b style="font-weight: bold; color: #000000;">AI Customer Support (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SupportChatbot</code>):</b> Embedded conversational bot answering traveler questions 24/7.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">6. B2B Enterprise Portal Flow (EnterpriseTabs)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.1. Enterprise Navigation Hierarchy Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBFbnRlcnByaXNlWyJFbnRlcnByaXNlVGFicyAoUm9sZTogRU5URVJQUklTRSkiXSAtLT4gRGFzaFsiVGFiIERhc2hib2FyZCAoVGhvbmcga2UgbHV1IGx1b25nKSJdCiAgICBFbnRlcnByaXNlIC0tPiBDYW1wWyJUYWIgQ2FtcGFpZ25zIChUYW8gc3Uga2llbiBPMk8pIl0KICAgIEVudGVycHJpc2UgLS0-IExvY3NbIlRhYiBMb2NhdGlvbnMgKFF1YW4gbHkgJiBEYW5nIGt5IFBPSSkiXQogICAgRW50ZXJwcmlzZSAtLT4gVm91Y2hbIlRhYiBWb3VjaGVycyAoQ2FwIHBoYXQgVm91Y2hlcikiXQogICAgRW50ZXJwcmlzZSAtLT4gUHJvZlsiVGFiIFByb2ZpbGUgKEhvIHNvIERvYW5oIG5naGllcCkiXQ" alt="Enterprise B2B Navigation Flow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">6.2. Enterprise Management Features</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Dashboard Tab (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EnterpriseDashboard.js</code>):</b> Analytics charts tracking traveler foot traffic, check-in frequency, and voucher redemption rates.</li><li><b style="font-weight: bold; color: #000000;">Campaigns Tab:</b> Creates and oversees O2O (Online-to-Offline) promotional campaigns, including photo tasks, QR code scans, trivia quizzes, and geofenced check-ins.</li><li><b style="font-weight: bold; color: #000000;">Locations Tab (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationRegister</code>):</b> Manages owned commercial locations. Submits new location applications or information updates for Admin moderation.</li><li><b style="font-weight: bold; color: #000000;">Vouchers Tab:</b> Issues discount voucher campaigns, setting discount types (percentage or fixed amount), redemption costs, and total supply limits.</li><li><b style="font-weight: bold; color: #000000;">Profile Tab:</b> Updates enterprise legal entity details, business tax ID, and operating licenses.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">7. Administrative Moderation Flow (AdminModerationScreen)</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">7.1. Admin Moderation Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBBZG1pblsiQWRtaW5Nb2RlcmF0aW9uU2NyZWVuIChSb2xlOiBBRE1JTikiXSAtLT4gU3VibWlzc2lvbnNbIlBoZSBkdXnDqsyjdCBCMkIgUE9JICYgRXZlbnQgU3VibWlzc2lvbnMiXQogICAgQWRtaW4gLS0-IFVzZXJNZ210WyJRdWFuIGx5IFRhaSBraG9hbiAmIEtob2EgVXNlciJdCiAgICBBZG1pbiAtLT4gRmVlZGJhY2tzWyJYdSBseSBUaWNrZXQgQmFvIGxvaSAvIENvbXBsYWludHMiXQogICAgQWRtaW4gLS0-IE1vZEZlZWRbIktpZW0gZHV5ZXQgJiBYb2EgQmFpIGRhbmcgVmkgcGhhbSJd" alt="Admin System Moderation Flow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">7.2. Admin Moderation Operations (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen.jsx</code>)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Location & Event Moderation:</b> Reviews pending enterprise location submissions and promotional events (Approve / Reject).</li><li><b style="font-weight: bold; color: #000000;">Account Management & Disciplinary Actions:</b> User lookup, issuing warnings, point deductions, temporary suspensions, or permanent bans for policy violations.</li><li><b style="font-weight: bold; color: #000000;">Feedback & Ticket Resolution:</b> Handles reported bugs, grievances, and support tickets submitted by travelers.</li><li><b style="font-weight: bold; color: #000000;">Community Content Moderation:</b> Inspects public feed posts and removes offensive or spam comments violating community standards.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">8. Screen & Component Matrix</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Screen / Component Name</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Source File Path</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Component Type</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Business Responsibility & Event Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">App</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">App.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Root Controller</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Primary navigation controller, maintains <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screenHistoryRef</code>, verifies JWT session state.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SplashScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/SplashScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Splash Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Preloads graphical assets, checks network status, and redirects to WelcomeScreen.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">WelcomeScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/WelcomeScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Onboarding Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Presents 3 initial options: Sign In, Sign Up, or Guest Exploration.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LoginScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Auth/LoginScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Authentication Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Processes Email/Password credentials and handles Google OAuth 2.0 flow.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RegisterScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Auth/RegisterScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Authentication Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Account creation requiring email OTP verification.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ForgotPasswordScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Auth/ForgotPasswordScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Authentication Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Password reset flow via 6-digit email OTP verification.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TutorialScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/TutorialScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Tutorial Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Step-by-step feature onboarding awarding initial welcome gift points.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">MainTabs</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/MainTabs/MainTabs.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Navigation Container</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Bottom navigation bar housing the 5 core traveler functional tabs.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Travel_trip</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Travel_trip.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Home Tab</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Dashboard displaying active itineraries, Daily Check-in streak, and Daily Quests.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripInputForm</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/TripInput/</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Form Component</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Form capturing budget, days, target city, and preference tags to generate trip.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">PlanRecommendScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/PlanRecommendScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Recommendation Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Presents candidate POIs ranked by AI matching score for user selection.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TripDetailScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/TripDetailScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Detail Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Itinerary control center showing route map, scheduled stops, and check-in status.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">LocationDetailScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/LocationDetailScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Detail Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Displays POI descriptions, navigation directions, photos, reviews, and related articles.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">TaskDetail</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/TaskDetail.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Task Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Executes check-in tasks with camera capture and AI Vision validation.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HistoryScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/HistoryScreen.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">History Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">List of completed itineraries previously undertaken by the traveler.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">HistoryDetail</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/Trip/HistoryDetail.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Detail Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Detailed journal and expense breakdown of a completed journey.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SocialFeedScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/SocialFeedScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Feed Sub-tab</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Community travel feed supporting posts, likes, comments, and Clone Trip.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">FindCompanionsScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/FindCompanionsScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Matching Sub-tab</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Card-swipe companion matching driven by the Hybrid Score algorithm.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ChatScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/ChatScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Chat Sub-tab</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Direct and group real-time messaging interface powered by WebSocket.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Leaderboard</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/Leaderboard.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Leaderboard Tab</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Global and regional leaderboard rankings by Level, Points, and Tier.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">UserProfile</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/UserProfile.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Profile Tab</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Manages traveler identity, tier badges, preference weights, and vouchers.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SupportChatbot</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/SupportChatbot/</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Support Component</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">24/7 AI conversational assistant answering traveler inquiries.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EnterpriseTabs</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/EnterpriseTabs.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Navigation Container</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">5-tab navigation bar reserved for verified B2B enterprise accounts.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">EnterpriseDashboard</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/EnterpriseDashboard.js</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">B2B Dashboard Tab</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Visualizes customer foot traffic, voucher conversions, and campaign stats.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">AdminModerationScreen</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">screens/AdminModerationScreen.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Admin Screen</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Admin dashboard moderating POIs, reviewing reports, and applying account bans.</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Mascot</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/Mascot/</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Floating Component</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Draggable floating mascot displaying contextual tips and interactive animations.</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">QuestQrScanner</code></b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">components/QuestQrScanner.jsx</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Scanner Component</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Scans physical on-site QR codes at stops to verify tasks.</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+</body>
+</html>
