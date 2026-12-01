@@ -155,7 +155,7 @@ def test_claim_voucher_validations(db_session: Session, voucher_db_setup):
     with pytest.raises(HTTPException) as exc:
         claim_voucher(db_session, user_id, v_expensive.voucher_id)
     assert exc.value.status_code == 400
-    assert "không đủ điểm" in exc.value.detail
+    assert "không đủ xu" in exc.value.detail
 
     # Seed an affordable voucher
     v_cheap = Vouchers(
