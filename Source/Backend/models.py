@@ -644,6 +644,8 @@ class TaskTypeEnum(str, enum.Enum):
     PHOTO = "PHOTO"
     CHECKIN = "CHECKIN"
     QUIZ = "QUIZ"
+    QA = "QA"
+    QR = "QR"
 
 class TaskDifficultyEnum(str, enum.Enum):
     EASY = "EASY"
@@ -714,9 +716,6 @@ class ItineraryExp(SQLModel, table=True):
 # ============================================================
 # MODELS CHO TÍNH NĂNG HỎI ĐÁP (QA) VÀ QUÉT MÃ (QR)
 # ============================================================
-class TaskTypeEnum(str, enum.Enum):
-    QA = "QA"
-    QR = "QR"
 # Bảng lưu trữ nhiệm vụ Hỏi đáp
 class QATasks(SQLModel, table=True):
     __tablename__ = "qa_tasks"
