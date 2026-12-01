@@ -139,7 +139,8 @@ def test_login_endpoint(client: TestClient, db_session: Session):
     assert res_json["user"]["email"] == "active@gmail.com"
     assert res_json["user"]["avatar_url"] == "http://avatar.com/1.png"
 
-def test_google_login(client: TestClient, db_session: Session):
+def test_google_login(client: TestClient, db_session: Session, monkeypatch):
+    monkeypatch.setattr("routers.auth.settings.GOOGLE_CLIENT_ID", "test-google-client-id")
     # Endpoint /google-login sử dụng verify_oauth2_token của Google đã được mock tự động trong conftest
     token_payload = {"token": "dummy-google-jwt-token", "device_id": "Pixel-7"}
     response = client.post("/api/auth/google-login", json=token_payload)
@@ -155,6 +156,18 @@ def test_google_login(client: TestClient, db_session: Session):
     user = db_session.query(Users).filter(Users.email == "test_google@example.com").first()
     assert user is not None
     assert user.register_type == RegisterType.SOCIAL
+
+def test_google_login_not_configured(client: TestClient, monkeypatch):
+    monkeypatch.setattr("routers.auth.settings.GOOGLE_CLIENT_ID", "")
+
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("verify_oauth2_token should not be called when GOOGLE_CLIENT_ID is empty")
+
+    monkeypatch.setattr("google.oauth2.id_token.verify_oauth2_token", fail_if_called)
+
+    response = client.post("/api/auth/google-login", json={"token": "dummy-google-jwt-token"})
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Google login is not configured"
 
 def test_me_and_update_profile_endpoints(client: TestClient, db_session: Session):
     # Tạo user mẫu

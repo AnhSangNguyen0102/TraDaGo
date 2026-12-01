@@ -425,6 +425,11 @@ def login(credentials: schemas.UserLogin, db: Session = Depends(get_session)):
 
 @router.post("/google-login")
 def google_login(token_data: dict, db: Session = Depends(get_session)):
+    if not settings.GOOGLE_CLIENT_ID.strip():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google login is not configured",
+        )
     token = token_data.get("token")
     device_id = token_data.get("device_id", "Web-Browser")
     try:
