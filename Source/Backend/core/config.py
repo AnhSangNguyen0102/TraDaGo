@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     SUPABASE_URL: str = "https://your-project.supabase.co"
+    GOOGLE_CLIENT_ID: str = ""
 
     # --- SMTP / Email settings -----------------------------------------------
     SMTP_HOST: str = ""
