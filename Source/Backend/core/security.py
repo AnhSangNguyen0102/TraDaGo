@@ -33,7 +33,7 @@ security_scheme = HTTPBearer(auto_error=False)
 JWKS_CACHE_FILE = Path(__file__).parent / "jwks-cache.json"
 
 # Lấy Supabase URL từ config hoặc env (mặc định lấy từ settings nếu có)
-SUPABASE_URL = getattr(settings, "SUPABASE_URL", "https://digajfgykehjaqzaegey.supabase.co")
+SUPABASE_URL = settings.SUPABASE_URL.rstrip("/")
 JWKS_URL = f"{SUPABASE_URL}/auth/v1/.well-known/jwks.json"
 
 def save_jwks_cache(jwks):
