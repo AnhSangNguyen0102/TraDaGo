@@ -1,0 +1,1674 @@
+/* ==========================================================================
+   Age-group themes
+   Active theme: <body data-age-theme="kids | teen | jungle | adult | senior">
+   (set by theme/ageThemes.js). Loaded after component CSS so it can
+   re-skin existing classes without touching component markup.
+
+   --at-* tokens drive the theme picker / settings button.
+   --st-* and --game-border-color are the app's existing tokens; each theme
+   remaps them so screens that already use them follow the theme too.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&display=swap');
+
+/* --- Decorative backdrop: one art layer per theme --- */
+.theme-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.theme-backdrop > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+body[data-age-theme='jungle'] .bd-jungle,
+body[data-age-theme='kids'] .bd-cartoon,
+body[data-age-theme='adult'] .bd-ink,
+body[data-age-theme='teen'] .bd-pop {
+    display: block;
+}
+body[data-age-theme='senior'] .theme-backdrop {
+    display: none;
+}
+.main-layout > .game-hud-header,
+.main-layout > .content-area {
+    position: relative;
+}
+.main-layout > .content-area {
+    z-index: 1;
+}
+
+/* Comic-pop backdrop is pure CSS */
+.bd-pop {
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.14) 1.4px, transparent 1.6px) 0 0 / 11px 11px,
+        radial-gradient(circle at 12% 18%, rgba(255, 45, 149, 0.85) 0, transparent 38%),
+        radial-gradient(circle at 92% 28%, rgba(0, 229, 255, 0.8) 0, transparent 36%),
+        radial-gradient(circle at 30% 70%, rgba(124, 77, 255, 0.85) 0, transparent 40%),
+        radial-gradient(circle at 85% 88%, rgba(255, 230, 0, 0.55) 0, transparent 32%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 18px, transparent 18px 36px),
+        #141a3a;
+}
+
+/* Jungle-only side vines */
+.theme-edge-vines {
+    display: none;
+}
+
+/* Room for the settings gear in the HUD */
+.hud-stats-group {
+    max-width: none;
+    align-items: center;
+}
+.hud-theme-btn {
+    width: 32px;
+    height: 32px;
+}
+
+/* ==========================================================================
+   KIDS – A. "Hoạt hình dễ thương": sunny sky, hills, cloud-shaped cards
+   ========================================================================== */
+body[data-age-theme='kids'] {
+    --ct-ink: #2c3e50;
+    --ct-sky: #6ec1ff;
+    --ct-cloud-edge: #9fd4ff;
+
+    --st-bg: #b3e5fc;
+    --st-surface: #ffffff;
+    --st-surface-muted: #f0f9ff;
+    --st-text: #2c3e50;
+    --st-text-muted: #5f7a8f;
+    --game-border-color: #2c3e50;
+
+    --at-ink: #2c3e50;
+    --at-text: #2c3e50;
+    --at-heading: #1e88e5;
+    --at-muted: #5f7a8f;
+    --at-panel-bg: #ffffff;
+    --at-option-bg: #f0f9ff;
+    --at-border: #b3dcff;
+    --at-accent: #1e88e5;
+    --at-accent-soft: rgba(30, 136, 229, 0.25);
+    --at-primary-bg: linear-gradient(180deg, #ffb347 0%, #ff8c1a 100%);
+    --at-primary-text: #ffffff;
+    --at-btn-bg: #ffffff;
+    --at-btn-text: #2c3e50;
+    --at-radius: 28px;
+    --at-font: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='kids'] .main-layout {
+    background: #b3e5fc;
+}
+body[data-age-theme='kids'] .home-container,
+body[data-age-theme='kids'] .home-container button {
+    font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='kids'] .home-container {
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+/* HUD: white bar with a sky-blue edge */
+body[data-age-theme='kids'] .game-hud-header {
+    background: #ffffff;
+    border-bottom: 4px solid var(--ct-sky);
+    box-shadow: 0 4px 12px rgba(30, 136, 229, 0.18);
+}
+
+/* Banner: rounder, glossy orange */
+body[data-age-theme='kids'] .plan-banner {
+    border-radius: 28px;
+    background: linear-gradient(180deg, #ffb347 0%, #ff8c1a 100%);
+    box-shadow: 0 6px 0 var(--ct-ink), inset 0 3px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Cloud-shaped cards: bumpy top and bottom edges via pseudo-elements,
+   outlined as one shape with stacked drop-shadows */
+body[data-age-theme='kids'] .daily-attendance-card,
+body[data-age-theme='kids'] .daily-quests-card {
+    position: relative;
+    overflow: visible;
+    background: #ffffff;
+    border: none;
+    border-radius: 40px;
+    box-shadow: none;
+    margin-top: 30px;
+    margin-bottom: 38px;
+    padding: 18px 18px 14px;
+    filter:
+        drop-shadow(2.5px 0 0 var(--ct-cloud-edge))
+        drop-shadow(-2.5px 0 0 var(--ct-cloud-edge))
+        drop-shadow(0 2.5px 0 var(--ct-cloud-edge))
+        drop-shadow(0 -2.5px 0 var(--ct-cloud-edge))
+        drop-shadow(0 6px 6px rgba(30, 136, 229, 0.18));
+}
+body[data-age-theme='kids'] .daily-attendance-card::before,
+body[data-age-theme='kids'] .daily-quests-card::before,
+body[data-age-theme='kids'] .daily-attendance-card::after,
+body[data-age-theme='kids'] .daily-quests-card::after {
+    content: '';
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    height: 22px;
+    pointer-events: none;
+}
+body[data-age-theme='kids'] .daily-attendance-card::before,
+body[data-age-theme='kids'] .daily-quests-card::before {
+    top: -18px;
+    background: radial-gradient(circle at 50% 100%, #ffffff 0 21px, transparent 22px) 0 0 / 46px 22px repeat-x;
+}
+body[data-age-theme='kids'] .daily-attendance-card::after,
+body[data-age-theme='kids'] .daily-quests-card::after {
+    bottom: -14px;
+    height: 18px;
+    background: radial-gradient(circle at 50% 0%, #ffffff 0 17px, transparent 18px) 12px 0 / 40px 18px repeat-x;
+}
+
+body[data-age-theme='kids'] .ongoing-trip-card,
+body[data-age-theme='kids'] .tour-card {
+    border-color: var(--ct-sky);
+    border-radius: 26px;
+    box-shadow: 0 6px 0 var(--ct-sky);
+}
+body[data-age-theme='kids'] .mini-leaderboard-card {
+    border: 3px solid var(--ct-sky);
+    border-radius: 28px;
+    box-shadow: 0 6px 0 var(--ct-sky);
+}
+body[data-age-theme='kids'] .section-title {
+    color: #ffffff;
+    text-shadow: 0 2px 0 #1e88e5, 1px 0 0 #1e88e5, -1px 0 0 #1e88e5, 0 -1px 0 #1e88e5;
+}
+body[data-age-theme='kids'] .mini-leaderboard-card .section-title {
+    color: #2c3e50;
+    text-shadow: none;
+    border-bottom-color: #d6ecff;
+}
+body[data-age-theme='kids'] .podium-row {
+    border-radius: 20px;
+    border-color: var(--ct-sky);
+}
+body[data-age-theme='kids'] .home-container .squishy-btn.yellow,
+body[data-age-theme='kids'] .home-container .explore-zone-btn {
+    border-radius: 22px !important;
+    background: linear-gradient(180deg, #ffe066 0%, #ffc928 100%) !important;
+}
+
+/* Bottom nav: white pill, a different color per icon */
+body[data-age-theme='kids'] .bottom-nav {
+    border: 3px solid var(--ct-sky);
+    box-shadow: 0 6px 0 var(--ct-sky), 0 12px 24px rgba(30, 136, 229, 0.2);
+}
+body[data-age-theme='kids'] .nav-item:nth-child(1) { color: #1e88e5; }
+body[data-age-theme='kids'] .nav-item:nth-child(2) { color: #ef5350; }
+body[data-age-theme='kids'] .nav-item:nth-child(3) { color: #43a047; }
+body[data-age-theme='kids'] .nav-item:nth-child(4) { color: #fb8c00; }
+body[data-age-theme='kids'] .nav-item:nth-child(5) { color: #00acc1; }
+body[data-age-theme='kids'] .nav-item:nth-child(6) { color: #8e24aa; }
+body[data-age-theme='kids'] .nav-item.active {
+    color: #ffffff;
+    background: radial-gradient(circle at 40% 35%, #64b5f6 0%, #1e88e5 75%);
+    border: 3px solid #ffd54f;
+}
+/* ==========================================================================
+   TEEN – B. "Hiện đại & Pop": neon gradients, comic outlines, stickers
+   ========================================================================== */
+body[data-age-theme='teen'] {
+    --pp-ink: #0b0f24;
+    --pp-navy: #141a3a;
+    --pp-cyan: #00e5ff;
+    --pp-pink: #ff2d95;
+    --pp-purple: #7c4dff;
+    --pp-yellow: #ffe600;
+    --pp-shadow: 4px 5px 0 #0b0f24;
+
+    --st-bg: #141a3a;
+    --st-surface: #1f2756;
+    --st-surface-muted: #19204a;
+    --st-text: #ffffff;
+    --st-text-muted: #c7d2fe;
+    --st-border: #00e5ff;
+    --game-border-color: #0b0f24;
+
+    --at-ink: #0b0f24;
+    --at-text: #ffffff;
+    --at-heading: #ffe600;
+    --at-muted: #c7d2fe;
+    --at-panel-bg: linear-gradient(160deg, #1f2756 0%, #2a1d5e 100%);
+    --at-option-bg: #19204a;
+    --at-border: #3949ab;
+    --at-accent: #00e5ff;
+    --at-accent-soft: rgba(0, 229, 255, 0.3);
+    --at-primary-bg: #ffe600;
+    --at-primary-text: #0b0f24;
+    --at-btn-bg: #ffe600;
+    --at-btn-text: #0b0f24;
+    --at-radius: 18px;
+    --at-font: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='teen'] .main-layout {
+    background: var(--pp-navy);
+}
+body[data-age-theme='teen'] .home-container,
+body[data-age-theme='teen'] .home-container button {
+    font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='teen'] .home-container {
+    padding-top: 22px;
+}
+
+/* HUD */
+body[data-age-theme='teen'] .game-hud-header {
+    background: #0f1430;
+    border-bottom: 3px solid var(--pp-cyan);
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+}
+body[data-age-theme='teen'] .hud-player-name { color: #ffffff; }
+body[data-age-theme='teen'] .hud-player-tier { color: var(--pp-cyan); }
+body[data-age-theme='teen'] .hud-avatar-wrapper { border-color: var(--pp-cyan); }
+body[data-age-theme='teen'] .hud-stat-pill {
+    background: #1f2756;
+    border: 2px solid var(--pp-cyan);
+    box-shadow: 0 3px 0 #000000;
+}
+body[data-age-theme='teen'] .pill-value,
+body[data-age-theme='teen'] .pill-icon svg { color: #ffffff; }
+body[data-age-theme='teen'] .hud-exp-progress-bar { background: #0b0f24; border-color: var(--pp-cyan); }
+body[data-age-theme='teen'] .hud-exp-progress-fill { background: linear-gradient(90deg, var(--pp-cyan), var(--pp-pink)); }
+
+/* Comic cards */
+body[data-age-theme='teen'] .plan-banner,
+body[data-age-theme='teen'] .daily-attendance-card,
+body[data-age-theme='teen'] .daily-quests-card,
+body[data-age-theme='teen'] .mini-leaderboard-card,
+body[data-age-theme='teen'] .ongoing-trip-card,
+body[data-age-theme='teen'] .tour-card {
+    position: relative;
+    overflow: visible;
+    border: 3px solid var(--pp-ink);
+    border-radius: 18px;
+    box-shadow: var(--pp-shadow);
+    color: #ffffff;
+    margin-bottom: 26px;
+}
+body[data-age-theme='teen'] .plan-banner {
+    background: linear-gradient(135deg, #00e5ff 0%, #2979ff 100%);
+}
+body[data-age-theme='teen'] .daily-attendance-card {
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.4px) 0 0 / 9px 9px,
+        linear-gradient(135deg, #2979ff 0%, #00b0ff 100%);
+}
+body[data-age-theme='teen'] .daily-quests-card {
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.4px) 0 0 / 9px 9px,
+        linear-gradient(135deg, #d500f9 0%, #7c4dff 100%);
+}
+body[data-age-theme='teen'] .mini-leaderboard-card {
+    background: linear-gradient(135deg, #304ffe 0%, #00b8d4 100%);
+}
+body[data-age-theme='teen'] .ongoing-trip-card {
+    background: linear-gradient(135deg, #ff2d95 0%, #ff6d00 100%);
+}
+body[data-age-theme='teen'] .tour-card {
+    background: #1f2756;
+}
+
+/* Stickers */
+body[data-age-theme='teen'] .plan-banner::after,
+body[data-age-theme='teen'] .daily-attendance-card::after,
+body[data-age-theme='teen'] .daily-quests-card::after,
+body[data-age-theme='teen'] .mini-leaderboard-card::after {
+    position: absolute;
+    top: -15px;
+    padding: 2px 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--pp-ink);
+    border: 3px solid var(--pp-ink);
+    border-radius: 10px;
+    box-shadow: 2px 3px 0 var(--pp-ink);
+    pointer-events: none;
+    z-index: 2;
+}
+body[data-age-theme='teen'] .plan-banner::after {
+    content: 'NEW!';
+    left: -8px;
+    background: var(--pp-pink);
+    color: #ffffff;
+    transform: rotate(-10deg);
+}
+body[data-age-theme='teen'] .daily-attendance-card::after {
+    content: 'WOW!';
+    right: 10px;
+    background: var(--pp-yellow);
+    transform: rotate(8deg);
+}
+body[data-age-theme='teen'] .daily-quests-card::after {
+    content: 'GO!';
+    left: 12px;
+    background: var(--pp-cyan);
+    transform: rotate(-8deg);
+}
+body[data-age-theme='teen'] .mini-leaderboard-card::after {
+    content: 'POW!';
+    right: 12px;
+    background: var(--pp-pink);
+    color: #ffffff;
+    transform: rotate(10deg);
+}
+
+/* Titles: yellow comic lettering with black outline */
+body[data-age-theme='teen'] .plan-banner h3,
+body[data-age-theme='teen'] .board-title,
+body[data-age-theme='teen'] .section-title {
+    color: var(--pp-yellow);
+    -webkit-text-stroke: 0;
+    text-shadow:
+        2px 2px 0 var(--pp-ink), -1.5px -1.5px 0 var(--pp-ink),
+        1.5px -1.5px 0 var(--pp-ink), -1.5px 1.5px 0 var(--pp-ink);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+body[data-age-theme='teen'] .plan-banner h3 { font-size: 20px; }
+body[data-age-theme='teen'] .board-title { font-size: 17px; }
+body[data-age-theme='teen'] .board-title svg,
+body[data-age-theme='teen'] .section-title svg {
+    color: #ffffff;
+    filter: drop-shadow(1.5px 1.5px 0 var(--pp-ink));
+}
+body[data-age-theme='teen'] .plan-banner p,
+body[data-age-theme='teen'] .attendance-guest-state,
+body[data-age-theme='teen'] .attendance-streak-header,
+body[data-age-theme='teen'] .ongoing-trip-title,
+body[data-age-theme='teen'] .ongoing-trip-stats,
+body[data-age-theme='teen'] .tour-title {
+    color: #ffffff;
+}
+body[data-age-theme='teen'] .ongoing-trip-meta { color: #ffe0f0; }
+body[data-age-theme='teen'] .attendance-guest-state p { margin: 0 0 12px; }
+
+/* Buttons */
+body[data-age-theme='teen'] .home-container .squishy-btn,
+body[data-age-theme='teen'] .plan-banner-btn,
+body[data-age-theme='teen'] .history-link-btn {
+    background: var(--pp-yellow) !important;
+    color: var(--pp-ink) !important;
+    border: 3px solid var(--pp-ink) !important;
+    box-shadow: 3px 4px 0 var(--pp-ink) !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+}
+body[data-age-theme='teen'] .home-container .squishy-btn.green {
+    background: #00e676 !important;
+}
+body[data-age-theme='teen'] .attendance-action-btn.disabled {
+    background: #5c6bc0 !important;
+    color: #c5cae9 !important;
+}
+
+/* Inner rows */
+body[data-age-theme='teen'] .attendance-day-box,
+body[data-age-theme='teen'] .quest-item-row,
+body[data-age-theme='teen'] .chest-rewards-section {
+    background: rgba(11, 15, 36, 0.35);
+    border: 2px solid var(--pp-ink);
+}
+body[data-age-theme='teen'] .attendance-day-box .day-name,
+body[data-age-theme='teen'] .attendance-day-box .day-bonus,
+body[data-age-theme='teen'] .attendance-day-box .day-status-icon,
+body[data-age-theme='teen'] .quest-label,
+body[data-age-theme='teen'] .chest-info-meta h4,
+body[data-age-theme='teen'] .chest-info-meta p {
+    color: #ffffff;
+}
+body[data-age-theme='teen'] .attendance-day-box.checked {
+    background: var(--pp-yellow);
+}
+body[data-age-theme='teen'] .attendance-day-box.checked .day-name,
+body[data-age-theme='teen'] .attendance-day-box.checked .day-bonus,
+body[data-age-theme='teen'] .attendance-day-box.checked .day-status-icon {
+    color: var(--pp-ink);
+}
+body[data-age-theme='teen'] .attendance-day-box.today {
+    border-color: var(--pp-pink);
+    box-shadow: 0 0 0 2px var(--pp-pink), 0 0 12px var(--pp-pink);
+}
+body[data-age-theme='teen'] .attendance-day-box.milestone {
+    background: rgba(255, 230, 0, 0.18);
+}
+body[data-age-theme='teen'] .quest-item-row:hover:not(.quest-done) {
+    background: rgba(11, 15, 36, 0.5);
+}
+body[data-age-theme='teen'] .checkbox-cartoon,
+body[data-age-theme='teen'] .quest-reward {
+    border-color: var(--pp-ink);
+}
+body[data-age-theme='teen'] .chest-rewards-container {
+    border-top-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Leaderboard rows */
+body[data-age-theme='teen'] .mini-leaderboard-card .section-title {
+    border-bottom: none;
+}
+body[data-age-theme='teen'] .podium-row,
+body[data-age-theme='teen'] .podium-row.place-1,
+body[data-age-theme='teen'] .podium-row.place-2,
+body[data-age-theme='teen'] .podium-row.place-3 {
+    background: #0f1430;
+    border: 2px solid var(--pp-cyan);
+    border-radius: 12px;
+    box-shadow: 2px 3px 0 var(--pp-ink);
+}
+body[data-age-theme='teen'] .place-medal { color: var(--pp-yellow); }
+body[data-age-theme='teen'] .player-podium-avatar { border-color: var(--pp-cyan); }
+body[data-age-theme='teen'] .player-podium-name { color: #ffffff; }
+body[data-age-theme='teen'] .player-podium-points {
+    background: var(--pp-yellow);
+    color: var(--pp-ink);
+    border: 2px solid var(--pp-ink);
+}
+
+/* Bottom nav: dark with neon icons */
+body[data-age-theme='teen'] .bottom-nav {
+    background: #0f1430;
+    border: 3px solid var(--pp-ink);
+    box-shadow: 0 0 0 2px var(--pp-cyan), 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+body[data-age-theme='teen'] .nav-item { color: var(--pp-cyan); }
+body[data-age-theme='teen'] .nav-item:hover { color: #ffffff; }
+body[data-age-theme='teen'] .nav-item.active {
+    background: var(--pp-pink);
+    color: #ffffff;
+    box-shadow: 0 0 14px var(--pp-pink);
+}
+/* ==========================================================================
+   JUNGLE – "Rừng xanh phiêu lưu": jungle, wooden frames, parchment
+   ========================================================================== */
+body[data-age-theme='jungle'] {
+    --jg-wood-dark: #3b2414;
+    --jg-wood: #8d5a32;
+    --jg-wood-light: #b9804d;
+    --jg-parchment: #f3dfb4;
+    --jg-parchment-dark: #e3c38a;
+    --jg-ink: #4e2e1a;
+    --jg-text: #4e342e;
+
+    --st-bg: #cfe8d0;
+    --st-surface: #f6e7c4;
+    --st-surface-muted: #ecd6a6;
+    --st-text: #4e342e;
+    --st-text-muted: #7a5a3a;
+    --st-border: #a57a4a;
+    --game-border-color: #4e2e1a;
+
+    --at-ink: #4e2e1a;
+    --at-text: #4e342e;
+    --at-heading: #8a4b12;
+    --at-muted: #7a5a3a;
+    --at-panel-bg: linear-gradient(180deg, #f6e7c4 0%, #ecd3a0 100%);
+    --at-option-bg: #fbf1d9;
+    --at-border: #c49a63;
+    --at-accent: #2e7d32;
+    --at-accent-soft: rgba(46, 125, 50, 0.25);
+    --at-primary-bg: linear-gradient(180deg, #ffb347 0%, #f57200 100%);
+    --at-primary-text: #ffffff;
+    --at-btn-bg: linear-gradient(180deg, #ffe37a 0%, #ffc72c 100%);
+    --at-btn-text: #4e2e1a;
+    --at-radius: 20px;
+    --at-font: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+}
+
+/* --- jungle backdrop + side vines --- */
+body[data-age-theme='jungle'] .main-layout {
+    background: #9fcf9a;
+}
+body[data-age-theme='jungle'] .home-backdrop .bd-jungle {
+    inset: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+    filter: blur(2px) saturate(0.95);
+}
+body[data-age-theme='jungle'] .home-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(20, 60, 20, 0.15) 100%);
+}
+body[data-age-theme='jungle'] .theme-edge-vines {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1005;
+    pointer-events: none;
+}
+body[data-age-theme='jungle'] .edge-vine {
+    position: absolute;
+    top: 56px;
+    bottom: 0;
+    width: 26px;
+    height: calc(100% - 56px);
+}
+body[data-age-theme='jungle'] .edge-vine-left { left: -4px; }
+body[data-age-theme='jungle'] .edge-vine-right { right: -4px; }
+
+/* --- HUD: wooden plank --- */
+body[data-age-theme='jungle'] .game-hud-header {
+    position: relative;
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 12px),
+        linear-gradient(180deg, #a06a3c 0%, #7a4a26 100%);
+    border-bottom: 4px solid var(--jg-wood-dark);
+    box-shadow: 0 4px 0 rgba(59, 36, 20, 0.5), 0 8px 14px rgba(0, 0, 0, 0.25);
+}
+body[data-age-theme='jungle'] .hud-avatar-wrapper {
+    border-color: var(--jg-wood-dark);
+    box-shadow: 0 2px 0 var(--jg-wood-dark);
+}
+body[data-age-theme='jungle'] .hud-player-name {
+    color: #fff3dc;
+    text-shadow: 0 1.5px 0 var(--jg-wood-dark);
+    font-family: 'Fredoka', sans-serif;
+}
+body[data-age-theme='jungle'] .hud-player-tier {
+    color: #f3d9a8;
+}
+body[data-age-theme='jungle'] .hud-stat-pill {
+    border-color: var(--jg-wood-dark);
+    box-shadow: 0 3px 0 var(--jg-wood-dark);
+}
+body[data-age-theme='jungle'] .coin-pill {
+    background: linear-gradient(180deg, #f6e3b8 0%, #e3c38a 100%);
+}
+body[data-age-theme='jungle'] .exp-pill {
+    background: linear-gradient(180deg, #9a9a8c 0%, #6f7065 100%);
+}
+body[data-age-theme='jungle'] .exp-pill .pill-value,
+body[data-age-theme='jungle'] .exp-pill .pill-icon svg {
+    color: #fffbe8;
+}
+body[data-age-theme='jungle'] .exp-pill .pill-icon svg {
+    fill: #ffd32d;
+    color: #8a5a00;
+}
+body[data-age-theme='jungle'] .hud-exp-progress-bar {
+    background: #3c3d36;
+    border-color: var(--jg-wood-dark);
+}
+
+/* --- page layout --- */
+body[data-age-theme='jungle'] .home-container {
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 30px;
+}
+body[data-age-theme='jungle'] .home-container,
+body[data-age-theme='jungle'] .home-container button {
+    font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+}
+
+/* Shared wooden-framed parchment board */
+body[data-age-theme='jungle'] .daily-attendance-card,
+body[data-age-theme='jungle'] .daily-quests-card,
+body[data-age-theme='jungle'] .ongoing-trip-card,
+body[data-age-theme='jungle'] .tour-card {
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(255, 250, 235, 0.75) 0%, rgba(255, 250, 235, 0) 70%),
+        linear-gradient(180deg, var(--jg-parchment) 0%, var(--jg-parchment-dark) 100%);
+    border: 3px solid var(--jg-wood-dark);
+    border-radius: 16px;
+    box-shadow:
+        0 0 0 5px var(--jg-wood),
+        0 0 0 8px var(--jg-wood-dark),
+        0 12px 0 0 rgba(59, 36, 20, 0.55),
+        inset 0 0 16px rgba(139, 90, 43, 0.35);
+    margin-bottom: 30px;
+}
+body[data-age-theme='jungle'] .ongoing-trip-card,
+body[data-age-theme='jungle'] .tour-card {
+    margin-bottom: 18px;
+}
+body[data-age-theme='jungle'] .ongoing-trip-card:hover {
+    transform: translateY(1px);
+}
+
+/* Section headings on the jungle background */
+body[data-age-theme='jungle'] .section-title {
+    color: #fff8e6;
+    text-shadow:
+        0 2px 0 var(--jg-wood-dark),
+        1px 0 0 var(--jg-wood-dark),
+        -1px 0 0 var(--jg-wood-dark),
+        0 -1px 0 var(--jg-wood-dark);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+}
+body[data-age-theme='jungle'] .history-link-btn {
+    background: linear-gradient(180deg, #a06a3c 0%, #7a4a26 100%);
+    border: 2px solid var(--jg-wood-dark);
+    color: #fff3dc;
+    text-shadow: none;
+    box-shadow: 0 2px 0 var(--jg-wood-dark);
+}
+
+/* Board titles: carved-gold lettering */
+body[data-age-theme='jungle'] .board-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #b8650f;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 1.5px 0 #fff3d0, 0 -1px 0 rgba(78, 46, 26, 0.35);
+}
+body[data-age-theme='jungle'] .board-title svg {
+    color: var(--jg-wood-dark);
+}
+
+/* --- "Chiến dịch mới" banner hanging on chains --- */
+body[data-age-theme='jungle'] .plan-banner {
+    position: relative;
+    margin-top: 4px;
+    margin-bottom: 34px;
+    border: 3px solid var(--jg-wood-dark);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffad33 0%, #ff8a00 60%, #f06b00 100%);
+    box-shadow:
+        0 0 0 6px var(--jg-wood),
+        0 0 0 9px var(--jg-wood-dark),
+        0 13px 0 0 rgba(59, 36, 20, 0.55),
+        inset 0 3px 0 rgba(255, 255, 255, 0.35);
+}
+body[data-age-theme='jungle'] .plan-banner::before,
+body[data-age-theme='jungle'] .plan-banner::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    width: 10px;
+    height: 32px;
+    background:
+        radial-gradient(ellipse 4px 6px at 50% 50%, transparent 55%, #6b6b62 58%, #4a4a42 80%, transparent 84%) 0 0 / 10px 11px repeat-y;
+}
+body[data-age-theme='jungle'] .plan-banner::before { left: 26px; }
+body[data-age-theme='jungle'] .plan-banner::after { right: 26px; }
+body[data-age-theme='jungle'] .plan-banner h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 2px 0 #8a3c00, 1px 0 0 #8a3c00, -1px 0 0 #8a3c00;
+}
+body[data-age-theme='jungle'] .plan-banner p {
+    color: #fff6e0;
+    text-shadow: 0 1px 0 rgba(138, 60, 0, 0.6);
+}
+body[data-age-theme='jungle'] .plan-banner-btn {
+    background: linear-gradient(180deg, #fff3c4 0%, #ffd54f 100%) !important;
+    color: var(--jg-ink) !important;
+    border: 2.5px solid var(--jg-wood-dark) !important;
+    box-shadow: 0 3px 0 var(--jg-wood-dark) !important;
+    font-size: 12px !important;
+}
+
+/* --- Buttons --- */
+body[data-age-theme='jungle'] .home-container .squishy-btn.yellow,
+body[data-age-theme='jungle'] .home-container .explore-zone-btn {
+    background: linear-gradient(180deg, #ffd54f 0%, #ffb300 55%, #f59300 100%) !important;
+    color: var(--jg-ink) !important;
+    border: 2.5px solid var(--jg-wood-dark) !important;
+    box-shadow: 0 4px 0 var(--jg-wood-dark), inset 0 2px 0 rgba(255, 255, 255, 0.5) !important;
+    border-radius: 22px !important;
+    font-weight: 700 !important;
+}
+body[data-age-theme='jungle'] .home-container .squishy-btn.green {
+    background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%) !important;
+    color: #ffffff !important;
+    border-color: var(--jg-wood-dark) !important;
+    box-shadow: 0 3px 0 var(--jg-wood-dark), inset 0 2px 0 rgba(255, 255, 255, 0.35) !important;
+}
+body[data-age-theme='jungle'] .attendance-action-btn.disabled {
+    background: #c8b48f !important;
+    color: #7a5a3a !important;
+    box-shadow: 0 3px 0 #8d7552 !important;
+}
+
+/* --- Attendance + quests --- */
+body[data-age-theme='jungle'] .attendance-guest-state,
+body[data-age-theme='jungle'] .attendance-streak-header {
+    color: var(--jg-text);
+}
+body[data-age-theme='jungle'] .attendance-guest-state p {
+    margin: 0 0 12px;
+}
+body[data-age-theme='jungle'] .attendance-day-box {
+    background: #fbf1d9;
+    border-color: var(--jg-wood-dark);
+}
+body[data-age-theme='jungle'] .attendance-day-box .day-name,
+body[data-age-theme='jungle'] .attendance-day-box .day-bonus {
+    color: #7a5a3a;
+}
+body[data-age-theme='jungle'] .attendance-day-box.checked {
+    background: linear-gradient(180deg, #66bb6a 0%, #388e3c 100%);
+}
+body[data-age-theme='jungle'] .attendance-day-box.checked .day-name,
+body[data-age-theme='jungle'] .attendance-day-box.checked .day-bonus,
+body[data-age-theme='jungle'] .attendance-day-box.checked .day-status-icon {
+    color: #ffffff;
+}
+body[data-age-theme='jungle'] .attendance-day-box.today {
+    border-color: #f57200;
+    box-shadow: 0 0 0 2px #ffd54f;
+}
+body[data-age-theme='jungle'] .attendance-day-box.milestone {
+    background: #fff3c4;
+}
+body[data-age-theme='jungle'] .quest-item-row {
+    background: #fbf1d9;
+    border-color: var(--jg-wood-dark);
+}
+body[data-age-theme='jungle'] .quest-item-row:hover:not(.quest-done) {
+    background: #fff7e3;
+}
+body[data-age-theme='jungle'] .quest-label {
+    color: var(--jg-text);
+}
+body[data-age-theme='jungle'] .checkbox-cartoon,
+body[data-age-theme='jungle'] .quest-reward {
+    border-color: var(--jg-wood-dark);
+}
+body[data-age-theme='jungle'] .chest-rewards-container {
+    border-top-color: rgba(78, 46, 26, 0.3);
+}
+body[data-age-theme='jungle'] .chest-rewards-section {
+    background: #fbf1d9;
+    border-color: var(--jg-wood-dark);
+}
+body[data-age-theme='jungle'] .chest-info-meta h4 {
+    color: var(--jg-text);
+}
+
+/* --- Trip cards --- */
+body[data-age-theme='jungle'] .ongoing-trip-title,
+body[data-age-theme='jungle'] .ongoing-trip-stats,
+body[data-age-theme='jungle'] .tour-title {
+    color: var(--jg-text);
+}
+body[data-age-theme='jungle'] .ongoing-trip-meta {
+    color: #8a6a48;
+}
+
+/* --- Leaderboard: stone frame with parchment rows --- */
+body[data-age-theme='jungle'] .mini-leaderboard-card {
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.12) 0 18px, transparent 19px),
+        radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.08) 0 26px, transparent 27px),
+        linear-gradient(180deg, #a3a39a 0%, #7d7e74 100%);
+    border: 4px solid #3b3b33;
+    border-radius: 22px;
+    box-shadow: 0 8px 0 #2f2f28, inset 0 3px 0 rgba(255, 255, 255, 0.25), inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+}
+body[data-age-theme='jungle'] .mini-leaderboard-card .section-title {
+    justify-content: center;
+    border-bottom: none;
+    font-size: 18px;
+    color: #fff8e6;
+    text-shadow: 0 2px 0 #2f2f28, 1px 0 0 #2f2f28, -1px 0 0 #2f2f28;
+}
+body[data-age-theme='jungle'] .mini-leaderboard-card .section-title svg {
+    color: #ffc928;
+    filter: drop-shadow(0 1.5px 0 #2f2f28);
+}
+body[data-age-theme='jungle'] .podium-row,
+body[data-age-theme='jungle'] .podium-row.place-1,
+body[data-age-theme='jungle'] .podium-row.place-2,
+body[data-age-theme='jungle'] .podium-row.place-3 {
+    background: linear-gradient(180deg, #f6e7c4 0%, #e8cc95 100%);
+    border: 2.5px solid var(--jg-wood-dark);
+    border-radius: 12px;
+    padding: 8px 10px;
+    box-shadow: 0 3px 0 rgba(47, 47, 40, 0.6);
+}
+body[data-age-theme='jungle'] .place-medal {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--jg-wood-dark);
+    color: var(--jg-ink);
+    font-size: 13px;
+    background: radial-gradient(circle at 40% 35%, #fff3b0 0%, #ffc928 60%, #e09b00 100%);
+}
+body[data-age-theme='jungle'] .place-medal svg {
+    display: none;
+}
+body[data-age-theme='jungle'] .podium-row.place-2 .place-medal {
+    background: radial-gradient(circle at 40% 35%, #ffffff 0%, #cfd8dc 60%, #90a4ae 100%);
+}
+body[data-age-theme='jungle'] .podium-row.place-3 .place-medal {
+    background: radial-gradient(circle at 40% 35%, #ffe0c2 0%, #e0915a 60%, #b2622b 100%);
+}
+body[data-age-theme='jungle'] .player-podium-avatar {
+    width: 30px;
+    height: 30px;
+    border-color: var(--jg-wood-dark);
+}
+body[data-age-theme='jungle'] .player-podium-name {
+    font-size: 13px;
+    color: var(--jg-text);
+}
+body[data-age-theme='jungle'] .player-podium-points {
+    font-size: 11px;
+    color: #ffffff;
+    background: linear-gradient(180deg, #ffad33 0%, #f57200 100%);
+    border: 2px solid var(--jg-wood-dark);
+    border-radius: 10px;
+    padding: 2px 8px;
+    text-shadow: 0 1px 0 #8a3c00;
+}
+
+/* --- Bottom nav: wooden plank --- */
+body[data-age-theme='jungle'] .bottom-nav {
+    background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 2px, transparent 2px 24px),
+        linear-gradient(180deg, #b07a48 0%, #85532c 100%);
+    border: 3px solid var(--jg-wood-dark);
+    box-shadow: 0 5px 0 var(--jg-wood-dark), 0 12px 24px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    border-radius: 28px;
+}
+body[data-age-theme='jungle'] .nav-item {
+    color: #f3dfb4;
+    filter: drop-shadow(0 1.5px 0 var(--jg-wood-dark));
+}
+body[data-age-theme='jungle'] .nav-item:hover {
+    color: #ffffff;
+}
+body[data-age-theme='jungle'] .nav-item.active {
+    background: radial-gradient(circle at 40% 35%, #64b5f6 0%, #1e88e5 70%, #1565c0 100%);
+    color: #ffffff;
+    border: 3px solid #ffc928;
+    box-shadow: 0 0 0 2px var(--jg-wood-dark), 0 4px 10px rgba(0, 0, 0, 0.35);
+    filter: none;
+}
+
+/* Settings gear on the wooden HUD */
+body[data-age-theme='jungle'] .hud-theme-btn {
+    width: 32px;
+    height: 32px;
+}
+
+/* ==========================================================================
+   ADULT – C. "Lịch sử & Thiên nhiên": ink-wash, sage, wood and rice paper
+   ========================================================================== */
+body[data-age-theme='adult'] {
+    --ik-ink: #3b3a30;
+    --ik-sage: #4f5d43;
+    --ik-sage-dark: #3c4733;
+    --ik-paper: #f7f3ea;
+    --ik-line: #c9bfa8;
+    --ik-wood: #6b4a2f;
+    --ik-wood-dark: #4a3423;
+    --ik-gold: #c8a96a;
+    --ik-serif: 'Noto Serif', Georgia, serif;
+    --ik-shadow: 0 2px 4px rgba(59, 58, 48, 0.08), 0 8px 20px rgba(59, 58, 48, 0.1);
+
+    --st-bg: #ece6d6;
+    --st-surface: #f7f3ea;
+    --st-surface-muted: #efe8d8;
+    --st-text: #3b3a30;
+    --st-text-muted: #6b6a5e;
+    --st-border: #c9bfa8;
+    --game-border-color: #8a7a5e;
+
+    --at-ink: #8a7a5e;
+    --at-text: #3b3a30;
+    --at-heading: #3b3a30;
+    --at-muted: #6b6a5e;
+    --at-panel-bg: #f7f3ea;
+    --at-option-bg: #fbf8f1;
+    --at-border: #d8cfba;
+    --at-accent: #4f5d43;
+    --at-accent-soft: rgba(79, 93, 67, 0.2);
+    --at-primary-bg: #4f5d43;
+    --at-primary-text: #f4ecd8;
+    --at-btn-bg: #f7f3ea;
+    --at-btn-text: #4f5d43;
+    --at-radius: 16px;
+    --at-font: 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='adult'] .theme-settings-btn,
+body[data-age-theme='adult'] .theme-modal,
+body[data-age-theme='adult'] .theme-modal-done {
+    border-width: 1px;
+    box-shadow: var(--ik-shadow);
+}
+body[data-age-theme='adult'] .theme-modal-header h2 {
+    font-family: var(--ik-serif);
+}
+
+body[data-age-theme='adult'] .main-layout {
+    background: #ece6d6;
+}
+body[data-age-theme='adult'] .home-container,
+body[data-age-theme='adult'] .home-container button {
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* HUD: translucent rice paper */
+body[data-age-theme='adult'] .game-hud-header {
+    background: rgba(247, 243, 234, 0.92);
+    border-bottom: 1px solid var(--ik-line);
+    box-shadow: 0 2px 10px rgba(59, 58, 48, 0.08);
+    backdrop-filter: blur(6px);
+}
+body[data-age-theme='adult'] .hud-player-name {
+    font-family: var(--ik-serif);
+    color: var(--ik-ink);
+}
+body[data-age-theme='adult'] .hud-avatar-wrapper {
+    border: 2px solid var(--ik-gold);
+}
+body[data-age-theme='adult'] .hud-level-badge {
+    background: #a33b2b;
+    border: 1px solid #f7f3ea;
+    box-shadow: none;
+}
+body[data-age-theme='adult'] .hud-stat-pill {
+    background: var(--ik-paper);
+    border: 1px solid var(--ik-line);
+    box-shadow: none;
+}
+body[data-age-theme='adult'] .hud-exp-progress-bar { border-color: var(--ik-line); }
+body[data-age-theme='adult'] .hud-exp-progress-fill { background: var(--ik-sage); }
+
+/* Shared card base */
+body[data-age-theme='adult'] .plan-banner,
+body[data-age-theme='adult'] .ongoing-trip-card,
+body[data-age-theme='adult'] .daily-attendance-card,
+body[data-age-theme='adult'] .daily-quests-card,
+body[data-age-theme='adult'] .mini-leaderboard-card,
+body[data-age-theme='adult'] .tour-card {
+    border-radius: 14px;
+    box-shadow: var(--ik-shadow);
+    margin-bottom: 20px;
+}
+
+/* Banner: deep sage */
+body[data-age-theme='adult'] .plan-banner {
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 6px),
+        linear-gradient(135deg, #56654a 0%, #3c4733 100%);
+    border: 1px solid var(--ik-sage-dark);
+}
+body[data-age-theme='adult'] .plan-banner h3 {
+    font-family: var(--ik-serif);
+    font-weight: 600;
+    font-size: 18px;
+    color: #f4ecd8;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    letter-spacing: 0.5px;
+}
+body[data-age-theme='adult'] .plan-banner p {
+    color: #dfe5d3;
+    font-weight: 500;
+}
+body[data-age-theme='adult'] .plan-banner-btn {
+    background: var(--ik-gold) !important;
+    color: #2f2a1f !important;
+    border: none !important;
+    box-shadow: 0 2px 0 #9c8150 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+/* Attendance + trip cards: frosted rice paper */
+body[data-age-theme='adult'] .daily-attendance-card,
+body[data-age-theme='adult'] .ongoing-trip-card,
+body[data-age-theme='adult'] .tour-card {
+    background: rgba(247, 243, 234, 0.82);
+    border: 1px solid var(--ik-line);
+    backdrop-filter: blur(6px);
+}
+
+/* Quests: dark wood panel */
+body[data-age-theme='adult'] .daily-quests-card {
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 10px),
+        linear-gradient(180deg, #7a5536 0%, #5e3f27 100%);
+    border: 1px solid #3e2a19;
+    color: #f4ecd8;
+}
+body[data-age-theme='adult'] .daily-quests-card .board-title,
+body[data-age-theme='adult'] .daily-quests-card .attendance-guest-state,
+body[data-age-theme='adult'] .daily-quests-card .quest-label,
+body[data-age-theme='adult'] .daily-quests-card .chest-info-meta h4,
+body[data-age-theme='adult'] .daily-quests-card .chest-info-meta p,
+body[data-age-theme='adult'] .daily-quests-card .inline-loading {
+    color: #f4ecd8;
+}
+body[data-age-theme='adult'] .daily-quests-card .quest-item-row,
+body[data-age-theme='adult'] .daily-quests-card .chest-rewards-section {
+    background: rgba(255, 248, 230, 0.08);
+    border: 1px solid rgba(255, 240, 210, 0.25);
+}
+body[data-age-theme='adult'] .daily-quests-card .chest-rewards-container {
+    border-top-color: rgba(255, 240, 210, 0.25);
+}
+
+/* Titles: serif, calm */
+body[data-age-theme='adult'] .board-title {
+    font-family: var(--ik-serif);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--ik-ink);
+    -webkit-text-stroke: 0;
+}
+body[data-age-theme='adult'] .section-title {
+    font-family: var(--ik-serif);
+    font-weight: 600;
+    color: var(--ik-ink);
+    letter-spacing: 0.5px;
+}
+body[data-age-theme='adult'] .board-title svg,
+body[data-age-theme='adult'] .section-title svg {
+    color: var(--ik-gold);
+}
+body[data-age-theme='adult'] .ongoing-trip-title {
+    font-family: var(--ik-serif);
+    font-weight: 600;
+}
+body[data-age-theme='adult'] .attendance-guest-state p {
+    margin: 0 0 12px;
+}
+
+/* Buttons: sage bars */
+body[data-age-theme='adult'] .home-container .squishy-btn,
+body[data-age-theme='adult'] .history-link-btn {
+    background: var(--ik-sage) !important;
+    color: #f4ecd8 !important;
+    border: 1px solid var(--ik-sage-dark) !important;
+    box-shadow: 0 2px 0 var(--ik-sage-dark) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+body[data-age-theme='adult'] .attendance-action-btn.disabled {
+    background: #cfc6b0 !important;
+    color: #6b6a5e !important;
+    box-shadow: none !important;
+}
+
+/* Attendance days */
+body[data-age-theme='adult'] .attendance-day-box {
+    background: var(--ik-paper);
+    border: 1px solid var(--ik-line);
+}
+body[data-age-theme='adult'] .attendance-day-box.checked {
+    background: #6b7a5a;
+}
+body[data-age-theme='adult'] .attendance-day-box.today {
+    border: 2px solid #b8860b;
+    box-shadow: none;
+    transform: none;
+}
+body[data-age-theme='adult'] .attendance-day-box.milestone {
+    background: #f3e9cf;
+}
+body[data-age-theme='adult'] .checkbox-cartoon,
+body[data-age-theme='adult'] .quest-reward {
+    border-width: 1px;
+}
+
+/* Leaderboard: wood frame, parchment rows */
+body[data-age-theme='adult'] .mini-leaderboard-card {
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 10px),
+        linear-gradient(180deg, #6b4a2f 0%, #4a3423 100%);
+    border: 1px solid #3e2a19;
+}
+body[data-age-theme='adult'] .mini-leaderboard-card .section-title {
+    color: #f4ecd8;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 240, 210, 0.2);
+}
+body[data-age-theme='adult'] .podium-row,
+body[data-age-theme='adult'] .podium-row.place-1,
+body[data-age-theme='adult'] .podium-row.place-2,
+body[data-age-theme='adult'] .podium-row.place-3 {
+    background: linear-gradient(180deg, #f3e9cf 0%, #e6d6b0 100%);
+    border: 1px solid #8a6a48;
+    border-radius: 10px;
+}
+body[data-age-theme='adult'] .player-podium-name {
+    font-family: var(--ik-serif);
+    color: var(--ik-ink);
+}
+body[data-age-theme='adult'] .player-podium-avatar {
+    border: 1px solid #8a6a48;
+}
+body[data-age-theme='adult'] .player-podium-points {
+    background: var(--ik-wood-dark);
+    color: #f4ecd8;
+    border: none;
+}
+body[data-age-theme='adult'] .place-medal {
+    color: #8a6a48;
+}
+
+/* Bottom nav: dark wood with gold active ring */
+body[data-age-theme='adult'] .bottom-nav {
+    background: linear-gradient(180deg, #55402c 0%, #3e2d1f 100%);
+    border: 1px solid #2f2219;
+    box-shadow: 0 8px 20px rgba(47, 34, 25, 0.35);
+    border-radius: 26px;
+}
+body[data-age-theme='adult'] .nav-item {
+    color: #e8dcc0;
+}
+body[data-age-theme='adult'] .nav-item.active {
+    background: #2f2219;
+    color: #f4ecd8;
+    border: 2px solid var(--ik-gold);
+    box-shadow: 0 0 0 2px rgba(200, 169, 106, 0.25);
+    transform: none;
+}
+/* ==========================================================================
+   SENIOR – "Dễ nhìn": large text, high contrast, no motion
+   ========================================================================== */
+body[data-age-theme='senior'] {
+    --st-bg: #fffaf0;
+    --st-surface: #ffffff;
+    --st-surface-muted: #fdf6e3;
+    --st-text: #111827;
+    --st-text-muted: #374151;
+    --st-border: #1d3557;
+    --game-border-color: #1d3557;
+
+    --sn-ink: #1d3557;
+    --sn-accent: #c2410c;
+    --sn-ok: #15803d;
+
+    --at-ink: #1d3557;
+    --at-text: #111827;
+    --at-heading: #1d3557;
+    --at-muted: #374151;
+    --at-panel-bg: #ffffff;
+    --at-option-bg: #fffaf0;
+    --at-border: #9ca3af;
+    --at-accent: #c2410c;
+    --at-accent-soft: rgba(194, 65, 12, 0.25);
+    --at-primary-bg: #1d3557;
+    --at-primary-text: #ffffff;
+    --at-btn-bg: #ffffff;
+    --at-btn-text: #1d3557;
+    --at-radius: 16px;
+    --at-scale: 1.18;
+    --at-font: 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='senior'] *,
+body[data-age-theme='senior'] *::before,
+body[data-age-theme='senior'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+}
+body[data-age-theme='senior'] .theme-settings-btn {
+    width: 44px;
+    height: 44px;
+    box-shadow: none;
+}
+
+body[data-age-theme='senior'] .game-hud-header {
+    height: calc(76px + env(safe-area-inset-top, 0px));
+}
+body[data-age-theme='senior'] .game-hud-header {
+    padding-left: calc(12px + env(safe-area-inset-left, 0px));
+    padding-right: calc(10px + env(safe-area-inset-right, 0px));
+    gap: 6px;
+}
+body[data-age-theme='senior'] .hud-player-name {
+    font-size: 16px;
+    max-width: 78px;
+}
+body[data-age-theme='senior'] .hud-player-tier { font-size: 13px; }
+body[data-age-theme='senior'] .hud-stats-group { gap: 5px; }
+body[data-age-theme='senior'] .pill-value { font-size: 13px; }
+body[data-age-theme='senior'] .hud-stat-pill { height: 38px; padding-right: 6px; }
+body[data-age-theme='senior'] .exp-pill { min-width: 0; max-width: 104px; }
+body[data-age-theme='senior'] .hud-theme-btn { width: 40px; height: 40px; }
+
+body[data-age-theme='senior'] .home-container,
+body[data-age-theme='senior'] .home-container button {
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='senior'] .plan-banner,
+body[data-age-theme='senior'] .ongoing-trip-card,
+body[data-age-theme='senior'] .daily-attendance-card,
+body[data-age-theme='senior'] .daily-quests-card,
+body[data-age-theme='senior'] .mini-leaderboard-card,
+body[data-age-theme='senior'] .tour-card {
+    background: #ffffff;
+    border: 3px solid var(--sn-ink);
+    border-radius: 16px;
+    box-shadow: none;
+    padding: 18px;
+}
+body[data-age-theme='senior'] .plan-banner {
+    background: var(--sn-ink);
+}
+body[data-age-theme='senior'] .plan-banner h3 {
+    font-size: 21px;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+}
+body[data-age-theme='senior'] .plan-banner p {
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 500;
+}
+body[data-age-theme='senior'] .home-container .squishy-btn,
+body[data-age-theme='senior'] .plan-banner-btn,
+body[data-age-theme='senior'] .attendance-action-btn {
+    font-size: 17px !important;
+    padding: 12px 16px !important;
+    min-height: 48px !important;
+    border: 3px solid var(--sn-ink) !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    text-transform: none;
+}
+body[data-age-theme='senior'] .plan-banner-btn {
+    background: #fde68a !important;
+    color: #111827 !important;
+    border-color: #ffffff !important;
+}
+body[data-age-theme='senior'] .home-container .squishy-btn.yellow,
+body[data-age-theme='senior'] .home-container .explore-zone-btn {
+    background: var(--sn-accent) !important;
+    color: #ffffff !important;
+}
+body[data-age-theme='senior'] .home-container .squishy-btn.green {
+    background: var(--sn-ok) !important;
+    color: #ffffff !important;
+}
+body[data-age-theme='senior'] .board-title,
+body[data-age-theme='senior'] .section-title {
+    font-size: 20px;
+    color: var(--sn-ink);
+    -webkit-text-stroke: 0;
+    text-transform: none;
+}
+body[data-age-theme='senior'] .attendance-guest-state,
+body[data-age-theme='senior'] .attendance-streak-header {
+    font-size: 16px;
+    color: #111827;
+}
+body[data-age-theme='senior'] .ongoing-trip-title { font-size: 19px; }
+body[data-age-theme='senior'] .ongoing-trip-meta,
+body[data-age-theme='senior'] .ongoing-trip-stats { font-size: 15px; color: #111827; }
+body[data-age-theme='senior'] .enter-btn { font-size: 15px !important; }
+body[data-age-theme='senior'] .attendance-days-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body[data-age-theme='senior'] .attendance-day-box {
+    min-height: 80px;
+    border-width: 2px;
+    border-color: var(--sn-ink);
+}
+body[data-age-theme='senior'] .attendance-day-box .day-name { font-size: 15px; color: #111827; }
+body[data-age-theme='senior'] .attendance-day-box .day-bonus { font-size: 13px; color: #111827; }
+body[data-age-theme='senior'] .attendance-day-box.checked { background: var(--sn-ok); }
+body[data-age-theme='senior'] .attendance-day-box.today {
+    border: 4px solid var(--sn-accent);
+    box-shadow: none;
+    transform: none;
+}
+body[data-age-theme='senior'] .quest-item-row {
+    padding: 12px;
+    border-width: 2px;
+    border-color: var(--sn-ink);
+}
+body[data-age-theme='senior'] .quest-label { font-size: 16px; color: #111827; }
+body[data-age-theme='senior'] .quest-reward { font-size: 13px; }
+body[data-age-theme='senior'] .checkbox-cartoon { width: 26px; height: 26px; font-size: 17px; }
+body[data-age-theme='senior'] .podium-row {
+    padding: 10px 12px;
+    border-width: 2px;
+    border-color: var(--sn-ink);
+    background: #ffffff;
+}
+body[data-age-theme='senior'] .place-medal { font-size: 16px; }
+body[data-age-theme='senior'] .player-podium-avatar { width: 34px; height: 34px; }
+body[data-age-theme='senior'] .player-podium-name { font-size: 16px; color: #111827; }
+body[data-age-theme='senior'] .player-podium-points { font-size: 14px; color: #111827; background: #fde68a; }
+body[data-age-theme='senior'] .bottom-nav {
+    height: 72px;
+    border: 3px solid var(--sn-ink);
+    box-shadow: none;
+    border-radius: 18px;
+}
+body[data-age-theme='senior'] .nav-item {
+    width: 52px;
+    height: 52px;
+    color: #374151;
+}
+body[data-age-theme='senior'] .nav-icon {
+    width: 28px;
+    height: 28px;
+}
+body[data-age-theme='senior'] .nav-item.active {
+    background: var(--sn-ink);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+
+/* senior welcome */
+body[data-age-theme='senior'] .welcome-container {
+    background: #fffaf0;
+}
+body[data-age-theme='senior'] .wood-sign,
+body[data-age-theme='senior'] .scroll-body {
+    background: #ffffff;
+    border: 3px solid var(--sn-ink);
+    border-radius: 16px;
+    box-shadow: none;
+}
+body[data-age-theme='senior'] .wood-sign-inner {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+body[data-age-theme='senior'] .scroll-body::before,
+body[data-age-theme='senior'] .scroll-body::after {
+    display: none;
+}
+body[data-age-theme='senior'] .stat-pill {
+    background: #ffffff;
+    color: #111827;
+    border-color: var(--sn-ink);
+    font-size: 14px;
+}
+body[data-age-theme='senior'] .title-line,
+body[data-age-theme='senior'] .title-gold {
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    filter: none;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+    color: var(--sn-ink);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 800;
+}
+body[data-age-theme='senior'] .title-blue {
+    color: var(--sn-accent);
+}
+body[data-age-theme='senior'] .sub-text {
+    color: #111827;
+    font-size: 17px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='senior'] .game-btn {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 20px;
+    padding: 18px;
+    border: 3px solid var(--sn-ink);
+    border-radius: 14px;
+    box-shadow: none;
+    text-shadow: none;
+}
+body[data-age-theme='senior'] .game-btn::before,
+body[data-age-theme='senior'] .btn-sparkle {
+    display: none;
+}
+body[data-age-theme='senior'] .game-btn-orange {
+    background: var(--sn-ink);
+    color: #ffffff;
+}
+body[data-age-theme='senior'] .game-btn-yellow {
+    background: #fde68a;
+    color: #111827;
+}
+body[data-age-theme='senior'] .skip-btn {
+    font-size: 16px;
+    padding: 10px 18px;
+    background: #ffffff;
+    border-color: var(--sn-ink);
+    box-shadow: none;
+}
+/* ==========================================================================
+   WELCOME SCREEN per theme (base jungle styles live in WelcomeScreen.css)
+   ========================================================================== */
+
+/* Jungle-only decorations */
+body:not([data-age-theme='jungle']) .welcome-container .sign-vine {
+    display: none;
+}
+body[data-age-theme='kids'] .welcome-container .sign-rope,
+body[data-age-theme='kids'] .welcome-container .wood-sign::before,
+body[data-age-theme='teen'] .welcome-container .sign-rope,
+body[data-age-theme='teen'] .welcome-container .wood-sign::before,
+body[data-age-theme='senior'] .welcome-container .sign-rope,
+body[data-age-theme='senior'] .welcome-container .wood-sign::before {
+    display: none;
+}
+body[data-age-theme='kids'] .sign-hanger,
+body[data-age-theme='teen'] .sign-hanger,
+body[data-age-theme='senior'] .sign-hanger {
+    margin-top: 56px;
+}
+
+/* --- Kids: cartoon sky --- */
+body[data-age-theme='kids'] .wood-sign {
+    background: #ffffff;
+    border: 4px solid #2c3e50;
+    border-radius: 32px;
+    box-shadow: 0 8px 0 #2c3e50, 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+body[data-age-theme='kids'] .wood-sign-inner {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+body[data-age-theme='kids'] .stat-pill {
+    background: #f1f2f6;
+    color: #2c3e50;
+    border-color: #2c3e50;
+}
+body[data-age-theme='kids'] .scroll-body {
+    background: #ffffff;
+    border: 3px solid #6ec1ff;
+    border-radius: 32px;
+    box-shadow: 0 6px 0 #6ec1ff;
+}
+body[data-age-theme='kids'] .scroll-body::before,
+body[data-age-theme='kids'] .scroll-body::after {
+    display: none;
+}
+body[data-age-theme='kids'] .sub-text {
+    color: #57606f;
+}
+
+/* --- Teen: neon pop --- */
+body[data-age-theme='teen'] .wood-sign {
+    background: linear-gradient(135deg, #ff2d95 0%, #7c4dff 100%);
+    border: 3px solid #0b0f24;
+    border-radius: 22px;
+    box-shadow: 5px 6px 0 #0b0f24;
+}
+body[data-age-theme='teen'] .wood-sign-inner {
+    background: rgba(11, 15, 36, 0.35);
+    border: 2px solid #0b0f24;
+    box-shadow: none;
+}
+body[data-age-theme='teen'] .character-avatar-wrapper { border-color: #0b0f24; }
+body[data-age-theme='teen'] .stat-pill {
+    background: #ffe600;
+    color: #0b0f24;
+    border-color: #0b0f24;
+}
+body[data-age-theme='teen'] .scroll-body {
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.4px) 0 0 / 9px 9px,
+        linear-gradient(135deg, #2979ff 0%, #00b0ff 100%);
+    border: 3px solid #0b0f24;
+    border-radius: 20px;
+    box-shadow: 5px 6px 0 #0b0f24;
+}
+body[data-age-theme='teen'] .scroll-body::before,
+body[data-age-theme='teen'] .scroll-body::after {
+    display: none;
+}
+body[data-age-theme='teen'] .title-line { -webkit-text-stroke: 2px #0b0f24; text-shadow: 3px 3px 0 #0b0f24; }
+body[data-age-theme='teen'] .title-gold {
+    background: none;
+    -webkit-text-fill-color: #ffe600;
+    color: #ffe600;
+    -webkit-text-stroke: 0;
+    filter: none;
+    text-shadow:
+        3px 3px 0 #0b0f24, -2px -2px 0 #0b0f24, 2px -2px 0 #0b0f24, -2px 2px 0 #0b0f24;
+}
+body[data-age-theme='teen'] .title-blue {
+    -webkit-text-stroke: 0;
+    text-shadow:
+        3px 3px 0 #0b0f24, -2px -2px 0 #0b0f24, 2px -2px 0 #0b0f24, -2px 2px 0 #0b0f24;
+}
+body[data-age-theme='teen'] .title-blue { color: #ffffff; }
+body[data-age-theme='teen'] .sub-text { color: #ffffff; }
+body[data-age-theme='teen'] .game-btn {
+    border-color: #0b0f24;
+    border-radius: 16px;
+}
+body[data-age-theme='teen'] .game-btn-orange {
+    background: linear-gradient(180deg, #ff5cad 0%, #ff2d95 100%);
+    box-shadow: 4px 5px 0 #0b0f24;
+    text-shadow: 0 2px 0 #9c0057;
+}
+body[data-age-theme='teen'] .game-btn-yellow {
+    background: #ffe600;
+    color: #0b0f24;
+    box-shadow: 4px 5px 0 #0b0f24;
+}
+body[data-age-theme='teen'] .skip-btn {
+    background: #00e5ff;
+    border-color: #0b0f24;
+    color: #0b0f24;
+    box-shadow: 2px 3px 0 #0b0f24;
+}
+
+/* --- Adult: ink-wash; keeps the hanging wooden sign and paper scroll --- */
+body[data-age-theme='adult'] .sign-rope {
+    background: repeating-linear-gradient(160deg, #a89878 0 4px, #6b5a3e 4px 7px);
+}
+body[data-age-theme='adult'] .wood-sign {
+    background: linear-gradient(180deg, #6b4a2f 0%, #4a3423 100%);
+    border: 2px solid #2f2219;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(47, 34, 25, 0.35);
+}
+body[data-age-theme='adult'] .wood-sign-inner {
+    background: linear-gradient(180deg, #f3e9cf 0%, #e6d6b0 100%);
+    border: 1px solid #8a6a48;
+    box-shadow: none;
+}
+body[data-age-theme='adult'] .character-avatar-wrapper {
+    border: 2px solid #c8a96a;
+    box-shadow: none;
+}
+body[data-age-theme='adult'] .level-badge-float {
+    background: #a33b2b;
+    border: 1px solid #f7f3ea;
+    box-shadow: none;
+}
+body[data-age-theme='adult'] .stat-pill {
+    background: #4a3423;
+    color: #f4ecd8;
+    border-color: #2f2219;
+}
+body[data-age-theme='adult'] .scroll-body {
+    background: rgba(247, 243, 234, 0.92);
+    border: 1px solid #c9bfa8;
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(59, 58, 48, 0.15);
+}
+body[data-age-theme='adult'] .scroll-body::before,
+body[data-age-theme='adult'] .scroll-body::after {
+    border: 1px solid #4a3423;
+    background: linear-gradient(90deg, #4a3423 0%, #7a5536 50%, #4a3423 100%);
+    width: 12px;
+}
+body[data-age-theme='adult'] .scroll-body::before { left: -12px; }
+body[data-age-theme='adult'] .scroll-body::after { right: -12px; }
+body[data-age-theme='adult'] .title-line,
+body[data-age-theme='adult'] .title-gold {
+    font-family: 'Noto Serif', Georgia, serif;
+    font-weight: 700;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    filter: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    letter-spacing: 2px;
+}
+body[data-age-theme='adult'] .title-gold { color: #4f5d43; }
+body[data-age-theme='adult'] .title-blue { color: #6b4a2f; font-size: 28px; }
+body[data-age-theme='adult'] .sparkle-icon path { fill: #c8a96a; stroke: #6b4a2f; }
+body[data-age-theme='adult'] .sub-text {
+    color: #4a4638;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+body[data-age-theme='adult'] .game-btn {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    text-shadow: none;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+body[data-age-theme='adult'] .game-btn::before,
+body[data-age-theme='adult'] .btn-sparkle {
+    display: none;
+}
+body[data-age-theme='adult'] .game-btn-orange {
+    background: #4f5d43;
+    color: #f4ecd8;
+    box-shadow: 0 3px 0 #3c4733, 0 8px 16px rgba(59, 58, 48, 0.2);
+}
+body[data-age-theme='adult'] .game-btn-yellow {
+    background: #c8a96a;
+    color: #2f2a1f;
+    box-shadow: 0 3px 0 #9c8150, 0 8px 16px rgba(59, 58, 48, 0.2);
+}
+body[data-age-theme='adult'] .skip-btn {
+    background: #f7f3ea;
+    color: #4f5d43;
+    border: 1px solid #c9bfa8;
+    box-shadow: none;
+}
+
+/* Quest hint line has an inline gray color; lift it on dark cards */
+body[data-age-theme='teen'] .daily-quests-card p[style],
+body[data-age-theme='adult'] .daily-quests-card p[style] {
+    color: rgba(255, 248, 230, 0.85) !important;
+}
+body[data-age-theme='senior'] .stat-pill {
+    white-space: nowrap;
+}
+body[data-age-theme='senior'] .wood-sign {
+    width: auto;
+    min-width: 190px;
+}

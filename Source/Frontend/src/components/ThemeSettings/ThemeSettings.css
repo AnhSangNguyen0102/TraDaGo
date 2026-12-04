@@ -1,0 +1,201 @@
+/* Settings gear + age-theme picker. Colors come from theme tokens in
+   theme/age-themes.css so the picker matches the active theme. */
+
+.theme-settings-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--at-btn-text, #2c3e50);
+    background: var(--at-btn-bg, #ffffff);
+    border: 2.5px solid var(--at-ink, #2c3e50);
+    box-shadow: 0 3px 0 var(--at-ink, #2c3e50);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    padding: 0;
+}
+.theme-settings-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--at-ink, #2c3e50);
+}
+.theme-settings-btn svg {
+    transition: transform 0.4s ease;
+}
+.theme-settings-btn:hover svg {
+    transform: rotate(60deg);
+}
+
+/* ---------- Modal ---------- */
+.theme-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+    animation: theme-fade 0.15s ease;
+}
+
+.theme-modal {
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 18px;
+    border-radius: var(--at-radius, 24px);
+    background: var(--at-panel-bg, #ffffff);
+    border: 3px solid var(--at-ink, #2c3e50);
+    box-shadow: 0 8px 0 var(--at-ink, #2c3e50), 0 20px 40px rgba(0, 0, 0, 0.3);
+    color: var(--at-text, #2c3e50);
+    font-family: var(--at-font, 'Be Vietnam Pro', sans-serif);
+    animation: theme-pop 0.2s ease;
+}
+
+.theme-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.theme-modal-header h2 {
+    margin: 0;
+    font-size: calc(18px * var(--at-scale, 1));
+    font-weight: 800;
+    color: var(--at-heading, #2c3e50);
+}
+
+.theme-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--at-ink, #2c3e50);
+    background: transparent;
+    color: var(--at-text, #2c3e50);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+
+.theme-modal-hint {
+    margin: 6px 0 14px;
+    font-size: calc(13px * var(--at-scale, 1));
+    color: var(--at-muted, #64748b);
+}
+
+.theme-option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    border-radius: 16px;
+    border: 2.5px solid var(--at-border, #cbd5e1);
+    background: var(--at-option-bg, #ffffff);
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.theme-option:active {
+    transform: scale(0.98);
+}
+.theme-option.selected {
+    border-color: var(--at-accent, #2563eb);
+    box-shadow: 0 0 0 3px var(--at-accent-soft, rgba(37, 99, 235, 0.2));
+}
+
+.theme-swatches {
+    display: grid;
+    grid-template-columns: repeat(2, 18px);
+    grid-template-rows: repeat(2, 18px);
+    gap: 3px;
+    flex-shrink: 0;
+    padding: 4px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.06);
+}
+.theme-swatches span {
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.theme-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.theme-option-name {
+    font-size: calc(15px * var(--at-scale, 1));
+    font-weight: 800;
+}
+
+.theme-option-age {
+    font-size: calc(12px * var(--at-scale, 1));
+    font-weight: 700;
+    color: var(--at-accent, #2563eb);
+}
+
+.theme-option-desc {
+    font-size: calc(12px * var(--at-scale, 1));
+    color: var(--at-muted, #64748b);
+    line-height: 1.35;
+}
+
+.theme-option-check {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--at-border, #cbd5e1);
+    color: #ffffff;
+}
+.theme-option.selected .theme-option-check {
+    background: var(--at-accent, #2563eb);
+    border-color: var(--at-accent, #2563eb);
+}
+
+.theme-modal-done {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 16px;
+    border: 2.5px solid var(--at-ink, #2c3e50);
+    background: var(--at-primary-bg, #ff9f1a);
+    color: var(--at-primary-text, #ffffff);
+    font-family: inherit;
+    font-size: calc(15px * var(--at-scale, 1));
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--at-ink, #2c3e50);
+}
+
+@keyframes theme-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes theme-pop {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

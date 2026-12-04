@@ -1,13 +1,11 @@
 .mascot-container {
     position: fixed;
-    bottom: 96px;
-    left: 24px;
-    right: auto;
+    top: 0;
+    left: 0;
+    width: 110px;
     z-index: 999;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    pointer-events: none; /* Let clicks pass through to map if needed */
+    pointer-events: none; /* only the character itself is interactive */
+    will-change: transform;
 }
 
 .mascot-bubble {
@@ -20,9 +18,12 @@
     line-height: 1.4;
     max-width: 200px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    margin-bottom: 15px;
     border: 2px solid #74b9ff;
-    position: relative;
+    position: absolute;
+    left: 18px;
+    bottom: calc(100% + 4px);
+    width: max-content;
+    max-width: 200px;
     animation: bubblePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     pointer-events: auto; /* allow text selection */
 }
@@ -71,65 +72,54 @@
 }
 
 .mascot-character {
-    width: 100px;
-    height: 100px;
-    pointer-events: auto; /* Can click mascot to trigger talk */
-    transition: transform 0.3s ease;
-    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+    width: 110px;
+    height: 138px;
+    pointer-events: auto; /* tap to replay, drag to move */
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
 }
-
-.mascot-character img {
+.mascot-character:active {
+    cursor: grabbing;
+}
+.mascot-3d-host canvas {
+    pointer-events: none;
+}
+.mascot-fallback-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transform-origin: bottom center;
 }
 
-/* Animations */
-.mascot-character.idle img {
-    animation: breathe 3s infinite ease-in-out;
+/* Bubble on the right when the mascot is on the right half */
+.mascot-container.bubble-right .mascot-bubble {
+    left: auto;
+    right: 18px;
+    border-radius: 20px 20px 0 20px;
+}
+.mascot-container.bubble-right .mascot-bubble::after {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 15px solid transparent;
+}
+.mascot-container.bubble-right .mascot-bubble::before {
+    left: auto;
+    right: 2px;
+    border-right: 0;
+    border-left: 12px solid transparent;
 }
 
-.mascot-character.talking img {
-    animation: talkingBob 0.5s infinite alternate ease-in-out;
+/* Bubble below when the mascot is near the top */
+.mascot-container.bubble-below .mascot-bubble {
+    bottom: auto;
+    top: calc(100% + 4px);
+    border-radius: 0 20px 20px 20px;
 }
-
-.mascot-character.happy img {
-    animation: jump 0.6s ease;
+.mascot-container.bubble-below.bubble-right .mascot-bubble {
+    border-radius: 20px 0 20px 20px;
 }
-
-.mascot-character.wiggle img {
-    animation: wiggle 1s ease-in-out;
-}
-
-.mascot-character.look-left img {
-    transform: perspective(400px) rotateY(-20deg) scaleX(0.95);
-    transition: transform 0.4s ease;
-}
-
-.mascot-character.look-right img {
-    transform: perspective(400px) rotateY(20deg) scaleX(0.95);
-    transition: transform 0.4s ease;
-}
-
-@keyframes breathe {
-    0%, 100% { transform: scaleY(1); }
-    50% { transform: scaleY(0.96) scaleX(1.02); }
-}
-
-@keyframes talkingBob {
-    0% { transform: translateY(0) rotate(-2deg); }
-    100% { transform: translateY(-5px) rotate(2deg); }
-}
-
-@keyframes jump {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-25px) scaleY(1.05); }
-}
-
-@keyframes wiggle {
-    0%, 100% { transform: rotate(0); }
-    25% { transform: rotate(-10deg); }
-    50% { transform: rotate(10deg); }
-    75% { transform: rotate(-5deg); }
+.mascot-container.bubble-below .mascot-bubble::after,
+.mascot-container.bubble-below .mascot-bubble::before {
+    display: none;
 }
