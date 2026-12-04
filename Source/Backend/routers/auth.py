@@ -24,9 +24,6 @@ import core.security as security
 from google.oauth2 import id_token
 from google.auth.transport import requests as google_requests
 
-# Thay bằng Client ID của nhóm
-GOOGLE_CLIENT_ID = "(Thay thế bằng Client ID của nhóm)"
-
 from core.config import settings
 
 
@@ -428,10 +425,15 @@ def login(credentials: schemas.UserLogin, db: Session = Depends(get_session)):
 
 @router.post("/google-login")
 def google_login(token_data: dict, db: Session = Depends(get_session)):
+    if not settings.GOOGLE_CLIENT_ID.strip():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google login is not configured",
+        )
     token = token_data.get("token")
     device_id = token_data.get("device_id", "Web-Browser")
     try:
-        idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), GOOGLE_CLIENT_ID)
+        idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), settings.GOOGLE_CLIENT_ID)
         email = idinfo['email']
         full_name = idinfo.get('name', 'Google User')
         social_id = idinfo['sub']

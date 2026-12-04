@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Deployment & Security Specification - Smart Tourism System</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        h1 {
+            color: #0b5394;
+            border-bottom: 2px solid #0b5394;
+            padding-bottom: 10px;
+            font-size: 24pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #3d85c6;
+            margin-top: 35px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 6px;
+            font-size: 18pt;
+            font-weight: bold;
+        }
+        h3 {
+            color: #434343;
+            font-size: 14pt;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #274e13;
+            font-size: 12pt;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        ul {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #cccccc;
+            margin: 35px 0;
+        }
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            color: #111111;
+        }
+        blockquote {
+            background-color: #fff2cc;
+            border-left: 5px solid #f1c40f;
+            margin: 20px 0;
+            padding: 14px 18px;
+            color: #333333;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            color: #c7254e;
+            font-size: 9.5pt;
+        }
+        b, strong {
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+    </style>
+</head>
+<body>
+<h1 style="color: #0b5394; border-bottom: 2px solid #0b5394; padding-bottom: 10px; font-size: 24pt; font-weight: bold;">SMART TOURISM SYSTEM DEPLOYMENT & SECURITY SPECIFICATION</h1>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">1. System Deployment Architecture</h2>
+
+The deployment architecture of the <b style="font-weight: bold; color: #000000;">Smart Tourism System</b> is decoupled into distinct independent tiers, engineered for scalability, ease of maintenance, data security, and operational cost efficiency.
+
+The platform serves end users across two primary client tiers: the <b style="font-weight: bold; color: #000000;">Native Mobile Application (Android APK)</b> and the <b style="font-weight: bold; color: #000000;">Web Application (Vercel PWA Platform)</b>.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.1. System Deployment Architecture Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBBbmRyb2lkQXBwWyJNb2JpbGUgQXBwIEFuZHJvaWQgU3R1ZGlvIEFQSyJdIC0tPnxIVFRQUyBSRVNUIEFQSXwgUmVuZGVyQmFja2VuZFsiQmFja2VuZCBTZXJ2ZXIgUmVuZGVyIENsb3VkIEZhc3RBUEkiXQogICAgV2ViQXBwWyJXZWIgQXBwIFZlcmNlbCBDbG91ZCBQV0EiXSAtLT58SFRUUFMgUkVTVCBBUEl8IFJlbmRlckJhY2tlbmQKICAgIFJlbmRlckJhY2tlbmQgLS0-fENvbm5lY3Rpb24gU3RyaW5nfCBTdXBhYmFzZURCWyJDU0RMIFBvc3RncmVTUUwgU3VwYWJhc2UgQ2xvdWQiXQogICAgVXB0aW1lUm9ib3RbIlVwdGltZVJvYm90IFBpbmcgU2VydmljZSJdIC0tPnxIVFRQIEhlYWx0aC1DaGVjayA1IG1pbnwgUmVuZGVyQmFja2VuZAogICAgUmVuZGVyQmFja2VuZCAtLT58UHJveHkgUmVxdWVzdCBBUEkgS2V5IEhpZGRlbnwgR2VtaW5pQVBJWyJHb29nbGUgR2VtaW5pIEFJIFZpc2lvbiBBUEkiXQ" alt="System Deployment Architecture Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">1.2. Infrastructure Tier Breakdown</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Backend Server (Render Cloud):</b> The FastAPI API service (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">uvicorn main:app</code>) handles business logic execution (JWT authentication, POI recommendations, AI photo verification, gamification) and is deployed continuously to Render via the <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">render.yaml</code> configuration file. Pushes to the main GitHub branch trigger automated builds and rolling deployments.</li><li><b style="font-weight: bold; color: #000000;">Database Tier (Supabase Managed PostgreSQL):</b> System state is maintained on Supabase Cloud. The backend server connects via encrypted PostgreSQL connection pools, ensuring high throughput and managed backups.</li><li><b style="font-weight: bold; color: #000000;">Frontend Mobile App (Android Studio & Capacitor):</b> The client application is compiled into an APK container using Capacitor and Android Studio. The application interacts with the backend strictly via HTTPS RESTful APIs.</li><li><b style="font-weight: bold; color: #000000;">Frontend Web App (Vercel Cloud Platform):</b> The Progressive Web App (PWA) is hosted on Vercel Cloud with automated CI/CD pipeline integrated with GitHub, building production bundles from React 19 source code.</li><li><b style="font-weight: bold; color: #000000;">Keep-Alive Mechanism (UptimeRobot Anti-Cold Start):</b> Because Render free tier instances spin down after 15 minutes of inactivity causing cold-start latency, UptimeRobot sends periodic HTTP pings every 5 minutes to the <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/health</code> endpoint, keeping the backend warm and ensuring low response times for mobile and web clients.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">2. Mobile App & Web App Subsystem Deployment</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.1. CI/CD & Build Pipeline Workflow</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IExSCiAgICBHaXRSZXBvWyJHaXRIdWIgUmVwb3NpdG9yeSBNYWluIEJyYW5jaCJdIC0tPnxBdXRvIERlcGxveSBXZWJ8IFZlcmNlbFsiVmVyY2VsIENsb3VkIFdlYiBBcHAgUFdBIl0KICAgIEdpdFJlcG8gLS0-fEF1dG8gQnVpbGQgQVBJfCBSZW5kZXJbIlJlbmRlciBDbG91ZCBGYXN0QVBJIFNlcnZlciJdCiAgICBDYXBhY2l0b3JbIkNhcGFjaXRvciBDb250YWluZXIiXSAtLT58QW5kcm9pZCBTdHVkaW8gQnVpbGR8IEFQS1siRmlsZSBzbWFydC10b3VyaXNtLmFwayJd" alt="CI/CD and Product Build Pipeline Workflow Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.2. Mobile App Deployment Details (Android Studio)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">APK Packaging:</b> Capacitor CLI commands (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">npx cap copy android</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">npx cap open android</code>) bridge the React web bundle to the native Android project, producing the release APK via Gradle.</li><li><b style="font-weight: bold; color: #000000;">API Communication:</b> Secure communication over SSL/TLS HTTPS with the backend API server.</li><li><b style="font-weight: bold; color: #000000;">Device Hardware Integration:</b> On-site camera (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">@capacitor/camera</code>), GPS geolocation (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">@capacitor/geolocation</code>), and local push notifications (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">@capacitor/local-notifications</code>).</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">2.3. Web App Deployment Details (Vercel Cloud Platform)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Vercel Deployment Configuration:</b> The <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">.vercelignore</code> file excludes backend sources and mobile artifacts to streamline build performance and reduce deployment size on Vercel Cloud.</li><li><b style="font-weight: bold; color: #000000;">Progressive Web App (PWA):</b> Offline asset caching, fast rendering, and home screen installability on desktop and mobile browsers without requiring an app store download.</li><li><b style="font-weight: bold; color: #000000;">Web QR Scanner & Maps:</b> Device detection automatically switches between native camera plugins and Web QR scanner libraries (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">html5-qrcode</code> / <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">jsqr</code>) alongside Leaflet.js interactive maps.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">3. Environment Variable Management</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.1. Backend Environment Variables (Render Cloud)</h3>
+All sensitive backend configuration values are securely injected via the Render Dashboard and declared in <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">render.yaml</code>, read at runtime:
+
+<ul><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">DATABASE_URL</code></b>: Secure connection string to Supabase PostgreSQL.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SUPABASE_URL</code></b>: Endpoint for Supabase project storage and authentication services.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REDIS_URL</code></b>: Redis connection string for caching and real-time Pub/Sub queues.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1</code> to <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_6</code> & <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code></b>: Pool of Google Gemini API keys powering AI Vision check-in verification and AI assistant responses.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">SECRET_KEY</code></b>: Cryptographic secret key used for JWT signing and token verification.</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">ENVIRONMENT</code></b>: Operational environment setting (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">production</code>).</li><li><b style="font-weight: bold; color: #000000;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">RATE_LIMIT_ENABLED</code></b>: Enables middleware request throttling to mitigate DDoS and brute-force abuse.</li></ul>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">3.2. Client Environment Variables (Mobile & Web)</h3>
+<ul><li><b style="font-weight: bold; color: #000000;">Mobile App (Android Studio):</b> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BASE_URL</code> pointing to the Render server is configured outside version control, generated inside <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">BuildConfig</code> during compilation, and ignored by <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">.gitignore</code>.</li><li><b style="font-weight: bold; color: #000000;">Web App (Vercel Cloud):</b> <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">REACT_APP_API_URL</code> is defined in Vercel Environment Variables and injected during the web build process.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">4. API Security & API Key Rotation Mechanism</h2>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.1. Proxy Pattern Delegation Diagram</h3>
+
+<div style="margin: 25px 0; text-align: center;"><img src="https://mermaid.ink/img/Zmxvd2NoYXJ0IFRECiAgICBDbGllbnRbIkNsaWVudCBNb2JpbGUgb3IgV2ViIEFwcCJdIC0tPnwxLiBSZXF1ZXN0IGNoZWNrLWluIG9yIHN1Z2dlc3R8IEJhY2tlbmRQcm94eVsiQmFja2VuZCBQcm94eSBTZXJ2ZXIgUmVuZGVyIl0KICAgIEJhY2tlbmRQcm94eSAtLT58Mi4gSW5qZWN0IEdFTUlOSV9BUElfS0VZIGZyb20gRW52fCBHZW1pbmlTdHVkaW9bIkdvb2dsZSBHZW1pbmkgQUkgQVBJIl0KICAgIEdlbWluaVN0dWRpbyAtLT58My4gUmV0dXJuIEFJIEFuYWx5c2lzfCBCYWNrZW5kUHJveHkKICAgIEJhY2tlbmRQcm94eSAtLT58NC4gUmV0dXJuIFNhbml0aXplZCBKU09OfCBDbGllbnQ" alt="API Key Proxy Pattern Delegation Diagram" style="max-width: 100%; border: 1px solid #e0e0e0; padding: 12px; background-color: #ffffff; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);"></div>
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.2. Proxy Pattern Security Model</h3>
+A strict security policy is enforced: <b style="font-weight: bold; color: #000000;">Neither the mobile app nor the web app stores or directly calls third-party APIs (such as Google Gemini API).</b>
+
+Direct client calls would expose keys in APK binaries or browser JavaScript bundles, making them vulnerable to reverse engineering and extraction.
+
+<b style="font-weight: bold; color: #000000;">Execution Pattern:</b> Clients submit check-in or planning requests strictly to the backend API. The backend acts as an authenticated security proxy, injecting server-side API keys from environment variables to invoke Google AI Studio, validating responses, and returning sanitized payloads to clients.
+
+<h3 style="color: #434343; font-size: 14pt; font-weight: bold; margin-top: 25px;">4.3. Zero-Downtime API Key Rotation</h3>
+The system supports immediate credential rotation whenever keys are compromised or quota limits are exceeded without code modifications or application redeployment:
+
+<ul><li><b style="font-weight: bold; color: #000000;">Step 1:</b> System Administrator accesses Google AI Studio to revoke compromised keys and generate fresh credentials.</li><li><b style="font-weight: bold; color: #000000;">Step 2:</b> Administrator updates the <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code> variable in Render Dashboard.</li><li><b style="font-weight: bold; color: #000000;">Step 3 (Zero-Downtime Rolling Update):</b> Render triggers an automated rolling restart. Newly spawned worker processes read the updated keys immediately, requiring no client updates or user intervention.</li></ul>
+
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<h2 style="color: #3d85c6; margin-top: 35px; border-bottom: 1px solid #cccccc; padding-bottom: 6px; font-size: 18pt; font-weight: bold;">5. Deployment & Security Configuration Matrix</h2>
+
+<table style="border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 10pt;">
+<thead>
+<tr style="background-color: #f2f2f2; text-align: left;">
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Deployment Component</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Hosting / Container Platform</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Configuration / Source File</th>
+<th style="border: 1px solid #cccccc; padding: 9px 12px; font-weight: bold; color: #111111;">Security & Operational Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Backend Server</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Render Cloud Platform</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">render.yaml</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/main.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">HTTPS protocol, JWT authentication, Proxy Pattern for Gemini AI</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Database Server</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Supabase Managed PostgreSQL</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/models.py</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Backend/database.py</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Encrypted SSL/TLS connection pool, Row Level Security (RLS)</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Mobile App Client</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Android Studio / APK</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Frontend/android/</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Capacitor</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">API URL injected from BuildConfig; zero sensitive keys embedded in APK</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Web App Client</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Vercel Cloud Platform</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">.vercelignore</code>, <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">Frontend/package.jsononon</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Automated HTTPS SSL, GitHub CI/CD integration, PWA caching</td>
+</tr>
+<tr style="background-color: #ffffff;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">Keep-Alive Monitor</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">UptimeRobot Ping Service</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Health-Check Endpoint <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">/health</code></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Sends HTTP ping every 5 minutes to prevent Render free tier cold starts</td>
+</tr>
+<tr style="background-color: #f9f9f9;">
+<td style="border: 1px solid #cccccc; padding: 9px 12px;"><b style="font-weight: bold; color: #000000;">AI Vision Proxy</b></td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Google AI Studio Proxy</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Render Environment (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1..6</code>)</td>
+<td style="border: 1px solid #cccccc; padding: 9px 12px;">Zero-code key rotation; keys completely hidden behind backend proxy</td>
+</tr>
+</tbody>
+</table>
+<hr style="border: 0; border-top: 1px solid #cccccc; margin: 35px 0;">
+
+<blockquote style="background-color: #fff2cc; border-left: 5px solid #f1c40f; margin: 20px 0; padding: 14px 18px; color: #333333;"><b style="font-weight: bold; color: #b76e00;">⚠️ MANDATORY ADMINISTRATIVE NOTICE:</b><br><b style="font-weight: bold; color: #000000;">CRITICAL OPERATIONAL NOTICE ON GEMINI API KEYS (FREE TIER & KEY ROTATION):</b></blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">Gemini API keys (<code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY_1..6</code>) are provisioned under Google AI Studio's <b style="font-weight: bold; color: #000000;">Free Tier</b>. Free tier keys have fixed rate/quota limits and defined expiration lifecycles.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Periodic Replacement Requirement:</b> When a Gemini API key expires or exceeds its quota, system administrators must generate a new key on Google AI Studio and update <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">GEMINI_API_KEY</code> on the Render Cloud server configuration.</blockquote>
+<blockquote style="background-color: #f9f9f9; border-left: 4px solid #3d85c6; margin: 20px 0; padding: 12px 18px; color: #444444; font-style: italic;">- <b style="font-weight: bold; color: #000000;">Feature Disablement Warning:</b> If keys expire or exceed quota without replacement, all check-in photo validations via Gemini Vision will be <b style="font-weight: bold; color: #000000;">disabled</b>, and the server will respond with HTTP <code style="background-color: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; color: #c7254e;">503 Service Unavailable</code> or client-side AI verification error alerts.</blockquote>
+
+</body>
+</html>

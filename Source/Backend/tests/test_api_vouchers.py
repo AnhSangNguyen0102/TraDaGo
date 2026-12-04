@@ -240,7 +240,7 @@ def test_claim_and_use_voucher_flow(client: TestClient, db_session: Session, vou
 
     response = client.post(f"/api/vouchers/{v2_id}/claim", headers=user_headers)
     assert response.status_code == 400
-    assert "không đủ điểm" in response.json()["detail"]
+    assert "không đủ xu" in response.json()["detail"]
 
     # 4. Sử dụng voucher vừa nhận -> Thành công
     response = client.post(f"/api/vouchers/{user_voucher_id}/use", headers=user_headers)

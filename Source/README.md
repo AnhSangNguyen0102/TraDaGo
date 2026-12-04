@@ -1,267 +1,292 @@
-# 🇻🇳 Du Lịch Thông Minh Việt Nam (Smart Tourism Vietnam)
+# 🇻🇳 Smart Tourism Vietnam
 
-Nền tảng du lịch thông minh hỗ trợ AI, giúp du khách khám phá Việt Nam với trải nghiệm gamification, lập kế hoạch hành trình tự động, và tương tác cộng đồng thời gian thực.
+AI-powered smart tourism platform empowering travelers to explore Vietnam with gamification mechanics, automated itinerary planning, and real-time community interaction.
 
-## 📸 Ảnh chụp màn hình
+---
 
-> _Phần này sẽ được bổ sung ảnh chụp màn hình thực tế của ứng dụng._
+## 📸 Screenshots
 
-## ✨ Tính năng chính
+> _Screenshots of the application will be updated here._
 
-### Người dùng
-- **Đăng ký / Đăng nhập** – Email OTP, Google OAuth, Supabase Auth
-- **Khám phá địa điểm** – Tìm kiếm, lọc theo danh mục, xem chi tiết địa điểm trên bản đồ
-- **Lập kế hoạch hành trình** – AI tự động gợi ý lịch trình dựa trên sở thích và vị trí
-- **Gamification** – Nhiệm vụ hàng ngày, thành tựu, bảng xếp hạng, rương kho báu
-- **Social Quest** – Nhiệm vụ nhóm thời gian thực (multiplayer) qua Redis Pub/Sub
-- **Hidden Quest** – Nhiệm vụ ẩn, khám phá địa điểm bí mật
-- **Xác minh bằng AI** – Chụp ảnh tại địa điểm, Gemini AI xác minh check-in
-- **Cộng đồng** – Bài viết, bình luận, chia sẻ trải nghiệm du lịch
-- **Chat hỗ trợ** – Hệ thống chat hỗ trợ người dùng
-- **Voucher** – Đổi điểm lấy voucher khuyến mãi
+---
 
-### Doanh nghiệp
-- **Đăng ký địa điểm** – Doanh nghiệp đăng ký và quản lý địa điểm du lịch
-- **Sự kiện doanh nghiệp** – Tạo và quản lý sự kiện tại địa điểm
-- **Voucher doanh nghiệp** – Phát hành voucher khuyến mãi
+## ✨ Key Features
 
-### Quản trị viên
-- **Dashboard quản trị** – Duyệt địa điểm, quản lý người dùng
-- **Kiểm duyệt nội dung** – Duyệt bài viết cộng đồng
+### For Travelers
+- **Authentication & Profiles** – Email OTP, Google OAuth, and Supabase Auth.
+- **Location Exploration** – Search, category filtering, and location detail exploration on interactive maps.
+- **Automated Itinerary Planning** – AI-generated personalized travel itineraries tailored to preferences, dates, and budget.
+- **Gamification Mechanics** – Daily Quests, Achievements, Leaderboards, and Hidden Treasure Chests.
+- **Social Quests** – Real-time multiplayer collaborative quests powered by Redis Pub/Sub.
+- **Hidden Quests** – Discovery quests unlocking secret locations and cultural landmarks.
+- **AI-Powered Verification** – Camera-based location check-in verification via Google Gemini AI Vision.
+- **Community Feed** – Posts, comments, likes, and travel story sharing.
+- **Support Chat** – Direct assistance and customer support channels.
+- **Voucher Redemption** – Exchange accumulated Reward Points for enterprise promotion vouchers.
+
+### For Enterprises
+- **Location Registration** – Submit and manage tourism business locations.
+- **Enterprise Events** – Host and advertise events tied to business locations.
+- **Voucher Campaigns** – Create, distribute, and track promotional vouchers.
+
+### For Administrators
+- **Admin Dashboard** – Location approval, enterprise verification, and user management.
+- **Content Moderation** – Moderation tools for community feed posts and comments.
+
+---
 
 ## 🛠️ Tech Stack
 
 ### Backend
-| Công nghệ | Mô tả |
-|-----------|-------|
-| **FastAPI** | Web framework Python hiệu năng cao |
-| **SQLModel** | ORM kết hợp SQLAlchemy + Pydantic |
-| **Supabase** | PostgreSQL database + Auth |
-| **Redis** | Cache & Pub/Sub cho Social Quest real-time |
-| **Google Gemini AI** | Xác minh ảnh check-in, gợi ý hành trình |
-| **Uvicorn** | ASGI server |
+| Technology | Description |
+|------------|-------------|
+| **FastAPI** | High-performance Python async web framework |
+| **SQLModel** | ORM unifying SQLAlchemy 2.0 and Pydantic validation |
+| **Supabase** | Managed PostgreSQL database and authentication |
+| **Redis** | High-speed caching & Pub/Sub broker for real-time Social Quests |
+| **Google Gemini AI** | Multimodal AI for check-in photo validation and itinerary generation |
+| **Uvicorn** | Production-ready ASGI server |
 
 ### Frontend
-| Công nghệ | Mô tả |
-|-----------|-------|
-| **React 19** | UI framework |
-| **Capacitor** | Đóng gói APK cho Android |
-| **Leaflet** | Bản đồ tương tác |
-| **Supabase JS** | Auth client (Google OAuth) |
-| **Axios** | HTTP client |
-| **Lucide React** | Icon library |
+| Technology | Description |
+|------------|-------------|
+| **React 19** | Component-driven UI framework |
+| **Capacitor** | Native runtime wrapper producing Android APK packages |
+| **Leaflet** | Lightweight interactive mapping library |
+| **Supabase JS** | Client SDK for authentication and OAuth flow |
+| **Axios** | HTTP client for REST API communication |
+| **Lucide React** | Modern SVG icon suite |
 
 ### Infrastructure
-| Công nghệ | Mô tả |
-|-----------|-------|
-| **Render** | Deploy Backend |
-| **Vercel** | Deploy Frontend (Web) |
-| **Docker** | Container hóa cho phát triển local |
-| **GitHub Actions** | CI/CD |
+| Technology | Description |
+|------------|-------------|
+| **Render** | Backend deployment platform |
+| **Vercel** | Frontend web application hosting |
+| **Docker** | Containerization for local development and reproducibility |
+| **GitHub Actions** | Automated CI/CD pipeline |
 
-## 📁 Cấu trúc thư mục
+---
+
+## 📁 Repository Structure
 
 ```
-SmartTourismSystem/
-├── Backend/                    # API Server (FastAPI)
-│   ├── api/                    # Route handlers (planning, locations, trips, ...)
-│   ├── core/                   # Cấu hình, bảo mật, middleware
-│   ├── crud/                   # Tầng truy vấn CSDL (CRUD operations)
-│   ├── routers/                # Định tuyến API (auth, gamification, ...)
-│   ├── services/               # Logic nghiệp vụ (AI, key manager, ...)
-│   ├── migrations/             # SQL migration scripts
-│   ├── tests/                  # Unit tests
-│   ├── main.py                 # Entry point ứng dụng
-│   ├── models.py               # SQLModel schema
-│   ├── schemas.py              # Pydantic validation models
-│   ├── database.py             # Kết nối CSDL
-│   ├── requirements.txt        # Dependencies
-│   ├── Dockerfile              # Container build
-│   └── .env.example            # Mẫu biến môi trường
-├── Frontend/                   # Ứng dụng React
-│   ├── src/
-│   │   ├── components/         # React components
-│   │   ├── screens/            # Màn hình chính
-│   │   ├── services/           # API service layer
-│   │   ├── config/             # Cấu hình (API URL, auth redirect)
-│   │   ├── lib/                # Thư viện (Supabase client)
-│   │   └── App.js              # Root component
-│   ├── public/                 # Static files
-│   ├── package.json            # Dependencies
-│   └── .env.example            # Mẫu biến môi trường
-├── docker-compose.yml          # Docker Compose cho dev local
-├── render.yaml                 # Cấu hình deploy Render
-├── .vercelignore               # File ignore cho Vercel
-└── README.md                   # Tài liệu này
+TraDaGo/
+├── docs/                       # System documentation and architecture specifications
+│   ├── README.md               # Documentation table of contents
+│   ├── GLOSSARY.md             # Standard terminology glossary (VI - EN)
+│   ├── architecture.html       # System Architecture Specification
+│   ├── backend.html            # Backend Specification
+│   ├── database.html           # Database Schema & Entity Relationship
+│   ├── api-reference.html      # REST API Reference
+│   ├── ui-design.html          # User Interface Design System
+│   ├── features-and-user-guide.html # Features Specification & User Manual
+│   └── deployment-and-security.html # Deployment & Security Specification
+├── Source/
+│   ├── Backend/                # FastAPI Application Server
+│   │   ├── api/                # Specialized endpoints (planning, trips, leaderboard)
+│   │   ├── core/               # Configuration, security, and middleware
+│   │   ├── crud/               # Database query and CRUD layer
+│   │   ├── database_seeding/   # Mock datasets and Python seed scripts
+│   │   ├── migrations/         # Database migration scripts
+│   │   ├── routers/            # Feature routers (auth, gamification, quests, admin)
+│   │   ├── services/           # Business logic and external service integrations
+│   │   ├── tests/              # Automated test suites
+│   │   ├── main.py             # FastAPI entry point
+│   │   ├── models.py           # SQLModel ORM schema definitions
+│   │   ├── schemas.py          # Pydantic request/response schemas
+│   │   ├── database.py         # SQLAlchemy engine and session management
+│   │   ├── requirements.txt    # Production dependencies
+│   │   ├── Dockerfile          # Docker container configuration
+│   │   └── .env.example        # Environment variable template
+│   ├── Frontend/               # React & Capacitor Client Application
+│   │   ├── android/            # Capacitor native Android configuration
+│   │   ├── public/             # Static public assets
+│   │   ├── src/                # React application source code
+│   │   ├── package.json        # Frontend dependencies and build scripts
+│   │   └── .env.example        # Frontend environment variable template
+│   ├── docker-compose.yml      # Local multi-container development setup
+│   ├── render.yaml             # Render deployment blueprint
+│   └── README.md               # Main repository documentation
 ```
 
-## 🚀 Cài đặt & Chạy Local
+---
 
-### Yêu cầu hệ thống
+## 🚀 Local Installation & Setup
+
+### System Requirements
 - **Python** >= 3.10
-- **Node.js** >= 18
-- **PostgreSQL** >= 15 (hoặc dùng Docker)
-- **Redis** >= 7 (hoặc dùng Docker)
+- **Node.js** >= 18.0.0
+- **PostgreSQL** >= 15 (or via Docker)
+- **Redis** >= 7 (or via Docker)
 
-### Cách 1: Chạy bằng Docker (Khuyến nghị)
+### Option 1: Docker Compose (Recommended)
 
 ```bash
-# Clone repository
-git clone https://github.com/your-org/SmartTourismSystem.git
-cd SmartTourismSystem
+# Clone the repository
+git clone https://github.com/your-org/TraDaGo.git
+cd TraDaGo/Source
 
-# Tạo file .env (tùy chọn - Docker Compose có giá trị mặc định cho dev)
+# Prepare backend environment configuration
 cp Backend/.env.example Backend/.env
 
-# Khởi chạy tất cả services
+# Build and start all services
 docker-compose up --build
 ```
 
-Backend sẽ chạy tại `http://localhost:8000`, Database tại `localhost:5432`, Redis tại `localhost:6379`.
+Backend will be available at `http://localhost:8000`, PostgreSQL at `localhost:5432`, and Redis at `localhost:6379`.
 
-### Cách 2: Chạy thủ công
+### Option 2: Manual Setup
 
-#### Backend
+#### Backend Setup
 
 ```bash
-cd Backend
+cd Source/Backend
 
-# Tạo môi trường ảo Python
+# Create and activate Python virtual environment
 python -m venv venv
-# Windows:
+# On Windows:
 .\venv\Scripts\activate
-# macOS/Linux:
+# On macOS/Linux:
 source venv/bin/activate
 
-# Cài đặt dependencies
+# Install dependencies
 pip install -r requirements.txt
 
-# Tạo file .env từ mẫu và điền giá trị thực tế
+# Configure environment variables
 cp .env.example .env
-# Chỉnh sửa .env với thông tin CSDL, API key, ...
+# Edit .env with your database URL, secret key, and Gemini API keys
 
-# Khởi chạy server
+# Start the development server
 uvicorn main:app --reload --port 8000
 ```
 
-#### Frontend
+#### Frontend Setup
 
 ```bash
-cd Frontend
+cd Source/Frontend
 
-# Cài đặt dependencies
+# Install dependencies
 npm install
 
-# Tạo file .env từ mẫu
+# Configure environment variables
 cp .env.example .env
-# Chỉnh sửa .env (API URL, Supabase, Google OAuth)
+# Edit .env with your backend API URL and Supabase credentials
 
-# Khởi chạy development server
+# Start development server
 npm start
 ```
 
-Frontend sẽ chạy tại `http://localhost:3000`.
+The web client will be running at `http://localhost:3000`.
 
-## ⚙️ Biến Môi trường
+---
 
-### Backend (`Backend/.env`)
+## ⚙️ Environment Variables
 
-| Biến | Mô tả | Bắt buộc |
-|------|-------|----------|
-| `DATABASE_URL` | Connection string PostgreSQL | ✅ |
-| `SECRET_KEY` | Khóa bí mật JWT (>= 32 ký tự) | ✅ |
-| `SUPABASE_URL` | URL dự án Supabase | ✅ |
-| `ENVIRONMENT` | `development` hoặc `production` | ✅ |
-| `REDIS_URL` | Connection string Redis | ✅ (cho Social Quest) |
-| `GEMINI_API_KEY` | Google Gemini API key | ✅ (cho AI) |
-| `GEMINI_API_KEY_1..6` | Key xoay vòng bổ sung | Tùy chọn |
-| `CORS_ORIGINS` | Danh sách origin cho phép (phân tách bằng dấu phẩy) | Tùy chọn |
-| `SMTP_HOST` | SMTP server host | Tùy chọn (cho email) |
-| `SMTP_PORT` | SMTP server port | Tùy chọn |
-| `SMTP_USERNAME` | SMTP username | Tùy chọn |
-| `SMTP_PASSWORD` | SMTP password | Tùy chọn |
-| `SMTP_SENDER` | Email người gửi | Tùy chọn |
+### Backend (`Source/Backend/.env`)
 
-> Xem đầy đủ tại `Backend/.env.example`
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `DATABASE_URL` | PostgreSQL connection string | Yes |
+| `SECRET_KEY` | JWT signing secret key (minimum 32 characters) | Yes |
+| `SUPABASE_URL` | Supabase project URL | Yes |
+| `ENVIRONMENT` | Runtime environment (`development` or `production`) | Yes |
+| `REDIS_URL` | Redis connection URL | Yes (for Social Quests) |
+| `GEMINI_API_KEY` | Primary Google Gemini API key | Yes (for AI features) |
+| `GEMINI_API_KEY_1..6` | Additional API keys for rotation | Optional |
+| `CORS_ORIGINS` | Comma-separated list of allowed CORS origins | Optional |
+| `SMTP_HOST` | Outgoing SMTP server host | Optional (for email OTP) |
+| `SMTP_PORT` | Outgoing SMTP server port | Optional |
+| `SMTP_USERNAME` | SMTP authentication username | Optional |
+| `SMTP_PASSWORD` | SMTP authentication password | Optional |
+| `SMTP_SENDER` | Sender email address | Optional |
 
-### Frontend (`Frontend/.env`)
+> For comprehensive documentation, refer to `Source/Backend/.env.example`.
 
-| Biến | Mô tả | Bắt buộc |
-|------|-------|----------|
-| `REACT_APP_API_URL` | URL Backend API | ✅ |
-| `REACT_APP_SUPABASE_URL` | URL dự án Supabase | ✅ |
-| `REACT_APP_SUPABASE_ANON_KEY` | Supabase anonymous key | ✅ |
-| `REACT_APP_GOOGLE_CLIENT_ID` | Google OAuth Client ID | ✅ (cho Google Login) |
-| `REACT_APP_AUTH_REDIRECT_URL` | URL redirect sau xác thực | Tùy chọn |
+### Frontend (`Source/Frontend/.env`)
 
-> Xem đầy đủ tại `Frontend/.env.example`
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `REACT_APP_API_URL` | Backend API base URL | Yes |
+| `REACT_APP_SUPABASE_URL` | Supabase project URL | Yes |
+| `REACT_APP_SUPABASE_ANON_KEY` | Supabase public anonymous API key | Yes |
+| `REACT_APP_GOOGLE_CLIENT_ID` | Google OAuth Client ID | Optional (for Google Auth) |
+| `REACT_APP_AUTH_REDIRECT_URL` | Post-authentication redirect callback URL | Optional |
 
-## 🌐 Deploy Production
+> For comprehensive documentation, refer to `Source/Frontend/.env.example`.
 
-### Backend → Render
+---
 
-1. Kết nối repository GitHub với Render
-2. Render sẽ tự động đọc `render.yaml` để cấu hình
-3. Thiết lập biến môi trường trong Render Dashboard → Environment
-4. Deploy tự động khi push lên branch `main`
+## 🌐 Production Deployment
 
-### Frontend → Vercel
+### Backend Deployment → Render
+1. Connect the GitHub repository to your Render account.
+2. Render automatically reads `render.yaml` for service configuration.
+3. Configure environment variables in the Render Dashboard under **Environment**.
+4. Continuous deployment triggers automatically on pushes to branch `main`.
 
-1. Import repository vào Vercel
-2. Chọn thư mục root: `Frontend`
-3. Thiết lập biến môi trường trong Vercel Dashboard → Settings → Environment Variables
-4. Deploy tự động khi push lên branch `main`
+### Frontend Deployment → Vercel
+1. Import the repository into Vercel.
+2. Set Root Directory to `Source/Frontend`.
+3. Configure environment variables under **Settings → Environment Variables**.
+4. Continuous deployment triggers automatically on pushes to branch `main`.
 
-### Build APK Android
+### Android APK Build
 
 ```bash
-cd Frontend
+cd Source/Frontend
 
-# Build production
+# Build production bundle
 npm run build
 
-# Đồng bộ với Capacitor
+# Synchronize web assets with Capacitor
 npx cap sync android
 
-# Mở Android Studio để build APK
+# Launch Android Studio to generate signed APK
 npx cap open android
 ```
 
-> Lưu ý: Cần cài đặt Android Studio và SDK trước khi build APK.
+---
 
-## 📖 API Documentation
+## 📖 API Documentation & Reference
 
-Sau khi khởi chạy Backend, truy cập:
-- **Swagger UI**: `http://localhost:8000/docs`
-- **ReDoc**: `http://localhost:8000/redoc`
+When the backend server is running locally:
+- **Interactive Swagger UI**: `http://localhost:8000/docs`
+- **ReDoc Technical Reference**: `http://localhost:8000/redoc`
+- **Detailed System Specifications**: See [docs/README.md](file:///d:/Personal%20Project/TraDaGo/docs/README.md)
 
-## ❓ FAQ
+---
 
-**Q: Lỗi kết nối Database khi chạy local?**
-> Kiểm tra `DATABASE_URL` trong `.env`. Nếu dùng Docker, chạy `docker-compose up db` trước.
+## ❓ Frequently Asked Questions (FAQ)
 
-**Q: Google Login không hoạt động?**
-> Đảm bảo đã thiết lập `REACT_APP_GOOGLE_CLIENT_ID` với Client ID hợp lệ từ Google Cloud Console.
+**Q: Database connection fails during local development?**
+> Verify `DATABASE_URL` in `.env`. If running Docker Compose, ensure PostgreSQL is healthy via `docker-compose up db`.
 
-**Q: Social Quest không hoạt động?**
-> Social Quest cần Redis. Kiểm tra `REDIS_URL` trong `.env` của Backend.
+**Q: Google OAuth login fails?**
+> Ensure `REACT_APP_GOOGLE_CLIENT_ID` is set to an authorized OAuth 2.0 Web Client ID registered in Google Cloud Console.
 
-**Q: Backend trả về lỗi 429 (Too Many Requests)?**
-> Rate limiting đang bật. Điều chỉnh `RATE_LIMIT_REQUESTS` và `RATE_LIMIT_WINDOW_SECONDS` trong `.env`.
+**Q: Social Quests fail to update in real time?**
+> Social Quests require an active Redis instance for Pub/Sub messaging. Verify `REDIS_URL` in `Backend/.env`.
 
-**Q: Làm sao để chạy trên điện thoại thật?**
-> Đổi `REACT_APP_API_URL` trong `Frontend/.env` thành IP LAN của máy (ví dụ: `http://192.168.1.10:8000`).
+**Q: Backend returns HTTP 429 Too Many Requests?**
+> Rate limiting is active. Adjust `RATE_LIMIT_REQUESTS` and `RATE_LIMIT_WINDOW_SECONDS` in `Backend/.env`.
+
+**Q: How do I test the app on a physical mobile device?**
+> Set `REACT_APP_API_URL` in `Frontend/.env` to the host machine's local LAN IPv4 address (e.g. `http://192.168.1.10:8000`).
+
+---
 
 ## 🔧 Troubleshooting
 
-| Vấn đề | Giải pháp |
-|--------|-----------|
-| `SECRET_KEY` lỗi trong production | Đảm bảo SECRET_KEY >= 32 ký tự và không phải giá trị mặc định |
-| Lỗi CORS | Thêm origin của frontend vào `CORS_ORIGINS` |
-| Gemini AI timeout | Kiểm tra API key hợp lệ, hoặc thêm nhiều key xoay vòng |
-| Redis connection refused | Đảm bảo Redis đang chạy và `REDIS_URL` đúng |
-| Build Frontend lỗi | Chạy `npm install` lại, kiểm tra Node.js >= 18 |
+| Issue | Resolution |
+|-------|------------|
+| Production `SECRET_KEY` error | Provide a cryptographic secret of at least 32 characters; default values are rejected |
+| CORS blocking API requests | Add frontend origin URL to `CORS_ORIGINS` in `Backend/.env` |
+| Gemini AI API timeout | Ensure API key quota is valid; configure backup rotation keys `GEMINI_API_KEY_1..6` |
+| Redis connection refused | Verify Redis daemon status and network accessibility |
+| Frontend build failures | Remove `node_modules` and run `npm install`; ensure Node.js >= 18 |
 
-## 📄 Giấy phép
+---
 
-Dự án này được phát hành theo giấy phép riêng. Liên hệ đội ngũ phát triển để biết thêm chi tiết.
+## 📄 License
+
+This project is released under proprietary terms. Contact the development team for licensing and commercial usage.
