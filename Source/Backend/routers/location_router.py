@@ -399,7 +399,7 @@ def get_daily_explore(db: Session = Depends(get_session)):
             "id": str(loc.location_id),
             "title": loc.location_name,
             "address": loc.address,
-            "description": loc.description,
+            "description": getattr(loc, "description", None),  # Locations has no description column
             "latitude": float(loc.latitude) if loc.latitude else None,
             "longitude": float(loc.longitude) if loc.longitude else None,
             "image": image or "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=600&q=80",
