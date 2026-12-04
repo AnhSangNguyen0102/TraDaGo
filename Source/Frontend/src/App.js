@@ -7,6 +7,7 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 import './App.css';
 import SplashScreen from './screens/SplashScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
+import { initAgeTheme } from './theme/ageThemes';
 import RegisterScreen from './screens/Auth/RegisterScreen';
 import LoginScreen from './screens/Auth/LoginScreen';
 import ForgotPasswordScreen from './screens/Auth/ForgotPasswordScreen';
@@ -89,6 +90,7 @@ function App() {
 
     useEffect(() => {
         const initTheme = async () => {
+            initAgeTheme();
             const isDark = await storageGet('dark_mode');
             if (isDark === 'true') {
                 document.body.classList.add('dark-theme');
