@@ -930,3 +930,9 @@ body.dark-theme .plan-banner h3 {
     text-shadow: 1.5px 1.5px 0 var(--game-border-color);
     -webkit-text-stroke: 0.5px var(--game-border-color);
 }
+
+/* Theme-only ornaments (shown by theme/age-themes.css where a theme uses them) */
+.plan-banner-watermark,
+.attendance-day-box .day-stamp {
+    display: none;
+}

@@ -5,6 +5,7 @@ import { API_BASE } from '../config/api';
 import {
     Clock,
     Gamepad2,
+    Compass,
     ArrowRight,
     Map,
     Coins,
@@ -24,10 +25,14 @@ import Mascot from '../components/Mascot/Mascot';
 import { isMascotEnabled } from '../config/uiFlags';
 import { getSafeAvatarSrc, createInitialAvatarDataUrl } from '../utils/avatar';
 import { showAlert } from '../platform/dialog';
+import { useAgeTheme } from '../theme/ageThemes';
 import './Travel_trip.css';
 
 const HomeTravel = ({ isGuest, onRequireLogin, user, onOpenPlan, onOpenHistory, onOpenTripDetail, refreshUser, onOpenLocationDetail }) => {
     const [ongoingTrips, setOngoingTrips] = useState([]);
+    const [ageTheme] = useAgeTheme();
+    // "Lịch sử & Thiên nhiên" is a travel journal: compass instead of a gamepad
+    const EnterIcon = ageTheme === 'adult' ? Compass : Gamepad2;
     const [tripSummary, setTripSummary] = useState({ total: 0 });
     const [loadingTrips, setLoadingTrips] = useState(false);
     const [topPlayers, setTopPlayers] = useState([]);
@@ -356,6 +361,17 @@ const HomeTravel = ({ isGuest, onRequireLogin, user, onOpenPlan, onOpenHistory, 
         <div className="home-container">
             <div className="home-scroll-content">
                 <div className="plan-banner">
+                    <svg className="plan-banner-watermark" viewBox="0 0 120 120" aria-hidden="true">
+                        <g fill="none" stroke="currentColor">
+                            <circle cx="60" cy="60" r="56" strokeWidth="2" />
+                            <circle cx="60" cy="60" r="48" strokeWidth="0.8" strokeDasharray="2 3" />
+                            <circle cx="60" cy="60" r="30" strokeWidth="1" />
+                            <path d="M60 2v116M2 60h116M19 19l82 82M101 19l-82 82" strokeWidth="0.6" />
+                        </g>
+                        <path d="M60 8 L67 60 L60 112 L53 60 Z M8 60 L60 53 L112 60 L60 67 Z" fill="currentColor" opacity="0.8" />
+                        <path d="M60 8 L67 60 L53 60 Z M112 60 L60 67 L60 53 Z" fill="currentColor" />
+                        <circle cx="60" cy="60" r="4" fill="currentColor" />
+                    </svg>
                     <div className="banner-left">
                         <h3>CHIẾN DỊCH MỚI</h3>
                         <p>Thiết lập lộ trình thám hiểm và làm nhiệm vụ ngay!</p>
@@ -398,7 +414,7 @@ const HomeTravel = ({ isGuest, onRequireLogin, user, onOpenPlan, onOpenHistory, 
                                         </div>
                                         <div className="enter-dungeon-action">
                                             <button className="enter-btn squishy-btn green">
-                                                Vào ải <Gamepad2 size={14} />
+                                                Vào ải <EnterIcon size={14} />
                                             </button>
                                         </div>
                                     </div>
@@ -472,6 +488,7 @@ const HomeTravel = ({ isGuest, onRequireLogin, user, onOpenPlan, onOpenHistory, 
                                             <div className="day-status-icon">
                                                 {isChecked ? <Check size={14} /> : (dayNum === 7 ? <Gift size={14} /> : <Star size={10} />)}
                                             </div>
+                                            {(isChecked || isToday) && <span className="day-stamp" aria-hidden="true">Hành trình</span>}
                                             <span className="day-bonus">{dayNum === 7 ? '+400 EXP / 200 Xu' : '+100 EXP / 50 Xu'}</span>
                                         </div>
                                     );

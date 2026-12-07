@@ -1000,47 +1000,117 @@ body[data-age-theme='adult'] .daily-attendance-card,
 body[data-age-theme='adult'] .daily-quests-card,
 body[data-age-theme='adult'] .mini-leaderboard-card,
 body[data-age-theme='adult'] .tour-card {
-    border-radius: 14px;
+    border-radius: 12px;
     box-shadow: var(--ik-shadow);
     margin-bottom: 20px;
 }
 
-/* Banner: deep sage */
+/* Indochine rice paper: warm cream with faint grain and fibres, a thin double
+   antique-brass rule (border + inset outline) and four small corner brackets. */
+body[data-age-theme='adult'] {
+    --ik-paper-card: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2222%22%3E%3Cg transform=%22%22%3E%3Cpath d=%22M1.5 21V8.5Q1.5 1.5 8.5 1.5H21%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M5 21V10Q5 5 10 5H21%22 fill=%22none%22 stroke=%22#c8b696%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M8.5 8.5l2.2 2.2M8.5 8.5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%22.8%22/%3E%3C/g%3E%3C/svg%3E") left 5px top 5px / 22px 22px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2222%22%3E%3Cg transform=%22translate(22 0) scale(-1 1)%22%3E%3Cpath d=%22M1.5 21V8.5Q1.5 1.5 8.5 1.5H21%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M5 21V10Q5 5 10 5H21%22 fill=%22none%22 stroke=%22#c8b696%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M8.5 8.5l2.2 2.2M8.5 8.5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%22.8%22/%3E%3C/g%3E%3C/svg%3E") right 5px top 5px / 22px 22px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2222%22%3E%3Cg transform=%22translate(0 22) scale(1 -1)%22%3E%3Cpath d=%22M1.5 21V8.5Q1.5 1.5 8.5 1.5H21%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M5 21V10Q5 5 10 5H21%22 fill=%22none%22 stroke=%22#c8b696%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M8.5 8.5l2.2 2.2M8.5 8.5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%22.8%22/%3E%3C/g%3E%3C/svg%3E") left 5px bottom 5px / 22px 22px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2222%22%3E%3Cg transform=%22translate(22 22) scale(-1 -1)%22%3E%3Cpath d=%22M1.5 21V8.5Q1.5 1.5 8.5 1.5H21%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M5 21V10Q5 5 10 5H21%22 fill=%22none%22 stroke=%22#c8b696%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M8.5 8.5l2.2 2.2M8.5 8.5m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0%22 fill=%22none%22 stroke=%22#a8875a%22 stroke-width=%22.8%22/%3E%3C/g%3E%3C/svg%3E") right 5px bottom 5px / 22px 22px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .16  0 0 0 .9 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(#n)%22 opacity=%22.045%22/%3E%3C/svg%3E") 0 0 / 160px 160px,
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cg fill=%22none%22 stroke=%22#8a6d3b%22 stroke-opacity=%22.07%22 stroke-width=%22.6%22%3E%3Cpath d=%22M10 30c40-6 70 4 110-2%22/%3E%3Cpath d=%22M120 90c30 5 60-3 110 4%22/%3E%3Cpath d=%22M20 170c50-8 80 6 120-3%22/%3E%3Cpath d=%22M150 210c25 3 45-2 80 2%22/%3E%3Cpath d=%22M60 120c15-3 30 2 45-1%22/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 240px,
+        radial-gradient(120% 90% at 15% 0%, rgba(255, 252, 240, 0.7), transparent 60%),
+        linear-gradient(180deg, #f8f1e1 0%, #f1e6cf 100%);
+    --ik-brass-line: #c8b696;
+}
+body[data-age-theme='adult'] .daily-attendance-card,
+body[data-age-theme='adult'] .ongoing-trip-card,
+body[data-age-theme='adult'] .tour-card,
+body[data-age-theme='adult'] .ongoing-empty-card {
+    background: var(--ik-paper-card) !important;
+    border: 1px solid var(--ik-brass-line) !important;
+    outline: 1px solid rgba(200, 182, 150, 0.85);
+    outline-offset: -4px;
+    backdrop-filter: none;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 252, 240, 0.6),
+        inset 0 0 24px rgba(168, 135, 90, 0.08),
+        0 1px 0 rgba(255, 255, 255, 0.6),
+        0 6px 18px rgba(59, 48, 30, 0.12);
+}
+body[data-age-theme='adult'] .ongoing-trip-card {
+    padding: 18px 18px 18px 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+body[data-age-theme='adult'] .ongoing-trip-card:hover,
+body[data-age-theme='adult'] .ongoing-trip-card:active {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 252, 240, 0.6),
+        inset 0 0 24px rgba(168, 135, 90, 0.08),
+        0 10px 24px rgba(59, 48, 30, 0.16);
+}
+body[data-age-theme='adult'] .ongoing-trip-meta,
+body[data-age-theme='adult'] .ongoing-stat-item {
+    color: #5e5446;
+}
+body[data-age-theme='adult'] .ongoing-stat-item .stat-icon {
+    color: #a8875a;
+}
+
+/* Banner: deep sage, an old-compass watermark, ink mountains at the foot */
 body[data-age-theme='adult'] .plan-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 20px 18px;
     background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 6px),
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 80%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 80V52c30-10 52-30 80-34 22 14 34 30 58 36 30-24 56-44 92-48 28 20 44 40 76 46 30-14 60-22 94-14V80Z%22 fill=%22#f4ecd8%22 fill-opacity=%22.07%22/%3E%3Cpath d=%22M0 80V64c40-8 70-20 110-18 40 10 70 20 120 12 50-10 100-16 170-4V80Z%22 fill=%22#1f2a1b%22 fill-opacity=%22.18%22/%3E%3C/svg%3E") left bottom / 100% 46% no-repeat,
+        radial-gradient(90% 120% at 100% 0%, rgba(200, 169, 106, 0.18), transparent 60%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 6px),
         linear-gradient(135deg, #56654a 0%, #3c4733 100%);
     border: 1px solid var(--ik-sage-dark);
+    outline: 1px solid rgba(200, 169, 106, 0.45);
+    outline-offset: -5px;
+}
+body[data-age-theme='adult'] .plan-banner-watermark {
+    display: block;
+    position: absolute;
+    left: -34px;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    transform: translateY(-50%) rotate(-14deg);
+    color: rgba(244, 236, 216, 0.11);
+    z-index: -1;
+    pointer-events: none;
 }
 body[data-age-theme='adult'] .plan-banner h3 {
     font-family: var(--ik-serif);
-    font-weight: 600;
-    font-size: 18px;
-    color: #f4ecd8;
+    font-weight: 700;
+    font-size: 19px;
+    color: #ead9ad;
     -webkit-text-stroke: 0;
-    text-shadow: none;
-    letter-spacing: 0.5px;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    letter-spacing: 1px;
 }
 body[data-age-theme='adult'] .plan-banner p {
-    color: #dfe5d3;
+    color: #e3e7d6;
     font-weight: 500;
 }
-body[data-age-theme='adult'] .plan-banner-btn {
-    background: var(--ik-gold) !important;
-    color: #2f2a1f !important;
-    border: none !important;
-    box-shadow: 0 2px 0 #9c8150 !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
-}
-
-/* Attendance + trip cards: frosted rice paper */
-body[data-age-theme='adult'] .daily-attendance-card,
-body[data-age-theme='adult'] .ongoing-trip-card,
-body[data-age-theme='adult'] .tour-card {
-    background: rgba(247, 243, 234, 0.82);
-    border: 1px solid var(--ik-line);
-    backdrop-filter: blur(6px);
+/* CTA: warm antique brass with deep moss lettering (beats the generic sage button rule) */
+body[data-age-theme='adult'] .home-container .plan-banner .plan-banner-btn {
+    background:
+        radial-gradient(120% 80% at 50% 0%, rgba(255, 249, 225, 0.55), transparent 60%),
+        linear-gradient(180deg, #ecd9a4 0%, #d4b574 48%, #b8955a 100%) !important;
+    color: #2f3b26 !important;
+    border: 1px solid #8a6d3b !important;
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 248, 225, 0.35),
+        0 2px 0 #7a5f32,
+        0 6px 14px rgba(20, 26, 16, 0.35) !important;
+    border-radius: 8px !important;
+    font-family: var(--ik-serif) !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    letter-spacing: 1px;
+    padding: 10px 14px !important;
+    text-shadow: 0 1px 0 rgba(255, 248, 225, 0.5);
 }
 
 /* Quests: dark wood panel */
@@ -1049,6 +1119,8 @@ body[data-age-theme='adult'] .daily-quests-card {
         repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 10px),
         linear-gradient(180deg, #7a5536 0%, #5e3f27 100%);
     border: 1px solid #3e2a19;
+    outline: 1px solid rgba(200, 169, 106, 0.4);
+    outline-offset: -5px;
     color: #f4ecd8;
 }
 body[data-age-theme='adult'] .daily-quests-card .board-title,
@@ -1077,19 +1149,53 @@ body[data-age-theme='adult'] .board-title {
     color: var(--ik-ink);
     -webkit-text-stroke: 0;
 }
+/* Section heading lines up with the text inside the cards, with a small
+   vermilion seal mark and a fading ink rule. */
 body[data-age-theme='adult'] .section-title {
     font-family: var(--ik-serif);
     font-weight: 600;
     color: var(--ik-ink);
     letter-spacing: 0.5px;
+    gap: 12px;
+}
+body[data-age-theme='adult'] .ongoing-section > .section-title > span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+    padding-left: 20px;
+}
+body[data-age-theme='adult'] .ongoing-section > .section-title > span::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translateY(-50%) rotate(45deg);
+    background: #a33b2b;
+    box-shadow: 0 0 0 2px rgba(163, 59, 43, 0.18);
+}
+body[data-age-theme='adult'] .ongoing-section > .section-title > span::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    min-width: 12px;
+    background: linear-gradient(90deg, rgba(59, 58, 48, 0.45), transparent);
 }
 body[data-age-theme='adult'] .board-title svg,
 body[data-age-theme='adult'] .section-title svg {
     color: var(--ik-gold);
 }
+body[data-age-theme='adult'] .daily-attendance-card .board-title svg {
+    color: #a8875a;
+}
 body[data-age-theme='adult'] .ongoing-trip-title {
     font-family: var(--ik-serif);
     font-weight: 600;
+    color: #2f2a20;
 }
 body[data-age-theme='adult'] .attendance-guest-state p {
     margin: 0 0 12px;
@@ -1105,31 +1211,120 @@ body[data-age-theme='adult'] .history-link-btn {
     border-radius: 10px !important;
     font-weight: 600 !important;
 }
+body[data-age-theme='adult'] .history-link-btn {
+    border-color: rgba(200, 169, 106, 0.7) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 248, 225, 0.12), 0 2px 0 var(--ik-sage-dark) !important;
+}
+/* "Vào ải": dark walnut with a brass edge and a compass */
+body[data-age-theme='adult'] .home-container .ongoing-trip-card .enter-btn {
+    background:
+        radial-gradient(120% 80% at 50% 0%, rgba(255, 240, 200, 0.18), transparent 60%),
+        linear-gradient(180deg, #7a5a3a 0%, #5a3f27 100%) !important;
+    color: #f4ecd8 !important;
+    border: 1px solid #c8a96a !important;
+    box-shadow: inset 0 0 0 2px rgba(42, 28, 16, 0.35), 0 2px 0 #3e2a19, 0 5px 12px rgba(59, 42, 26, 0.25) !important;
+    border-radius: 8px !important;
+    font-family: var(--ik-serif) !important;
+    letter-spacing: 0.8px;
+    padding: 9px 13px !important;
+}
+body[data-age-theme='adult'] .home-container .ongoing-trip-card .enter-btn svg {
+    color: #e6cf96;
+}
 body[data-age-theme='adult'] .attendance-action-btn.disabled {
     background: #cfc6b0 !important;
     color: #6b6a5e !important;
     box-shadow: none !important;
 }
 
-/* Attendance days */
+/* Attendance days: journal pages; the current / done days carry an ochre
+   edge and a faded red-ink travel stamp */
 body[data-age-theme='adult'] .attendance-day-box {
-    background: var(--ik-paper);
-    border: 1px solid var(--ik-line);
+    background: linear-gradient(180deg, #fbf6ea, #f1e7d1);
+    border: 1px solid #d6c8a8;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 2px rgba(255, 252, 240, 0.55);
+}
+body[data-age-theme='adult'] .attendance-day-box .day-name {
+    font-family: var(--ik-serif);
+    color: #5e5446;
+}
+body[data-age-theme='adult'] .attendance-day-box .day-status-icon {
+    color: #b0a07e;
 }
 body[data-age-theme='adult'] .attendance-day-box.checked {
-    background: #6b7a5a;
+    background: linear-gradient(180deg, #efe4c6, #e3d3ac);
+    border-color: #b8893b;
+}
+body[data-age-theme='adult'] .attendance-day-box.checked .day-status-icon {
+    color: #6f5a2c;
 }
 body[data-age-theme='adult'] .attendance-day-box.today {
-    border: 2px solid #b8860b;
-    box-shadow: none;
+    border: 1.5px solid #b8893b;
+    background: linear-gradient(180deg, #faf0d6, #f0e0b8);
+    box-shadow: inset 0 0 0 2px rgba(255, 250, 232, 0.6), 0 0 0 3px rgba(184, 137, 59, 0.14);
     transform: none;
 }
+body[data-age-theme='adult'] .attendance-day-box.today .day-name {
+    color: #8a5f1c;
+    font-weight: 700;
+}
+body[data-age-theme='adult'] .attendance-day-box .day-stamp {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    padding: 3px 6px;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    border: 1.5px solid currentColor;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 250, 240, 0.4), inset 0 0 0 2.5px currentColor;
+    color: rgba(163, 59, 43, 0.5);
+    font-family: var(--ik-serif);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1;
+    text-transform: uppercase;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    -webkit-mask: radial-gradient(circle at 30% 40%, #000 55%, rgba(0, 0, 0, 0.55) 80%);
+    mask: radial-gradient(circle at 30% 40%, #000 55%, rgba(0, 0, 0, 0.55) 80%);
+}
+/* the stamp takes the place of the star / tick */
+body[data-age-theme='adult'] .attendance-day-box.checked .day-status-icon,
+body[data-age-theme='adult'] .attendance-day-box.today .day-status-icon {
+    visibility: hidden;
+}
+body[data-age-theme='adult'] .attendance-day-box.today:not(.checked) .day-stamp {
+    color: rgba(163, 59, 43, 0.32);
+    border-style: dashed;
+}
 body[data-age-theme='adult'] .attendance-day-box.milestone {
-    background: #f3e9cf;
+    background: linear-gradient(180deg, #f6ebcd, #ead9ad);
+    border-color: #c8a96a;
 }
 body[data-age-theme='adult'] .checkbox-cartoon,
 body[data-age-theme='adult'] .quest-reward {
     border-width: 1px;
+}
+
+/* Room to scroll the last card clear of the bottom bar, with a soft paper fade */
+body[data-age-theme='adult'] .home-container {
+    padding-bottom: 104px;
+}
+body[data-age-theme='adult'] .main-layout::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 120px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(236, 230, 214, 0) 0%, rgba(236, 230, 214, 0.75) 55%, rgba(236, 230, 214, 0.95) 100%);
 }
 
 /* Leaderboard: wood frame, parchment rows */

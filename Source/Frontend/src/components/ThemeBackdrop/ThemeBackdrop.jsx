@@ -101,6 +101,17 @@ export const InkBackground = ({ idPrefix = 'ink' }) => (
                 <stop offset="0" stopColor="#4c5a49" stopOpacity="0.9" />
                 <stop offset="1" stopColor="#4c5a49" stopOpacity="0.05" />
             </linearGradient>
+            {/* bamboo fades out behind the cards in the middle of the screen */}
+            <linearGradient id={`${idPrefix}-fadeMid`} x1="0" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#fff" stopOpacity="1" />
+                <stop offset="0.28" stopColor="#fff" stopOpacity="0.9" />
+                <stop offset="0.45" stopColor="#fff" stopOpacity="0.18" />
+                <stop offset="0.72" stopColor="#fff" stopOpacity="0.18" />
+                <stop offset="0.92" stopColor="#fff" stopOpacity="0.6" />
+            </linearGradient>
+            <mask id={`${idPrefix}-bambooMask`} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="800">
+                <rect width="400" height="800" fill={`url(#${idPrefix}-fadeMid)`} />
+            </mask>
         </defs>
         <rect width="400" height="800" fill={`url(#${idPrefix}-paper)`} />
         <circle cx="300" cy="150" r="34" fill="#c8553d" opacity="0.18" />
@@ -113,6 +124,7 @@ export const InkBackground = ({ idPrefix = 'ink' }) => (
         <rect y="430" width="400" height="60" fill="#f3eee2" opacity="0.55" />
         <rect y="560" width="400" height="50" fill="#f3eee2" opacity="0.45" />
 
+        <g mask={`url(#${idPrefix}-bambooMask)`}>
         {/* bamboo grove, left */}
         <InkBamboo x={14} top={60} w={8} />
         <InkBamboo x={38} top={180} w={6} opacity={0.55} />
@@ -130,6 +142,7 @@ export const InkBackground = ({ idPrefix = 'ink' }) => (
         <g opacity="0.35">
             <Leaf x={375} y={320} r={200} s={32} fill="#3f4d3b" vein="#2f3a2c" />
             <Leaf x={375} y={330} r={160} s={28} fill="#55644f" vein="#2f3a2c" />
+        </g>
         </g>
     </svg>
 );
