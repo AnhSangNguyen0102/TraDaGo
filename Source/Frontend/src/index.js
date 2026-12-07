@@ -103,10 +103,15 @@ if (L && L.Map) {
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
+// DEV ONLY: /?trip-map-demo previews the trip route map with mock data
+const DevTripMapDemo = process.env.NODE_ENV === 'development' && new URLSearchParams(window.location.search).has('trip-map-demo')
+  ? require('./dev/TripMapDemo').default
+  : null;
+
 root.render(
   <React.StrictMode>
     <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID || ''}>
-      <App />
+      {DevTripMapDemo ? <DevTripMapDemo /> : <App />}
     </GoogleOAuthProvider>
   </React.StrictMode>
 );
