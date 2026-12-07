@@ -38,3 +38,5 @@ PROJECT_AUDIT.md
 **/android/app/debug/
 *.apk
 *.aab
+# Seeding outputs (CSV review files, API caches)
+Source/Backend/database_seeding/output/

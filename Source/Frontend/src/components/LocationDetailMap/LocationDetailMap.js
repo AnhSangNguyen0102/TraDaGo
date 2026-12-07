@@ -2,16 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { showAlert } from '../../platform/dialog';
+import { TILE_STYLES } from '../../config/mapTiles';
 import './LocationDetailMap.css';
 
-const DETAIL_TILE_STYLE = {
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    options: {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
-        maxZoom: 20,
-    },
-};
+const DETAIL_TILE_STYLE = TILE_STYLES.voyager;
 const USER_LOCATION_ZOOM = 18;
 
 const LocationDetailMap = ({ stop, userLocation }) => {

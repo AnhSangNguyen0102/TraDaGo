@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import './Mascot.css';
 import Mascot3D from './Mascot3D';
+import InkAssistant from './InkAssistant';
+import { useAgeTheme } from '../../theme/ageThemes';
 
 // Size of the 3D mascot box (CSS px)
 const W = 110;
@@ -33,7 +35,7 @@ const clampPos = (p) => {
     return { x: Math.min(b.maxX, Math.max(b.minX, p.x)), y: Math.min(b.maxY, Math.max(b.minY, p.y)) };
 };
 
-const Mascot = ({ message }) => {
+const RoamingMascot = ({ message }) => {
     // Chuẩn hóa message thành mảng để hỗ trợ chuỗi các câu thoại liên tiếp
     const msgs = Array.isArray(message) ? message : (message ? [message] : []);
     const msgsString = JSON.stringify(msgs);
@@ -346,6 +348,13 @@ const Mascot = ({ message }) => {
             </div>
         </div>
     );
+};
+
+// The adult theme ("Lịch sử & Thiên nhiên") swaps the cartoon for a quiet
+// corner journal guide; every other theme keeps the roaming 3D mascot.
+const Mascot = ({ message }) => {
+    const [theme] = useAgeTheme();
+    return theme === 'adult' ? <InkAssistant message={message} /> : <RoamingMascot message={message} />;
 };
 
 export default Mascot;

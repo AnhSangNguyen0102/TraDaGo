@@ -107,11 +107,15 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 const DevTripMapDemo = process.env.NODE_ENV === 'development' && new URLSearchParams(window.location.search).has('trip-map-demo')
   ? require('./dev/TripMapDemo').default
   : null;
+// DEV ONLY: /?home-demo previews the home tab as a signed-in player
+const DevHomeDemo = !DevTripMapDemo && process.env.NODE_ENV === 'development' && new URLSearchParams(window.location.search).has('home-demo')
+  ? require('./dev/HomeDemo').default
+  : null;
 
 root.render(
   <React.StrictMode>
     <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID || ''}>
-      {DevTripMapDemo ? <DevTripMapDemo /> : <App />}
+      {DevTripMapDemo ? <DevTripMapDemo /> : DevHomeDemo ? <DevHomeDemo /> : <App />}
     </GoogleOAuthProvider>
   </React.StrictMode>
 );

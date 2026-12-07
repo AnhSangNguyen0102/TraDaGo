@@ -3,35 +3,9 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { createPlayerAvatarIcon } from '../PlayerAvatar/PlayerAvatar';
 import { showAlert } from '../../platform/dialog';
+import { getTileStyleConfig } from '../../config/mapTiles';
 import './MapComponent.css';
 
-const TILE_STYLES = {
-    voyager: {
-        url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-        options: {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            subdomains: 'abcd',
-            maxZoom: 20,
-        },
-    },
-    satellite: {
-        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        options: {
-            attribution: '&copy; Esri',
-            maxZoom: 20,
-        },
-    },
-    traffic: {
-        url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        options: {
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            subdomains: 'abcd',
-            maxZoom: 20,
-        },
-    },
-};
-
-const getTileStyleConfig = (mapStyle) => TILE_STYLES[mapStyle] || TILE_STYLES.voyager;
 const USER_LOCATION_ZOOM = 18;
 
 const MapComponent = forwardRef(({ stops = [], userLocation = null, hiddenTasks = [], onHiddenTaskClick = null, campaigns = [], onCampaignClick = null, fullScreen = false, mapStyle = 'voyager', showHiddenTasks = true, user = null }, ref) => {

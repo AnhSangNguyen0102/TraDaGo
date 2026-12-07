@@ -296,6 +296,9 @@ class Cities(SQLModel, table=True):
     country: str = Field(max_length=100, default="VIETNAM")
     description: Optional[str] = Field(default=None, max_length=255)
     image_url: Optional[str] = Field(default=None, max_length=500)
+    image_source_url: Optional[str] = Field(default=None, sa_column=Column(TEXT, nullable=True))
+    image_author: Optional[str] = Field(default=None, sa_column=Column(TEXT, nullable=True))
+    image_license: Optional[str] = Field(default=None, max_length=100)
     latitude: Decimal = Field(sa_column=Column(Numeric(10, 6), nullable=False))
     longitude: Decimal = Field(sa_column=Column(Numeric(10, 6), nullable=False))
     is_active: bool = Field(default=True)
@@ -361,6 +364,11 @@ class LocationsImage(SQLModel, table=True):
     url: str = Field(max_length=500, unique=True)
     display_order: int = Field(default=1, gt=0)
     update_at: datetime = Field(default_factory=datetime.utcnow)
+    # Ghi công cho ảnh Wikimedia Commons (CC BY / CC BY-SA)
+    source_url: Optional[str] = Field(default=None, sa_column=Column(TEXT, nullable=True))
+    author: Optional[str] = Field(default=None, sa_column=Column(TEXT, nullable=True))
+    license: Optional[str] = Field(default=None, max_length=100)
+    license_url: Optional[str] = Field(default=None, sa_column=Column(TEXT, nullable=True))
 
 
 class UserLocationFavorites(SQLModel, table=True):

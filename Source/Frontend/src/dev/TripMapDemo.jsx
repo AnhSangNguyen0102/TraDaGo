@@ -1,5 +1,6 @@
 // DEV ONLY: preview the trip route map without a backend or login.
-// Open http://localhost:3000/?trip-map-demo (optionally &city=Đà Nẵng | Đà Lạt, &2d).
+// Open http://localhost:3000/?trip-map-demo (optionally &city=Đà Nẵng | Đà Lạt, &2d,
+// &weather=clear|cloudy|overcast|fog|drizzle|rain|storm|snow).
 // index.js only loads this file when NODE_ENV === 'development'.
 import React from 'react';
 import TripDetailScreen from '../screens/Trip/TripDetailScreen';
@@ -64,6 +65,12 @@ window.fetch = (input, init = {}) => {
     if (/\/api\/trips\/demo-trip\/cancel$/.test(url) && method === 'PUT') {
         trip = { ...trip, status: 'CANCELLED' };
         return json({ detail: '[demo] Đã hủy chuyến đi' });
+    }
+    const checkin = url.match(/\/(\d+)\/checkin$/);
+    if (checkin && method === 'POST') {
+        const id = Number(checkin[1]);
+        trip = { ...trip, stops: trip.stops.map((s) => (s.stop_id === id ? { ...s, status: 'COMPLETED' } : s)) };
+        return json({ detail: '[demo] Check-in thành công', reward_points: 10 });
     }
     if (/\/api\/trips\/demo-trip$/.test(url)) return json(trip);
     if (/\/api\//.test(url)) return json([]);

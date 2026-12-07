@@ -5,7 +5,7 @@
 // shadows are one mesh; moving things (cars, boats, clouds, route dots) are
 // InstancedMeshes. The whole map is ~20 draw calls plus the mascot.
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { buildMascot } from '../Mascot/mascotModel';
+import { createActors } from './dioramaActors';
 import { mulberry32, makePolylineSampler, polylineDistance, polylineLength, clipLineX } from './layout';
 import { STOP_KINDS } from './stopKinds';
 
@@ -339,7 +339,7 @@ const buildHero = (THREE, P, b, kind) => {
  *               statuses: ['done'|'current'|'upcoming'], mascotIndex, quality: 'low'|'high' }
  */
 export function buildDiorama(THREE, opts) {
-    const { cfg, terrain, placed, route, quality = 'high', statuses = [], kinds = [], mascotIndex = -1 } = opts;
+    const { cfg, terrain, placed, route, quality = 'high', statuses = [], kinds = [], mascotIndex = -1, hiddenFlagIndex = -1 } = opts;
     const rng = mulberry32(cfg.seed + placed.length * 7);
     const rand = (a, b) => a + rng() * (b - a);
     const pick = (arr) => arr[Math.floor(rng() * arr.length) % arr.length];
@@ -1189,10 +1189,17 @@ export function buildDiorama(THREE, opts) {
     if (boatCount) root.add(boatMesh, cabinMesh);
 
     /* ---------- clouds + their soft shadows ---------- */
-    const cloudCount = low ? Math.max(3, (cfg.clouds || 6) - 3) : cfg.clouds || 6;
+    // the pool is sized for an overcast sky; the weather decides how many are out
+    const cloudCount = low ? 10 : 16;
+    const fairClouds = low ? Math.max(3, (cfg.clouds || 6) - 3) : cfg.clouds || 6;
+    const sky = { active: fairClouds, dark: 0, darkNow: 0 };
     const puffsPer = 5;
     const cloudGeo = track(new THREE.IcosahedronGeometry(0.5, low ? 1 : 2));
     const cloudMat = track(new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xfff6e8, emissiveIntensity: 0.35, transparent: true, opacity: 0.94 }));
+    const cloudWhite = new THREE.Color(0xffffff);
+    const cloudGrey = new THREE.Color(0x6f7a89);
+    const emitWarm = new THREE.Color(0xfff6e8);
+    const emitCool = new THREE.Color(0x3a4452);
     const lowCloudN = low ? 4 : 8;
     const cloudMesh = new THREE.InstancedMesh(cloudGeo, cloudMat, cloudCount * puffsPer + lowCloudN * 3);
     const cloudShadowMat = track(new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.3, color: 0x000000 }));
@@ -1206,7 +1213,8 @@ export function buildDiorama(THREE, opts) {
             puffs.push({ dx: (k - 2) * 0.55 * size + rand(-0.1, 0.1), dy: (k === 2 ? 0.35 : k % 2 ? 0.15 : 0) * size, dz: rand(-0.3, 0.3) * size, s: (k === 2 ? 1.35 : rand(0.8, 1.1)) * size });
         }
         const y = cfg.lowClouds && i % 2 ? rand(3.4, 4.4) : rand(5.2, 7.5);
-        clouds.push({ x: rand(base.minX - 4, base.maxX + 4), y, z: rand(base.minZ + 1, base.maxZ - 1), speed: rand(0.18, 0.32), puffs, size });
+        // under a heavy sky the clouds sink lower over the land and swell
+        clouds.push({ x: rand(base.minX - 4, base.maxX + 4), y, yLow: rand(3.3, 4.8), z: rand(base.minZ + 1, base.maxZ - 1), speed: rand(0.18, 0.32), puffs, size, vis: i < fairClouds ? 1 : 0 });
     }
     const floor = [];
     for (let i = 0; i < lowCloudN; i += 1) {
@@ -1217,29 +1225,26 @@ export function buildDiorama(THREE, opts) {
     cloudShadows.frustumCulled = false;
     root.add(cloudMesh, cloudShadows);
 
-    /* ---------- mascot beside the hero of the current stop ---------- */
-    let mascot = null;
-    if (mascotIndex >= 0 && placed[mascotIndex]) {
-        const built = buildMascot(THREE);
-        const S = 0.46;
-        built.root.scale.setScalar(S);
-        const holder = new THREE.Group();
-        const p = placed[mascotIndex];
-        holder.position.set(p.x + 0.62, 0.14 + 1.72 * S, p.z + 0.62);
-        holder.add(built.root);
-        built.root.traverse((o) => {
-            if (o.isMesh && o.material && o.material.side !== THREE.BackSide) {
-                const big = o.parent === built.rig.bodyPivot || o.parent === built.rig.head;
-                o.castShadow = !low && big && o.scale.x > 0.5;
-            }
-        });
-        root.add(holder);
-        mascot = { ...built, holder, baseY: holder.position.y };
-    }
+    /* ---------- mascot, flags, confetti, rain & lightning ---------- */
+    const actors = createActors(THREE, {
+        root, placed, route, terrain, cfg, low, track, statuses, kinds, mascotIndex, hiddenFlagIndex,
+    });
+
+    /** Real weather → how many clouds, how dark, rain, lightning. */
+    const setWeather = (w) => {
+        if (!w) {
+            sky.active = fairClouds;
+            sky.dark = 0;
+            actors.setWeather({});
+            return;
+        }
+        sky.active = Math.round(cloudCount * Math.max(0, Math.min(1, w.cover ?? 0.4)));
+        sky.dark = w.dark || 0;
+        actors.setWeather(w);
+    };
 
     /* ---------- animation ---------- */
     const camQ = new THREE.Quaternion();
-    const v3 = new THREE.Vector3();
     const update = (t, dt, camera, reduced) => {
         const step = Math.min(0.05, dt) * 2;
         const speedK = reduced ? 0.35 : 1;
@@ -1349,21 +1354,30 @@ export function buildDiorama(THREE, opts) {
 
         let ci = 0;
         const span = base.maxX - base.minX + 10;
+        sky.darkNow += (sky.dark - sky.darkNow) * (1 - Math.exp(-dt * 1.2));
+        cloudMat.color.copy(cloudWhite).lerp(cloudGrey, sky.darkNow);
+        cloudMat.emissive.copy(emitWarm).lerp(emitCool, sky.darkNow);
+        cloudMat.emissiveIntensity = 0.35 - sky.darkNow * 0.2;
+        cloudShadowMat.opacity = 0.3 + sky.darkNow * 0.15;
         clouds.forEach((c, k) => {
+            c.vis += ((k < sky.active ? 1 : 0) - c.vis) * (1 - Math.exp(-dt * 0.8));
+            const swell = 1 + sky.darkNow * 0.55;
+            const vis = (c.vis < 0.01 ? 0.0001 : c.vis) * swell;
+            const cy = c.y + (c.yLow - c.y) * Math.min(1, sky.darkNow * 1.4);
             let cx = c.x + t * c.speed * speedK;
             cx = (((cx - (base.minX - 5)) % span) + span) % span + (base.minX - 5);
             const bob = Math.sin(t * 0.5 + k) * 0.15;
             c.puffs.forEach((pf) => {
-                dummy.position.set(cx + pf.dx, c.y + pf.dy + bob, c.z + pf.dz);
-                dummy.scale.set(pf.s, pf.s * 0.78, pf.s);
+                dummy.position.set(cx + pf.dx * swell, cy + pf.dy + bob, c.z + pf.dz);
+                dummy.scale.set(pf.s * vis, pf.s * 0.78 * vis, pf.s * vis);
                 dummy.updateMatrix();
                 cloudMesh.setMatrixAt(ci, dummy.matrix);
                 ci += 1;
             });
             // shadow follows the sun direction (light from -x, +z, above)
-            const sx = cx + c.y * 0.56;
-            const sz = c.z - c.y * 0.5;
-            const inside = terrain.insideBase(sx, sz, -0.5) ? 1 : 0.001;
+            const sx = cx + cy * 0.56;
+            const sz = c.z - cy * 0.5;
+            const inside = terrain.insideBase(sx, sz, -0.5) ? vis : 0.001;
             dummy.position.set(sx, 0.07, sz);
             dummy.scale.set(3.4 * c.size * inside, 1, 2.0 * c.size * inside);
             dummy.updateMatrix();
@@ -1383,25 +1397,11 @@ export function buildDiorama(THREE, opts) {
 
         if (waterMat) waterMat.emissiveIntensity = 0.13 + Math.sin(t * 1.3) * 0.05;
 
-        if (mascot) {
-            const { rig, holder } = mascot;
-            const waving = t % 7 > 5.2;
-            holder.position.y = mascot.baseY + Math.abs(Math.sin(t * 2.4)) * 0.05 * (reduced ? 0.3 : 1);
-            v3.set(camera.position.x - holder.position.x, 0, camera.position.z - holder.position.z);
-            holder.rotation.y = Math.atan2(v3.x, v3.z) + Math.sin(t * 0.7) * 0.25;
-            rig.armL.rotation.set(0, 0, -(0.55 + Math.sin(t * 2) * 0.05));
-            rig.armR.rotation.set(waving ? -0.2 : 0, 0, waving ? 2.5 + Math.sin(t * 12) * 0.35 : 0.55 + Math.sin(t * 2) * 0.05);
-            rig.head.rotation.set(Math.sin(t * 1.3) * 0.05, Math.sin(t * 0.9) * 0.2, waving ? 0.15 : 0);
-            rig.tail.rotation.y = Math.sin(t * 3) * 0.3;
-            const blink = t % 3.7 < 0.12;
-            rig.faceEyeL.scale.y = blink ? 0.008 : 0.075;
-            rig.faceEyeR.scale.y = blink ? 0.008 : 0.075;
-            rig.bodyPivot.scale.set(1, 1 + Math.sin(t * 4.8) * 0.015, 1);
-        }
+        actors.update(t, dt, camera, reduced);
     };
 
     const dispose = () => {
-        if (mascot) mascot.dispose();
+        actors.dispose();
         disposables.forEach((d) => d && d.dispose && d.dispose());
     };
 
@@ -1411,7 +1411,12 @@ export function buildDiorama(THREE, opts) {
         dispose,
         setSelected,
         checkpoints: placed.map((p, i) => ({ x: p.x, z: p.z, stop: p.stop, kind: heroes[i].kind, height: heroes[i].height })),
-        mascotWorld: mascot ? mascot.holder.position : null,
+        mascotWorld: actors.mascotWorld,
+        walkTo: actors.walkTo,
+        plantFlag: actors.plantFlag,
+        hopMascot: actors.hop,
+        setWeather,
+        get flash() { return actors.flash; },
         stats: { staticVerts: staticGeo ? staticGeo.getAttribute('position').count : 0 },
     };
 }

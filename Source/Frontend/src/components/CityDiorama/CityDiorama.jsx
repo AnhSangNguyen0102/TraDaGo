@@ -6,6 +6,9 @@ import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { resolveCityScene } from './cityScenes';
 import { makeTerrain, placeStops, buildRoute } from './layout';
 import { STOP_KINDS, stopKind } from './stopKinds';
+import { useCityWeather } from './cityWeather';
+import GuideMascot from './GuideMascot';
+import { pickQuip, selectQuip, weatherQuip, flagQuip } from './guideLines';
 import { Utensils, Landmark, FerrisWheel, Trees, BedDouble, ShoppingBag, Check, ChevronRight } from 'lucide-react';
 import './CityDiorama.css';
 
@@ -55,60 +58,29 @@ const statusOf = (stops) => {
     });
 };
 
-/* ---------------- speech bubble (typewriter) ---------------- */
-const useSpeech = (messages) => {
-    const list = useMemo(() => (Array.isArray(messages) ? messages : messages ? [messages] : []), [messages]);
-    const key = JSON.stringify(list);
-    const [idx, setIdx] = useState(0);
-    const [shown, setShown] = useState('');
-    const [run, setRun] = useState(0);
-
-    useEffect(() => { setIdx(0); }, [key]);
-
-    useEffect(() => {
-        const msg = list[idx];
-        if (!msg) { setShown(''); return undefined; }
-        let i = 0;
-        setShown('');
-        const typer = setInterval(() => {
-            i += 1;
-            setShown(msg.slice(0, i));
-            if (i >= msg.length) clearInterval(typer);
-        }, 28);
-        const next = setTimeout(() => {
-            if (idx < list.length - 1) setIdx(idx + 1);
-            else setShown('');
-        }, msg.length * 28 + 3200);
-        return () => { clearInterval(typer); clearTimeout(next); };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [idx, key, run]);
-
-    const replay = useCallback(() => { setIdx(0); setRun((r) => r + 1); }, []);
-    const skip = useCallback(() => {
-        if (idx < list.length - 1) setIdx(idx + 1); else setShown('');
-    }, [idx, list.length]);
-    return { text: shown, replay, skip };
-};
+const GUIDE_W = 250; // approx. guide box (avatar + bubble) used to find a free corner
+const GUIDE_H = 96;
+const FOG_FAIR = 0xfbe9cf;
+const FOG_GREY = 0x9aa5b4;
 
 const CityDiorama = ({
     trip, stops = [], onStopClick, showMascot = true, mascotMessage, onUnavailable,
     topInset = 76, bottomInset = 96, selectedStopId, onSelectStop,
+    plantFlagStopId = null, onFlagPlanted,
 }) => {
     const hostRef = useRef(null);
     const labelRefs = useRef([]);
     const cardRefs = useRef([]);
     const insetsRef = useRef({ top: topInset, bottom: bottomInset + CARDS_H });
+    const flashRef = useRef(null);
     insetsRef.current = { top: topInset, bottom: bottomInset + CARDS_H };
-    const bubbleRef = useRef(null);
+    const guideRef = useRef(null);
+    const guideBoxRef = useRef(null);
     const ctxRef = useRef(null);
     const unavailableRef = useRef(onUnavailable);
-    const speechRef = useRef(null);
     const [ready, setReady] = useState(false);
 
     unavailableRef.current = onUnavailable;
-
-    const speech = useSpeech(showMascot ? mascotMessage : null);
-    speechRef.current = speech;
 
     const statuses = useMemo(() => statusOf(stops), [stops]);
     const kinds = useMemo(() => stops.map(stopKind), [stops]);
@@ -121,8 +93,10 @@ const CityDiorama = ({
     selIndexRef.current = selIndex;
     // remounting with a selection (back from the place details) flies straight to it
     const flyOnSelectRef = useRef(selIndex >= 0);
+    const walkOnSelectRef = useRef(false);
     const select = useCallback((stop, { fly = true } = {}) => {
         flyOnSelectRef.current = fly;
+        walkOnSelectRef.current = fly;
         if (onSelectStop) onSelectStop(stop ? stop.stop_id : null);
         else setLocalSel(stop ? stop.stop_id : null);
     }, [onSelectStop]);
@@ -135,12 +109,20 @@ const CityDiorama = ({
     const activateRef = useRef(activate);
     activateRef.current = activate;
     const stopsKey = useMemo(() => stops.map((s) => `${s.stop_id}:${s.latitude},${s.longitude}:${s.status}`).join('|'), [stops]);
-    const { scene: cfg, anchor } = useMemo(() => resolveCityScene(trip, stops), [trip?.name, trip?.city_name, stopsKey]); // eslint-disable-line react-hooks/exhaustive-deps
+    const { scene: cfg, anchor, cityName } = useMemo(() => resolveCityScene(trip, stops), [trip?.name, trip?.city_name, stopsKey]); // eslint-disable-line react-hooks/exhaustive-deps
     const mascotIndex = useMemo(() => {
         if (!showMascot || !stops.length) return -1;
         const open = statuses.indexOf('current');
         return open >= 0 ? open : stops.length - 1;
     }, [showMascot, statuses, stops.length]);
+    const plantIndex = plantFlagStopId == null ? -1 : stops.findIndex((s) => s.stop_id === plantFlagStopId);
+    const plantIndexRef = useRef(plantIndex);
+    const plantedRef = useRef(null); // stop id whose flag was already planted
+    plantIndexRef.current = plantIndex;
+    const weather = useCityWeather(anchor);
+    const say = useCallback((lines, o) => { if (guideRef.current) guideRef.current.say(lines, o); }, []);
+    const showMascotRef = useRef(showMascot);
+    showMascotRef.current = showMascot;
 
     /* ---------------- renderer / camera / loop (once) ---------------- */
     useEffect(() => {
@@ -173,7 +155,12 @@ const CityDiorama = ({
             host.prepend(canvas);
 
             const scene = new THREE.Scene();
-            scene.fog = new THREE.Fog(0xfbe9cf, 40, 90);
+            scene.fog = new THREE.Fog(FOG_FAIR, 40, 90);
+            const fogFair = new THREE.Color(FOG_FAIR);
+            const fogGrey = new THREE.Color(FOG_GREY);
+            const hemiSkyFair = new THREE.Color(0xeaf6ff);
+            const hemiSkyGrey = new THREE.Color(0xb8c2cf);
+            const lightWx = { dark: 0, fog: 0 };
             const hemi = new THREE.HemisphereLight(0xeaf6ff, 0xa08f66, 1.25);
             scene.add(hemi);
             const sun = new THREE.DirectionalLight(0xfff0d2, 2.3);
@@ -364,7 +351,11 @@ const CityDiorama = ({
                 if (ctx.world.mascotWorld) {
                     const m = ctx.world.mascotWorld;
                     const s = toScreen(m.x, m.y, m.z);
-                    if (Math.hypot(s.x - px, s.y - py) < 34) { speechRef.current && speechRef.current.replay(); return; }
+                    if (Math.hypot(s.x - px, s.y - py) < 34) {
+                        ctx.world.hopMascot();
+                        ctxRef.current.onMascotTap && ctxRef.current.onMascotTap();
+                        return;
+                    }
                 }
                 let best = null;
                 ctx.world.checkpoints.forEach((c) => {
@@ -390,10 +381,11 @@ const CityDiorama = ({
             let lastRender = 0;
             let raf = 0;
             let slowFrames = 0;
+            let lastCornerCheck = 0;
             let sampled = 0;
             const frameMin = 1000 / q.fpsCap - 2;
 
-            const updateOverlays = () => {
+            const updateOverlays = (now) => {
                 const ctx = ctxRef.current;
                 if (!ctx || !ctx.world) return;
                 // numbered pins float above each chosen place; only the selected one
@@ -429,23 +421,32 @@ const CityDiorama = ({
                     el.style.transform = `translate3d(${lx.toFixed(1)}px, ${top.toFixed(1)}px, 0)`;
                     el.style.setProperty('--pin-tip', `${(s.x - lx).toFixed(1)}px`);
                 });
-                const b = bubbleRef.current;
-                if (b && ctx.world.mascotWorld) {
-                    const m = ctx.world.mascotWorld;
-                    const s = toScreen(m.x, m.y + 0.95, m.z);
-                    const bw = b.offsetWidth || 200;
-                    const bh = b.offsetHeight || 60;
-                    const bx = Math.max(8, Math.min(width - bw - 8, s.x - bw * 0.25));
-                    // above the mascot by default; flip below it when that would hide a pin
-                    const hits = (y) => placedPins.reduce((n, o) => n + (
-                        bx < o.x + o.w && bx + bw > o.x && y < o.y + o.h && y + bh > o.y ? 1 : 0), 0);
-                    const feet = toScreen(m.x, m.y - 0.1, m.z);
-                    const upY = s.y - bh - 14;
-                    const downY = feet.y + 16;
-                    const below = hits(upY) > 0 && hits(downY) < hits(upY);
-                    b.classList.toggle('is-below', below);
-                    b.style.transform = `translate3d(${bx.toFixed(1)}px, ${(below ? downY : upY).toFixed(1)}px, 0)`;
-                    b.style.setProperty('--tail-x', `${Math.max(14, Math.min(bw - 14, s.x - bx)).toFixed(0)}px`);
+                // the guide mascot sits in the corner that covers the fewest pins
+                const g = guideBoxRef.current;
+                if (g && now - lastCornerCheck > 300) {
+                    lastCornerCheck = now;
+                    const gw = Math.min(GUIDE_W, width - 20);
+                    const top = insetsRef.current.top + 6;
+                    const bottom = height - insetsRef.current.bottom - 54 - GUIDE_H; // above the cards + recenter
+                    const rects = {
+                        tl: { x: 10, y: top },
+                        tr: { x: width - 10 - gw, y: top },
+                        bl: { x: 10, y: bottom },
+                    };
+                    const busy = [...placedPins];
+                    if (ctx.world.mascotWorld) {
+                        const m = ctx.world.mascotWorld;
+                        const s = toScreen(m.x, m.y, m.z);
+                        busy.push({ x: s.x - 22, y: s.y - 30, w: 44, h: 56 });
+                    }
+                    const hits = (r) => busy.reduce((n, o) => n + (
+                        r.x < o.x + o.w && r.x + gw > o.x && r.y < o.y + o.h && r.y + GUIDE_H > o.y ? 1 : 0), 0);
+                    const score = Object.fromEntries(Object.entries(rects).map(([k, r]) => [k, hits(r)]));
+                    const cur = g.dataset.corner || 'tl';
+                    const best = Object.keys(score).reduce((a, k) => (score[k] < score[a] ? k : a), cur);
+                    const out = !g.firstChild || !g.firstChild.classList.contains('is-in');
+                    // move freely while hidden; while talking only for a clearly better spot
+                    if (best !== cur && (out || score[cur] > score[best] + 1)) g.dataset.corner = best;
                 }
             };
 
@@ -465,13 +466,26 @@ const CityDiorama = ({
                 view.az += ((goal.az || 0) - view.az) * k * 0.8;
                 const idle = now - lastInteract > 4000 && !reduced;
                 placeCamera(camera, view, idle ? Math.sin(t * 0.12) * 0.05 : 0);
-                scene.fog.near = view.dist * 0.95;
-                scene.fog.far = view.dist * 2.1;
 
                 const ctx = ctxRef.current;
                 if (ctx && ctx.world) ctx.world.update(t, dt, camera, reduced);
+
+                // weather light: darker, greyer and hazier under heavy cloud, lightning flashes
+                const wxT = (ctx && ctx.weather) || null;
+                const kk = 1 - Math.exp(-dt * 1.2);
+                lightWx.dark += ((wxT ? wxT.dark : 0) - lightWx.dark) * kk;
+                lightWx.fog += ((wxT ? wxT.fog : 0) - lightWx.fog) * kk;
+                const flash = ctx && ctx.world ? ctx.world.flash : 0;
+                sun.intensity = 2.3 - lightWx.dark * 1.6 + flash * 0.9;
+                hemi.intensity = 1.25 - lightWx.dark * 0.45 + flash * 1.1;
+                hemi.color.copy(hemiSkyFair).lerp(hemiSkyGrey, lightWx.dark);
+                scene.fog.color.copy(fogFair).lerp(fogGrey, Math.min(1, lightWx.dark + lightWx.fog * 0.4));
+                scene.fog.near = view.dist * (0.95 - lightWx.fog * 0.45);
+                scene.fog.far = view.dist * (2.1 - lightWx.fog * 0.6);
+                if (flashRef.current) flashRef.current.style.opacity = (flash * 0.28).toFixed(3);
+
                 renderer.render(scene, camera);
-                updateOverlays();
+                updateOverlays(now);
 
                 // adaptive quality: drop DPR, then real-time shadows, if frames are slow
                 sampled += 1;
@@ -506,10 +520,10 @@ const CityDiorama = ({
                 },
                 refit: resize,
                 /** Smoothly turn + zoom the camera onto a chosen place. */
-                flyTo: (x, z) => {
+                flyTo: (x, z, zoom = 0.5) => {
                     const b = ctxRef.current?.bounds;
                     const half = b ? (b.maxX - b.minX) / 2 : 10;
-                    goal.dist = goal.fit * 0.5;
+                    goal.dist = goal.fit * zoom;
                     goal.az = Math.max(-0.35, Math.min(0.35, -(x / half) * 0.35));
                     goal.tx = x;
                     goal.tz = z;
@@ -563,10 +577,22 @@ const CityDiorama = ({
             const terrain = makeTerrain(cfg);
             const placed = placeStops(stops, anchor, terrain);
             const route = buildRoute(placed, terrain);
+            // the mascot stays where it last walked to (or at the chosen place)
+            let mascotStart = -1;
+            if (mascotIndex >= 0) {
+                const pi = plantIndexRef.current;
+                const si = selIndexRef.current;
+                if (pi >= 0) mascotStart = pi;
+                else if (ctx.mascotAt != null && ctx.mascotAt < stops.length) mascotStart = ctx.mascotAt;
+                else mascotStart = si >= 0 ? si : mascotIndex;
+                ctx.mascotAt = mascotStart;
+            }
             const world = buildDiorama(THREE, {
-                cfg, terrain, placed, route, statuses, kinds, mascotIndex,
+                cfg, terrain, placed, route, statuses, kinds, mascotIndex: mascotStart,
+                hiddenFlagIndex: plantedRef.current === plantFlagStopId ? -1 : plantIndexRef.current,
                 quality: ctx.quality.low ? 'low' : 'high',
             });
+            world.setWeather(ctx.weather || null);
             scene.add(world.root);
             ctx.world = world;
             ctx.mascotIndex = mascotIndex;
@@ -595,7 +621,13 @@ const CityDiorama = ({
         ctx.world.setSelected(selIndex);
         const c = ctx.world.checkpoints[selIndex];
         if (c && flyOnSelectRef.current) ctx.flyTo(c.x, c.z);
+        if (c && walkOnSelectRef.current && plantIndexRef.current < 0) {
+            ctx.world.walkTo(selIndex);
+            ctx.mascotAt = selIndex;
+            if (showMascotRef.current) say(selectQuip(stops[selIndex], statuses[selIndex], selIndex), { interrupt: true });
+        }
         flyOnSelectRef.current = false;
+        walkOnSelectRef.current = false;
         const card = cardRefs.current[selIndex];
         // scroll only the strip (scrollIntoView would also scroll the screen behind the map)
         const strip = card && card.parentElement;
@@ -603,6 +635,7 @@ const CityDiorama = ({
             const left = card.offsetLeft - (strip.clientWidth - card.offsetWidth) / 2;
             strip.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selIndex, ready, stopsKey]);
 
     // HUD bars changed (e.g. the action buttons disappear): refit the view
@@ -622,10 +655,74 @@ const CityDiorama = ({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stopsKey]);
 
+    /* ---------------- check-in → the mascot plants a flag there ---------------- */
+    useEffect(() => {
+        const ctx = ctxRef.current;
+        if (!ready || !ctx || !ctx.world || plantIndex < 0 || plantedRef.current === plantFlagStopId) return undefined;
+        plantedRef.current = plantFlagStopId;
+        const stop = stops[plantIndex];
+        const timers = [];
+        // fly there once the map has settled its first fit, then plant
+        timers.push(setTimeout(() => {
+            const cur = ctxRef.current;
+            const c = cur && cur.world && cur.world.checkpoints[plantIndex];
+            if (c) cur.flyTo(c.x, c.z, 0.4);
+        }, 350));
+        timers.push(setTimeout(() => {
+            const cur = ctxRef.current;
+            const world = cur && cur.world;
+            if (!world) { onFlagPlanted && onFlagPlanted(plantFlagStopId); return; }
+            cur.mascotAt = plantIndex;
+            world.plantFlag(plantIndex, () => {
+                if (showMascotRef.current) say(flagQuip(stop), { mood: 'happy' });
+                onFlagPlanted && onFlagPlanted(plantFlagStopId);
+            });
+        }, 1100));
+        return () => timers.forEach(clearTimeout);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [ready, plantIndex, plantFlagStopId, stopsKey]);
+
+    /* ---------------- real city weather ---------------- */
+    const toldWeatherRef = useRef(null);
+    useEffect(() => {
+        const ctx = ctxRef.current;
+        if (!ready || !ctx) return;
+        ctx.weather = weather;
+        if (ctx.world) ctx.world.setWeather(weather);
+        if (weather && showMascotRef.current && toldWeatherRef.current !== weather.kind) {
+            toldWeatherRef.current = weather.kind;
+            say(weatherQuip(weather, cityName));
+        }
+    }, [ready, weather, cityName, say]);
+
+    /* ---------------- guide mascot: parent messages, taps, idle chatter ---------------- */
+    const messageKey = JSON.stringify(mascotMessage || null);
+    useEffect(() => {
+        if (!showMascot || !mascotMessage) return;
+        say(mascotMessage, { interrupt: true });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [messageKey, showMascot]);
+
+    useEffect(() => {
+        if (!showMascot) {
+            if (guideRef.current) guideRef.current.clear();
+            return undefined;
+        }
+        const ctx = ctxRef.current;
+        if (ctx) ctx.onMascotTap = () => say(pickQuip('joke'), { interrupt: true, mood: 'happy' });
+        const chatter = setInterval(() => {
+            if (document.hidden || (guideRef.current && guideRef.current.busy)) return;
+            say(pickQuip(Math.random() < 0.5 ? 'joke' : 'tip'));
+        }, 48000);
+        return () => clearInterval(chatter);
+    }, [showMascot, ready, say]);
+
     return (
-        <div ref={hostRef} className="cd-host" data-city={cfg.key}>
+        <div ref={hostRef} className="cd-host" data-city={cfg.key} data-wx={weather ? weather.kind : undefined}>
             <div className="cd-haze" aria-hidden="true" />
             <div className="cd-sunrays" aria-hidden="true" />
+            <div className="cd-wx-tint" aria-hidden="true" />
+            <div ref={flashRef} className="cd-flash" aria-hidden="true" />
             <div className="cd-labels">
                 {stops.map((stop, i) => {
                     const kind = STOP_KINDS[kinds[i]];
@@ -684,9 +781,17 @@ const CityDiorama = ({
                     })}
                 </div>
             )}
-            {showMascot && speech.text && (
-                <div ref={bubbleRef} className="cd-bubble" onClick={speech.skip} role="status">
-                    {speech.text}
+            {showMascot && (
+                <div
+                    ref={guideBoxRef}
+                    className="cd-guide"
+                    data-corner="tl"
+                    style={{ '--guide-top': `${topInset + 6}px`, '--guide-bottom': `${bottomInset + CARDS_H + 54}px` }}
+                >
+                    <GuideMascot
+                        ref={guideRef}
+                        onTap={() => say(pickQuip(Math.random() < 0.5 ? 'joke' : 'tip'), { interrupt: true })}
+                    />
                 </div>
             )}
             <button

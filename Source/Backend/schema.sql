@@ -1,6 +1,10 @@
 -- ============================================================
--- DU LỊCH THÔNG MINH VIỆT NAM - DATABASE SCHEMA
+-- DU LỊCH THÔNG MINH VIỆT NAM - DATABASE SCHEMA (CŨ)
 -- Platform: Supabase (PostgreSQL)
+--
+-- LỖI THỜI: không dùng file này để dựng project mới.
+-- Dùng supabase/01_schema.sql (sinh từ models.py) – xem supabase/README.md.
+-- File này chỉ còn là nguồn cho các bảng/cột cũ mà build_supabase_schema.py giữ lại.
 -- ============================================================
 
 -- Enable UUID extension
@@ -164,6 +168,9 @@ CREATE TABLE CITIES (
     COUNTRY     VARCHAR(100)        NOT NULL DEFAULT 'VIETNAM',
     DESCRIPTION VARCHAR(255)        NULL,
     IMAGE_URL   VARCHAR(500)        NULL,
+    IMAGE_SOURCE_URL TEXT           NULL,
+    IMAGE_AUTHOR     TEXT           NULL,
+    IMAGE_LICENSE    VARCHAR(100)   NULL,
     LATITUDE    NUMERIC(10, 6)      NOT NULL CHECK (LATITUDE >= -90 AND LATITUDE <= 90),
     LONGITUDE   NUMERIC(10, 6)      NOT NULL CHECK (LONGITUDE >= -180 AND LONGITUDE <= 180),
     IS_ACTIVE   BOOLEAN             NOT NULL DEFAULT TRUE,
@@ -225,7 +232,11 @@ CREATE TABLE LOCATIONS_IMAGE (
     LOCATION_ID     UUID            NOT NULL REFERENCES LOCATIONS(LOCATION_ID),
     URL             VARCHAR(500)    NOT NULL UNIQUE,
     DISPLAY_ORDER   INT             NOT NULL DEFAULT 1 CHECK (DISPLAY_ORDER > 0),
-    UPDATE_AT       TIMESTAMPTZ     NOT NULL DEFAULT NOW()
+    UPDATE_AT       TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
+    SOURCE_URL      TEXT            NULL,
+    AUTHOR          TEXT            NULL,
+    LICENSE         VARCHAR(100)    NULL,
+    LICENSE_URL     TEXT            NULL
 );
 
 -- ============================================================
