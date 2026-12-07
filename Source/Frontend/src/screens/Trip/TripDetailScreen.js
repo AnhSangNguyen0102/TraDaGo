@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getTripDetail, checkinStop, completeTrip, cancelTrip } from '../../services/tripService';
 import IslandMap from '../../components/IslandMap/IslandMap';
+import CityDiorama, { isWebGLAvailable } from '../../components/CityDiorama/CityDiorama';
+import { cityNameFromTrip } from '../../components/CityDiorama/cityScenes';
 import LocationTasks from './LocationTasks';
 import TaskDetail from './TaskDetail';
 import './TripDetailScreen.css';
@@ -50,6 +52,10 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
     const [questError, setQuestError] = useState('');
     const [questSuccess, setQuestSuccess] = useState(null);
     const [showMascot, setShowMascot] = useState(isMascotEnabled());
+    // 3D city diorama; falls back to the 2D island map when WebGL is unavailable
+    const [use3DMap, setUse3DMap] = useState(() => isWebGLAvailable());
+    // place highlighted on the 3D map (kept while the place details are open)
+    const [mapSelectedId, setMapSelectedId] = useState(null);
 
     useEffect(() => {
         const handleMascotChange = () => {
@@ -186,8 +192,8 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
         } else {
             const introSequence = [
                 "Chào mừng bạn đến với kỷ nguyên du lịch! Hãy cùng tôi khám phá mọi miền trên khắp đất nước Việt Nam.",
-                "Trên bản đồ đảo này, mỗi tòa nhà tượng trưng cho một địa điểm thú vị mà bạn sẽ đi qua.",
-                "Bạn có thể nhấn vào từng công trình để xem chi tiết và thực hiện check-in khi đến nơi.",
+                "Trên bản đồ này, mỗi trạm phát sáng là một địa điểm thú vị mà bạn sẽ đi qua.",
+                "Bạn có thể nhấn vào từng trạm để xem chi tiết và thực hiện check-in khi đến nơi.",
                 "Chúc bạn có một chuyến đi thật vui vẻ! Nếu cần trợ giúp, hãy nhấn vào tôi nhé!"
             ];
             // Truyền toàn bộ chuỗi để Mascot phát lần lượt
@@ -842,47 +848,70 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
             );
         }
 
-    return (
-        <div className="trip-detail-screen">
-            <div className="trip-overview-header">
-                <button className="trip-overview-back-btn" onClick={onBack} aria-label="Quay lại" title="Quay lại">
-                    <ArrowLeft size={20} />
-                </button>
-                <h2>{tripDetail.name || "Chi tiết chuyến đi"}</h2>
-            </div>
+    const cityName = cityNameFromTrip(tripDetail);
+    const routeTitle = tripDetail.name || (cityName ? `Lộ trình ${cityName}` : 'Chi tiết chuyến đi');
+    const doneCount = allStops.filter(s => s.status === 'COMPLETED').length;
 
-            {/* Trip action buttons — Hoàn thành / Hủy */}
-            {isTripOngoing && (
-                <div className="trip-action-section">
-                    <button
-                        className="btn-complete-trip"
-                        onClick={handleCompleteTrip}
-                        disabled={actionLoading}
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
-                    >
-                        {actionLoading ? 'Đang xử lý...' : <><CheckCircle2 size={16} /> Hoàn thành lịch trình</>}
-                    </button>
-                    <button
-                        className="btn-cancel-trip"
-                        onClick={handleCancelTrip}
-                        disabled={actionLoading}
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
-                    >
-                        {actionLoading ? 'Đang xử lý...' : <><XCircle size={16} /> Hủy chuyến đi</>}
-                    </button>
+    return (
+        <div className={`trip-detail-screen trip-map-fullbleed ${use3DMap ? 'is-3d' : 'is-2d'}`}>
+            {/* Bản đồ lộ trình tràn viền: diorama 3D thành phố (fallback: bản đồ đảo 2D) */}
+            {use3DMap ? (
+                <CityDiorama
+                    trip={tripDetail}
+                    stops={allStops}
+                    onStopClick={handleBuildingClick}
+                    showMascot={showMascot}
+                    mascotMessage={mascotMessage}
+                    onUnavailable={() => setUse3DMap(false)}
+                    topInset={84}
+                    bottomInset={isTripOngoing ? 96 : 14}
+                    selectedStopId={mapSelectedId}
+                    onSelectStop={setMapSelectedId}
+                />
+            ) : (
+                <div className="island-map-section trip-map-2d" style={{ position: 'relative' }}>
+                    <IslandMap
+                        stops={allStops}
+                        onBuildingClick={handleBuildingClick}
+                    />
+                    {showMascot && <Mascot message={mascotMessage} />}
                 </div>
             )}
 
-            {/* Bản đồ đảo dùng để chọn địa điểm trong chuyến đi */}
-            <div className="island-map-section" style={{ position: 'relative' }}>
-                <IslandMap
-                    stops={allStops}
-                    onBuildingClick={handleBuildingClick}
-                />
-                
-                {/* Mascot Layer */}
-                {showMascot && <Mascot message={mascotMessage} />}
+            {/* Dải tiêu đề kính mờ nổi trên map */}
+            <div className="trip-hud-top">
+                <button className="trip-hud-round-btn" onClick={onBack} aria-label="Quay lại" title="Quay lại">
+                    <ArrowLeft size={20} />
+                </button>
+                <div className="trip-hud-title">
+                    <h2>{routeTitle}</h2>
+                    {allStops.length > 0 && (
+                        <span className="trip-hud-sub">
+                            <MapPin size={12} /> {doneCount}/{allStops.length} điểm đã check-in
+                        </span>
+                    )}
+                </div>
             </div>
+
+            {/* Nút Hoàn thành / Hủy chuyến nổi 3D */}
+            {isTripOngoing && (
+                <div className="trip-hud-bottom">
+                    <button
+                        className="trip-btn-3d trip-btn-3d--complete"
+                        onClick={handleCompleteTrip}
+                        disabled={actionLoading}
+                    >
+                        {actionLoading ? 'Đang xử lý...' : <><CheckCircle2 size={18} /> Hoàn thành</>}
+                    </button>
+                    <button
+                        className="trip-btn-3d trip-btn-3d--cancel"
+                        onClick={handleCancelTrip}
+                        disabled={actionLoading}
+                    >
+                        {actionLoading ? 'Đang xử lý...' : <><XCircle size={18} /> Hủy chuyến</>}
+                    </button>
+                </div>
+            )}
         </div>
         );
     };
