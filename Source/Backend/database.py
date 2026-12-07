@@ -62,8 +62,8 @@ engine = create_engine(DATABASE_URL, **engine_options)
 def create_db_and_tables() -> None:
     """
     Create all tables defined via SQLModel.
-    NOTE: On Supabase, prefer running schema.sql directly in the
-    SQL editor instead of using this function in production.
+    NOTE: On a new Supabase project, run supabase/01_schema.sql in the
+    SQL editor first (see supabase/README.md); schema.sql is outdated.
     Use this only for local dev / testing.
     """
     SQLModel.metadata.create_all(engine)
