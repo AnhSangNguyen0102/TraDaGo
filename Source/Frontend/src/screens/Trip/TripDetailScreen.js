@@ -6,8 +6,9 @@ import { cityNameFromTrip } from '../../components/CityDiorama/cityScenes';
 import LocationTasks from './LocationTasks';
 import TaskDetail from './TaskDetail';
 import './TripDetailScreen.css';
-import LocationDetailMap from '../../components/LocationDetailMap/LocationDetailMap';
+import StopDetailView from './StopDetail/StopDetailView';
 import Mascot from '../../components/Mascot/Mascot';
+import PaperPlaneTransition from '../../components/PaperPlaneTransition/PaperPlaneTransition';
 import TreasureOverlay from '../../components/TreasureOverlay/TreasureOverlay';
 // Hidden Quest imports
 import { getActiveTasks, pingLocation, verifyQuest, getActiveCampaigns, verifyCampaign } from '../../services/hiddenQuestService';
@@ -23,7 +24,7 @@ import { playSound } from '../../utils/soundUtils';
 import { getLocationFallbackImages } from '../../services/locationImageService';
 import { 
   ArrowLeft, CheckCircle2, XCircle, AlertTriangle, 
-  MapPin, Sparkles, Coins, Star, Clock, Ticket, X, Check, Flame, Award, HelpCircle,
+  MapPin, Sparkles, Coins, X, Check, Flame, Award, HelpCircle,
   QrCode, Camera
 } from 'lucide-react';
 
@@ -167,7 +168,11 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
     // Trip action states
     const [actionLoading, setActionLoading] = useState(false);
 
-    const [cloudState, setCloudState] = useState('idle');
+    // paper-plane transition between the map and a place: { id, dir, phase, label }
+    const [flight, setFlight] = useState(null);
+    const flightRef = useRef(null);
+    // place just checked in: the map's mascot plants a flag there on return
+    const [flagStopId, setFlagStopId] = useState(null);
     const [mascotMessage, setMascotMessage] = useState('');
     const [rewardData, setRewardData] = useState(null);
 
@@ -202,24 +207,28 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [tripDetail?.itinerary_id, tripDetail?.status]);
 
-    const handleBuildingClick = (stop) => {
-        if (cloudState !== 'idle') return;
-        setCloudState('in');
+    /** Fly the paper plane in, swap the screen under the sky, fly it out. */
+    const flyTransition = (dir, label, swap) => {
+        if (flightRef.current) return;
+        const id = Date.now();
+        flightRef.current = id;
+        setFlight({ id, dir, phase: 'in', label });
         setTimeout(() => {
-            setSelectedStop(stop);
-            setCloudState('out');
-            setTimeout(() => setCloudState('idle'), 600);
-        }, 500);
+            swap();
+            setFlight({ id, dir, phase: 'out', label });
+            setTimeout(() => {
+                flightRef.current = null;
+                setFlight(null);
+            }, 2900);
+        }, 2400);
+    };
+
+    const handleBuildingClick = (stop) => {
+        flyTransition('to', stop?.location_name, () => setSelectedStop(stop));
     };
 
     const handleCloseDetail = () => {
-        if (cloudState !== 'idle') return;
-        setCloudState('in');
-        setTimeout(() => {
-            setSelectedStop(null);
-            setCloudState('out');
-            setTimeout(() => setCloudState('idle'), 600);
-        }, 500);
+        flyTransition('back', 'map', () => setSelectedStop(null));
     };
 
     useEffect(() => {
@@ -569,6 +578,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                 // 3. XỬ LÝ KẾT THÚC SAU KHI RƯƠNG BIẾN MẤT (4.5 giây)
                 setTimeout(() => {
                     setRewardData(null);
+                    setFlagStopId(checkedStopId);
                     setSelectedStop(null); 
 
                     // Cập nhật trạng thái cấu trúc state local
@@ -694,156 +704,34 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
             const coverUrl = coverImage?.url || null;
             const isCoverLoading = fallbackEntry?.status === 'loading';
 
+            const coverCredit = coverImage?.source === 'external' && coverImage.source_url
+                ? {
+                    href: coverImage.source_url,
+                    text: `Ảnh: ${coverImage.author || 'Wikimedia Commons'}${coverImage.license ? ` · ${coverImage.license}` : ''}`,
+                }
+                : null;
+
             return (
-                <div className="trip-detail-screen location-detail-mode">
-                    <div className="location-detail-content" style={{ marginTop: 0 }}>
-                        <div className={`location-cover-image ${coverUrl ? '' : 'location-cover-image--empty'}`}>
-                            {coverUrl ? (
-                                <img
-                                    className="location-cover-photo"
-                                    src={coverUrl}
-                                    alt={stopInDetail.location_name}
-                                    onError={() => setFailedCoverImages(current => (
-                                        current.includes(coverUrl) ? current : [...current, coverUrl]
-                                    ))}
-                                />
-                            ) : (
-                                <div className="location-cover-placeholder">
-                                    <MapPin size={30} />
-                                    <span>{isCoverLoading ? 'Đang tìm ảnh địa điểm...' : 'Địa điểm chưa có ảnh'}</span>
-                                </div>
-                            )}
-                            {coverImage?.source === 'external' && coverImage.source_url && (
-                                <a
-                                    className="location-cover-credit"
-                                    href={coverImage.source_url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    Ảnh: {coverImage.author || 'Wikimedia Commons'}
-                                    {coverImage.license ? ` · ${coverImage.license}` : ''}
-                                </a>
-                            )}
-                            <button 
-                                onClick={handleCloseDetail} 
-                                className="location-detail-back-btn"
-                                aria-label="Quay lại"
-                            >
-                                <ArrowLeft size={20} />
-                            </button>
-                            {isCheckedIn && (
-                                <div className="status-badge checked-in-badge" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                    <CheckCircle2 size={14} /> Đã Check-in
-                                </div>
-                            )}
-                        </div>
-
-                        <div className="location-info-card">
-                            <div className="location-title-row">
-                                <h3>{stopInDetail.location_name}</h3>
-                                {stopInDetail.score != null && (
-                                    <div className="rating-mock" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                        <Star size={14} fill="#f1c40f" color="#f1c40f" />
-                                        {Number(stopInDetail.score).toFixed(1)}
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* Mô tả địa điểm — dùng data thực nếu có, không thì ẩn */}
-                            {stopInDetail.description ? (
-                                <p className="location-desc-mock">{stopInDetail.description}</p>
-                            ) : stopInDetail.category_name ? (
-                                <p className="location-desc-mock" style={{ fontStyle: 'italic', color: '#a0aab4' }}>
-                                    📍 Loại hình: {stopInDetail.category_name}
-                                </p>
-                            ) : null}
-
-                            <div className="location-meta">
-                                {/* Giờ mở cửa từ dữ liệu thực */}
-                                {(stopInDetail.open_time || stopInDetail.close_time) ? (
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                        <Clock size={14} /> Mở cửa: {stopInDetail.open_time
-                                            ? stopInDetail.open_time.substring(0, 5)
-                                            : '?'}
-                                        {' - '}
-                                        {stopInDetail.close_time
-                                            ? stopInDetail.close_time.substring(0, 5)
-                                            : '?'}
-                                    </span>
-                                ) : null}
-                                {/* Giá vé từ dữ liệu thực */}
-                                {stopInDetail.min_price != null ? (
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                        <Ticket size={14} />
-                                        {Number(stopInDetail.min_price) === 0 && Number(stopInDetail.max_price) === 0
-                                            ? 'Vé: Miễn phí'
-                                            : `Giá: ${Number(stopInDetail.min_price).toLocaleString('vi-VN')}đ${stopInDetail.max_price && Number(stopInDetail.max_price) > 0 ? ` - ${Number(stopInDetail.max_price).toLocaleString('vi-VN')}đ` : ''}`
-                                        }
-                                    </span>
-                                ) : null}
-                                {/* Địa chỉ nếu có */}
-                                {stopInDetail.address && (
-                                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                        <MapPin size={14} /> {stopInDetail.address}
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="location-map-section">
-                            <h4>Bản đồ địa điểm</h4>
-                            <LocationDetailMap
-                                stop={stopInDetail}
-                                userLocation={userLocation}
-                            />
-                        </div>
-                        
-                        <div className="location-action-bar" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                            <div style={{ display: 'flex', flexDirection: 'row', gap: '15px', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
-                                {isCheckedIn ? (
-                                    <button disabled style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'not-allowed', opacity: 0.6, flex: 1, display: 'flex', justifyContent: 'center', boxShadow: 'none', outline: 'none' }}>
-                                        <img src="/assets/island/btn_checkin.png" alt="Đã Check-in" style={{ width: '100%', maxWidth: '160px', objectFit: 'contain', filter: 'grayscale(100%)' }} />
-                                    </button>
-                                ) : isTripOngoing ? (
-                                    <button 
-                                        className="image-btn-effect"
-                                        onClick={() => handleCheckin(stopInDetail)}
-                                        disabled={checkinLoading}
-                                        style={{ background: 'transparent', border: 'none', padding: 0, cursor: checkinLoading ? 'not-allowed' : 'pointer', flex: 1, opacity: checkinLoading ? 0.7 : 1, display: 'flex', justifyContent: 'center', boxShadow: 'none', outline: 'none' }}
-                                    >
-                                        <img src="/assets/island/btn_checkin.png" alt="Xác nhận Check-in" style={{ width: '100%', maxWidth: '160px', objectFit: 'contain' }} />
-                                    </button>
-                                ) : (
-                                    <button disabled style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'not-allowed', opacity: 0.5, flex: 1, display: 'flex', justifyContent: 'center', boxShadow: 'none', outline: 'none' }}>
-                                        <img src="/assets/island/btn_checkin.png" alt="Không thể Check-in" style={{ width: '100%', maxWidth: '160px', objectFit: 'contain', filter: 'grayscale(100%)' }} />
-                                    </button>
-                                )}
-                                <button
-                                    className="image-btn-effect"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setSelectedLocationForTasks({
-                                            location_id: stopInDetail.location_id,
-                                            location_name: stopInDetail.location_name
-                                        });
-                                    }}
-                                    style={{
-                                        background: 'transparent',
-                                        border: 'none',
-                                        padding: 0,
-                                        cursor: 'pointer',
-                                        flex: 1,
-                                        display: 'flex',
-                                        justifyContent: 'center',
-                                        boxShadow: 'none',
-                                        outline: 'none'
-                                    }}
-                                >
-                                    <img src="/assets/island/btn_mission.png" alt="Nhiệm vụ địa điểm" style={{ width: '100%', maxWidth: '160px', objectFit: 'contain' }} />
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                <div className="trip-detail-screen location-detail-mode sdv-host">
+                    <StopDetailView
+                        stop={stopInDetail}
+                        coverUrl={coverUrl}
+                        coverCredit={coverCredit}
+                        isCoverLoading={isCoverLoading}
+                        onCoverError={() => setFailedCoverImages(current => (
+                            current.includes(coverUrl) ? current : [...current, coverUrl]
+                        ))}
+                        isCheckedIn={isCheckedIn}
+                        canCheckin={isTripOngoing}
+                        checkinLoading={checkinLoading}
+                        onBack={handleCloseDetail}
+                        onCheckin={() => handleCheckin(stopInDetail)}
+                        onOpenTasks={() => setSelectedLocationForTasks({
+                            location_id: stopInDetail.location_id,
+                            location_name: stopInDetail.location_name,
+                        })}
+                        userLocation={userLocation}
+                    />
                 </div>
             );
         }
@@ -867,6 +755,8 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                     bottomInset={isTripOngoing ? 96 : 14}
                     selectedStopId={mapSelectedId}
                     onSelectStop={setMapSelectedId}
+                    plantFlagStopId={flagStopId}
+                    onFlagPlanted={() => setFlagStopId(null)}
                 />
             ) : (
                 <div className="island-map-section trip-map-2d" style={{ position: 'relative' }}>
@@ -919,10 +809,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
     return (
         <>
             {renderContent()}
-            <div className={`cloud-transition-container ${cloudState}`}>
-                <div className="cloud cloud-left"></div>
-                <div className="cloud cloud-right"></div>
-            </div>
+            <PaperPlaneTransition flight={flight} />
             
             {/* Treasure Overlay */}
             <TreasureOverlay data={rewardData} />

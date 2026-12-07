@@ -1,0 +1,208 @@
+/* Paper-plane screen transition, paced for phone screens.
+   in  ≈ 2400ms: the plane glides in at an even speed along a gentle curve while
+                 the sky closes behind it, reaching the middle as the sky covers all.
+   out ≈ 2900ms: it hovers in the middle (~0.7s, the destination chip shows),
+                 then climbs away at an even speed while the sky opens on the new screen.
+   Keyframes are spaced by distance and played linearly so the plane never
+   darts; TripDetailScreen.flyTransition() uses the same 2400 / 2900 ms. */
+/* ---------- sky curtain ---------- */
+.ppt-sky {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(80% 50% at 80% 10%, rgba(255, 250, 225, 0.9) 0%, rgba(255, 250, 225, 0) 60%),
+        linear-gradient(180deg, #6fc2ff 0%, #b5e3ff 55%, #fff2dc 100%);
+    will-change: clip-path;
+}
+.ppt--to.ppt--in .ppt-sky { animation: ppt-sky-in-to 2.3s cubic-bezier(0.45, 0, 0.65, 0.75) both; }
+.ppt--to.ppt--out .ppt-sky { animation: ppt-sky-out-to 2.1s 0.75s cubic-bezier(0.35, 0.25, 0.45, 1) both; }
+.ppt--back.ppt--in .ppt-sky { animation: ppt-sky-in-back 2.3s cubic-bezier(0.45, 0, 0.65, 0.75) both; }
+.ppt--back.ppt--out .ppt-sky { animation: ppt-sky-out-back 2.1s 0.75s cubic-bezier(0.35, 0.25, 0.45, 1) both; }
+
+@keyframes ppt-sky-in-to { from { clip-path: circle(0% at 6% 94%); } to { clip-path: circle(150% at 6% 94%); } }
+@keyframes ppt-sky-out-to { from { clip-path: circle(150% at 94% 6%); } to { clip-path: circle(0% at 94% 6%); } }
+@keyframes ppt-sky-in-back { from { clip-path: circle(0% at 94% 94%); } to { clip-path: circle(150% at 94% 94%); } }
+@keyframes ppt-sky-out-back { from { clip-path: circle(150% at 6% 6%); } to { clip-path: circle(0% at 6% 6%); } }
+
+/* clouds rushing past (parallax) */
+.ppt-cloud {
+    position: absolute;
+    width: 120px;
+    height: 44px;
+    border-radius: 44px;
+    background: #fff;
+    opacity: 0.95;
+    box-shadow: 0 6px 0 rgba(140, 190, 230, 0.35);
+    animation: ppt-cloud-to 6s linear both;
+}
+.ppt-cloud::before,
+.ppt-cloud::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+}
+.ppt-cloud::before { width: 56px; height: 56px; left: 18px; top: -28px; }
+.ppt-cloud::after { width: 42px; height: 42px; left: 62px; top: -18px; }
+.ppt-cloud--1 { top: 14%; left: 70%; transform: scale(1.3); }
+.ppt-cloud--2 { top: 58%; left: 18%; animation-duration: 5s; }
+.ppt-cloud--3 { top: 78%; left: 82%; transform: scale(0.8); animation-duration: 7s; }
+.ppt-cloud--4 { top: 34%; left: 34%; transform: scale(0.6); opacity: 0.8; animation-duration: 8s; }
+.ppt--back .ppt-cloud { animation-name: ppt-cloud-back; }
+@keyframes ppt-cloud-to { from { translate: 35vw 0; } to { translate: -55vw 0; } }
+@keyframes ppt-cloud-back { from { translate: -35vw 0; } to { translate: 55vw 0; } }
+
+/* speed lines */
+.ppt-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    background:
+        linear-gradient(90deg, transparent 0 12%, rgba(255, 255, 255, 0.9) 12% 22%, transparent 22%) 0 22% / 100% 2px no-repeat,
+        linear-gradient(90deg, transparent 0 55%, rgba(255, 255, 255, 0.9) 55% 70%, transparent 70%) 0 47% / 100% 2px no-repeat,
+        linear-gradient(90deg, transparent 0 30%, rgba(255, 255, 255, 0.9) 30% 38%, transparent 38%) 0 66% / 100% 2px no-repeat,
+        linear-gradient(90deg, transparent 0 68%, rgba(255, 255, 255, 0.9) 68% 84%, transparent 84%) 0 86% / 100% 2px no-repeat;
+    animation: ppt-lines 1.3s linear infinite;
+}
+.ppt--back .ppt-lines { animation-direction: reverse; }
+@keyframes ppt-lines { from { translate: 20vw 0; } to { translate: -20vw 0; } }
+
+/* ---------- the flyer: mascot riding a paper plane ---------- */
+.ppt-flyer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 160px;
+    height: 120px;
+    margin: -60px 0 0 -80px; /* transforms move the centre */
+    will-change: transform;
+}
+.ppt--to.ppt--in .ppt-flyer { animation: ppt-fly-in-to 2.4s linear both; }
+.ppt--to.ppt--out .ppt-flyer { animation: ppt-fly-out-to 2.9s linear both; }
+.ppt--back.ppt--in .ppt-flyer { animation: ppt-fly-in-back 2.4s linear both; }
+.ppt--back.ppt--out .ppt-flyer { animation: ppt-fly-out-back 2.9s linear both; }
+
+/* in: from the lower-left corner up a soft S-curve, easing only in the last stretch */
+@keyframes ppt-fly-in-to {
+    0% { transform: translate(-22vw, 92vh) rotate(-22deg) scale(0.7); }
+    22% { transform: translate(2vw, 80vh) rotate(-18deg) scale(0.8); }
+    44% { transform: translate(18vw, 68vh) rotate(-10deg) scale(0.9); }
+    64% { transform: translate(30vw, 58vh) rotate(-14deg) scale(1); }
+    82% { transform: translate(40vw, 50vh) rotate(-10deg) scale(1.08); }
+    93% { transform: translate(45vw, 47vh) rotate(-8deg) scale(1.12); }
+    100% { transform: translate(48vw, 46vh) rotate(-8deg) scale(1.15); }
+}
+/* out: hover in the middle, then climb to the upper-right at an even pace */
+@keyframes ppt-fly-out-to {
+    0% { transform: translate(48vw, 46vh) rotate(-8deg) scale(1.15); }
+    12% { transform: translate(49vw, 45vh) rotate(-6deg) scale(1.15); }
+    24% { transform: translate(51vw, 45.5vh) rotate(-8deg) scale(1.15); }
+    34% { transform: translate(54vw, 44vh) rotate(-12deg) scale(1.13); }
+    52% { transform: translate(66vw, 36vh) rotate(-20deg) scale(1.02); }
+    70% { transform: translate(80vw, 24vh) rotate(-26deg) scale(0.9); }
+    86% { transform: translate(98vw, 8vh) rotate(-30deg) scale(0.75); }
+    100% { transform: translate(122vw, -14vh) rotate(-32deg) scale(0.62); }
+}
+@keyframes ppt-fly-in-back {
+    0% { transform: translate(122vw, 92vh) rotate(22deg) scale(0.7); }
+    22% { transform: translate(98vw, 80vh) rotate(18deg) scale(0.8); }
+    44% { transform: translate(82vw, 68vh) rotate(10deg) scale(0.9); }
+    64% { transform: translate(70vw, 58vh) rotate(14deg) scale(1); }
+    82% { transform: translate(60vw, 50vh) rotate(10deg) scale(1.08); }
+    93% { transform: translate(55vw, 47vh) rotate(8deg) scale(1.12); }
+    100% { transform: translate(52vw, 46vh) rotate(8deg) scale(1.15); }
+}
+@keyframes ppt-fly-out-back {
+    0% { transform: translate(52vw, 46vh) rotate(8deg) scale(1.15); }
+    12% { transform: translate(51vw, 45vh) rotate(6deg) scale(1.15); }
+    24% { transform: translate(49vw, 45.5vh) rotate(8deg) scale(1.15); }
+    34% { transform: translate(46vw, 44vh) rotate(12deg) scale(1.13); }
+    52% { transform: translate(34vw, 36vh) rotate(20deg) scale(1.02); }
+    70% { transform: translate(20vw, 24vh) rotate(26deg) scale(0.9); }
+    86% { transform: translate(2vw, 8vh) rotate(30deg) scale(0.75); }
+    100% { transform: translate(-22vw, -14vh) rotate(32deg) scale(0.62); }
+}
+
+.ppt-rig {
+    position: absolute;
+    inset: 0;
+    animation: ppt-bob 1.2s ease-in-out infinite alternate;
+}
+.ppt--back .ppt-rig { scale: -1 1; }
+@keyframes ppt-bob {
+    from { translate: 0 -3px; rotate: -2deg; }
+    to { translate: 0 4px; rotate: 2deg; }
+}
+
+.ppt-plane__svg {
+    position: absolute;
+    left: 0;
+    top: 30px;
+    width: 160px;
+    height: 90px;
+    overflow: visible;
+    filter: drop-shadow(0 10px 12px rgba(20, 60, 110, 0.3));
+}
+.ppt-pilot {
+    position: absolute;
+    left: 44px;
+    top: -6px;
+    width: 64px;
+    height: auto;
+    transform: rotate(8deg);
+    filter: drop-shadow(0 3px 2px rgba(20, 60, 110, 0.25));
+    animation: ppt-pilot 0.5s ease-in-out infinite alternate;
+}
+@keyframes ppt-pilot { from { rotate: -3deg; } to { rotate: 4deg; } }
+
+/* dotted contrail behind the tail */
+.ppt-trail {
+    position: absolute;
+    right: 150px;
+    top: 66px;
+    width: 46vw;
+    max-width: 320px;
+    height: 6px;
+    border-radius: 6px;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0 14px, transparent 14px 24px);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 100%);
+    animation: ppt-trail 0.45s linear infinite;
+}
+@keyframes ppt-trail { from { background-position: 0 0; } to { background-position: 24px 0; } }
+
+/* destination chip */
+.ppt-label {
+    position: absolute;
+    left: 50%;
+    top: calc(46vh + 86px);
+    max-width: min(300px, 82vw);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1e3a5f;
+    font-weight: 800;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 8px 20px rgba(20, 60, 110, 0.2);
+    transform: translateX(-50%);
+}
+.ppt--in .ppt-label { animation: ppt-label-in 2.4s ease both; }
+.ppt--out .ppt-label { animation: ppt-label-out 0.6s 0.75s ease both; }
+@keyframes ppt-label-in {
+    0%, 70% { opacity: 0; transform: translate(-50%, 12px) scale(0.9); }
+    100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes ppt-label-out { to { opacity: 0; transform: translate(-50%, -8px) scale(0.95); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ppt-sky { animation: none !important; }
+    .ppt--in .ppt-sky { animation: ppt-fade-in 0.3s ease both !important; }
+    .ppt--out .ppt-sky { animation: ppt-fade-out 0.4s ease both !important; }
+    .ppt-flyer, .ppt-cloud, .ppt-lines, .ppt-trail, .ppt-rig, .ppt-pilot { display: none; }
+}
+@keyframes ppt-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ppt-fade-out { from { opacity: 1; } to { opacity: 0; } }
