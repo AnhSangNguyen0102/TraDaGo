@@ -4,7 +4,7 @@
 
 # TraDaGo
 
-**Đi đâu cũng thành chuyến phiêu lưu — du lịch Việt Nam thông minh, vui như chơi game.**
+**Turn every trip into an adventure: smart travel in Vietnam that plays like a game.**
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -15,79 +15,78 @@
 [![Gemini](https://img.shields.io/badge/Google_Gemini-AI-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![Android](https://img.shields.io/badge/Android-APK-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
 
-[Giới thiệu](#-giới-thiệu) ·
-[Tính năng](#-tính-năng-nổi-bật) ·
-[Kiến trúc](#-kiến-trúc--tech-stack) ·
-[Cài đặt](#-cài-đặt--chạy-thử) ·
+[About](#-about) ·
+[Features](#-key-features) ·
+[Architecture](#-architecture--tech-stack) ·
+[Getting started](#-getting-started) ·
 [Roadmap](#-roadmap) ·
-[Đóng góp](#-đóng-góp) ·
-[English](#-english-summary)
+[Contributing](#-contributing)
 
 </div>
 
 ---
 
-## 🌏 Giới thiệu
+## 🌏 About
 
-**TraDaGo** là ứng dụng du lịch thông minh dành cho Việt Nam. Bạn chọn thành phố và sở thích, TraDaGo gợi ý một lộ trình gồm các **điểm tham quan, nơi lưu trú và quán ăn**, rồi biến chuyến đi thành một trò chơi: đến tận nơi để check-in, làm nhiệm vụ, mở rương báu, tích **xu** và đổi lấy voucher của doanh nghiệp địa phương.
+**TraDaGo** is a smart travel app for Vietnam. Pick a city and your interests, and TraDaGo suggests an itinerary of **sights, places to stay and places to eat**. Then it turns the trip into a game: go there in person to check in, complete tasks, open treasure chests, earn **coins** and trade them for vouchers from local businesses.
 
-Ứng dụng chạy trên web và được đóng gói thành app Android bằng Capacitor, với giao diện tự đổi phong cách theo nhóm tuổi, một mascot 3D đồng hành và bản đồ lộ trình 3D dạng diorama.
+The app runs on the web and ships as an Android app via Capacitor, with a UI that adapts its style to your age group, an animated 3D mascot companion, and a 3D diorama-style route map.
 
-**Vì sao TraDaGo?**
+**Why TraDaGo?**
 
-- 🧭 **Bớt mất thời gian lên kế hoạch:** lộ trình được gợi ý theo sở thích, ngân sách và vị trí, không phải tự ghép từng điểm.
-- 🎮 **Đi chơi có động lực:** check-in thật tại điểm đến, nhiệm vụ, bảng xếp hạng, thành tựu.
-- 🏪 **Kết nối du khách với doanh nghiệp địa phương:** doanh nghiệp đăng ký điểm, tổ chức sự kiện, phát voucher; du khách dùng xu để đổi.
-- 👨‍👩‍👧 **Hợp với mọi lứa tuổi:** từ trẻ em đến người cao tuổi đều có giao diện riêng, dễ dùng.
+- 🧭 **Less time planning:** itineraries are suggested from your interests, budget and location, so you don't have to piece stops together yourself.
+- 🎮 **A reason to get out there:** real on-site check-ins, tasks, leaderboards and achievements.
+- 🏪 **Connects travelers with local businesses:** businesses register places, host events and issue vouchers; travelers redeem them with coins.
+- 👨‍👩‍👧 **Built for every age:** from kids to seniors, everyone gets an interface that suits them.
 
-> 📸 **Ảnh chụp màn hình:** repo hiện chưa có ảnh chụp giao diện. Đóng góp ảnh (đặt trong `docs/screenshots/`) rất được hoan nghênh.
+> 📸 **Screenshots:** the repo doesn't include UI screenshots yet. Contributions (placed in `docs/screenshots/`) are very welcome.
 
 ---
 
-## ✨ Tính năng nổi bật
+## ✨ Key features
 
-### 🗺️ Lập lộ trình theo thành phố
-- Nhập thành phố, sở thích (tag), ngân sách; backend chấm điểm địa điểm bằng độ tương đồng tag (Jaccard) và khoảng cách, sắp xếp thành lộ trình nhiều trạm.
-- Danh mục điểm: **Điểm tham quan**, **Nơi lưu trú**, **Quán ăn**.
-- Lưu lịch sử chuyến đi, xem lại chi tiết từng trạm; đánh dấu địa điểm yêu thích.
+### 🗺️ City-based itinerary planning
+- Enter a city, interest tags and a budget; the backend scores places by tag similarity (Jaccard) and distance, then orders them into a multi-stop itinerary.
+- Place categories: **Sights**, **Stays**, **Food**.
+- Trip history with per-stop details; save favorite places.
 
-### 🏙️ Bản đồ lộ trình 3D dạng diorama
-- Thành phố được dựng thủ tục bằng **three.js** thành một "mảnh đất" thu nhỏ, với **3 mẫu địa hình**: đô thị sông/hồ (Hà Nội, Huế, Hội An, TP.HCM…), thành phố biển (Đà Nẵng, Nha Trang, Phú Quốc…) và đồi núi/cao nguyên (Đà Lạt, Sa Pa, Ninh Bình…).
-- **Pin đánh số** cho từng trạm, đường đi nối các trạm, **thẻ địa điểm vuốt ngang** để chuyển trạm.
-- Tối ưu cho điện thoại: gộp mesh còn khoảng 20 draw call, tự hạ chất lượng trên máy yếu và **tự quay về bản đồ 2D (Leaflet)** khi thiết bị không hỗ trợ WebGL.
+### 🏙️ 3D diorama route map
+- The city is procedurally built with **three.js** as a miniature "piece of land", using **3 terrain templates**: river/lake city (Hanoi, Huế, Hội An, Ho Chi Minh City…), coastal city (Đà Nẵng, Nha Trang, Phú Quốc…) and hills/highlands (Đà Lạt, Sa Pa, Ninh Bình…).
+- **Numbered pins** for each stop, a route connecting them, and **horizontally swipeable place cards** to move between stops.
+- Mobile-friendly: meshes are merged down to about 20 draw calls, quality drops automatically on low-end devices, and it **falls back to a 2D map (Leaflet)** when WebGL isn't available.
 
-### 📍 Check-in & nhiệm vụ tại điểm đến
-- Check-in bằng **GPS**: chỉ hợp lệ khi bạn ở trong bán kính quy định của trạm, có chống check-in trùng.
-- Nhiệm vụ tại điểm: trả lời câu hỏi, **quét mã QR**, chụp ảnh được **Google Gemini** kiểm tra.
-- Lớp **"sương mù" (fog of war)** trên bản đồ: nơi nào đã check-in thì sương tan.
+### 📍 On-site check-ins & tasks
+- **GPS** check-in: only valid within each stop's check-in radius, with protection against duplicate check-ins.
+- On-site tasks: answer questions, **scan QR codes**, take photos verified by **Google Gemini**.
+- A **fog of war** layer on the map that clears wherever you've checked in.
 
 ### 🎁 Gamification
-- Nhiệm vụ hằng ngày, chuỗi điểm danh, **thành tựu**, **bảng xếp hạng**.
-- **Nhiệm vụ ẩn & rương báu** ẩn quanh các địa điểm.
-- **Social Quest** thời gian thực: ghép cặp người chơi ở gần qua WebSocket + Redis.
-- Tích **xu** và **đổi voucher** của doanh nghiệp, quản lý voucher đã nhận/đã dùng.
+- Daily quests, check-in streaks, **achievements**, **leaderboards**.
+- **Hidden quests & treasure chests** scattered around places.
+- Real-time **Social Quests**: matches nearby players over WebSocket + Redis.
+- Earn **coins** and **redeem vouchers** from businesses; track claimed and used vouchers.
 
-### 🎨 Giao diện theo nhóm tuổi & mascot 3D
-- 5 chủ đề chọn trong phần Cài đặt: **Hoạt hình dễ thương** (6–12), **Hiện đại & Pop** (13–17), **Rừng xanh phiêu lưu** (mọi lứa tuổi, mặc định), **Lịch sử & Thiên nhiên** (18–54), **Dễ nhìn** (55+: chữ lớn, tương phản cao, tắt hiệu ứng chuyển động).
-- **Mascot 3D động** dựng bằng three.js, xuất hiện cả trong diorama.
+### 🎨 Age-group themes & 3D mascot
+- 5 themes selectable in Settings: **Cute Cartoon** (6–12), **Modern & Pop** (13–17), **Jungle Adventure** (all ages, default), **History & Nature** (18–54), **Easy Read** (55+: large text, high contrast, no motion effects).
+- An **animated 3D mascot** built with three.js, which also appears in the diorama.
 
-### 👥 Cộng đồng & hỗ trợ
-- Bảng tin cộng đồng (bài viết, bình luận, lượt thích), tìm bạn đồng hành, trò chuyện.
-- **Chatbot hỗ trợ** và gửi phiếu hỗ trợ.
-- Đăng nhập bằng **Google** hoặc email (OTP), xác thực JWT.
+### 👥 Community & support
+- Community feed (posts, comments, likes), find travel companions, chat.
+- **Support chatbot** and support tickets.
+- Sign in with **Google** or email (OTP), JWT authentication.
 
-### 🏢 Dành cho doanh nghiệp & quản trị viên
-- **Doanh nghiệp:** đăng ký địa điểm, tạo sự kiện, phát hành và theo dõi voucher.
-- **Quản trị viên:** duyệt địa điểm, xác minh doanh nghiệp, kiểm duyệt nội dung cộng đồng.
+### 🏢 For businesses & administrators
+- **Businesses:** register places, create events, issue and track vouchers.
+- **Administrators:** approve places, verify businesses, moderate community content.
 
 ---
 
-## 🏗️ Kiến trúc & Tech stack
+## 🏗️ Architecture & tech stack
 
 ```mermaid
 flowchart LR
     subgraph Client["📱 Client — React 19 + Capacitor"]
-        UI["Màn hình & chủ đề theo tuổi"]
+        UI["Screens & age-group themes"]
         Map2D["Leaflet (2D)"]
         Map3D["three.js diorama + mascot"]
         Native["Capacitor: GPS, Camera,<br/>QR, Notifications"]
@@ -95,45 +94,45 @@ flowchart LR
 
     subgraph API["⚙️ Backend — FastAPI"]
         Routers["Routers: auth, planning, trips,<br/>tasks, vouchers, community, admin…"]
-        Core["Core: thuật toán lộ trình,<br/>GPS, bảo mật, rate limit"]
-        Services["Services: AI verification,<br/>email, ảnh địa điểm"]
+        Core["Core: itinerary algorithms,<br/>GPS, security, rate limiting"]
+        Services["Services: AI verification,<br/>email, place images"]
     end
 
     DB[("Supabase<br/>PostgreSQL + Storage")]
     Redis[("Redis<br/>Pub/Sub")]
     Gemini["Google Gemini"]
     Google["Google OAuth"]
-    OSRM["OSRM (tùy chọn)"]
+    OSRM["OSRM (optional)"]
 
     Client -- "REST / WebSocket" --> API
-    Client -. "Đăng nhập" .-> Google
+    Client -. "Sign-in" .-> Google
     API --> DB
     API --> Redis
     Services --> Gemini
     Core -.-> OSRM
 ```
 
-| Tầng | Công nghệ |
-|------|-----------|
+| Layer | Technologies |
+|-------|--------------|
 | **Frontend** | React 19 (Create React App), Leaflet, three.js, Axios, Lucide React, `@react-oauth/google`, Supabase JS |
 | **Mobile** | Capacitor 8 (Android): Geolocation, Camera, Barcode Scanner, Local Notifications, Preferences |
 | **Backend** | FastAPI, Uvicorn, SQLModel / SQLAlchemy 2, Pydantic v2, python-jose / PyJWT |
-| **Dữ liệu** | Supabase (PostgreSQL + Storage), Redis (Social Quest, khóa phân tán) |
-| **AI** | Google Gemini (kiểm tra ảnh check-in, xoay vòng nhiều API key) |
-| **Kiểm thử** | pytest (backend), Jest + Testing Library (frontend) |
-| **Đóng gói** | Dockerfile cho backend, Android Studio cho APK |
+| **Data** | Supabase (PostgreSQL + Storage), Redis (Social Quests, distributed locks) |
+| **AI** | Google Gemini (check-in photo verification, rotating across multiple API keys) |
+| **Testing** | pytest (backend), Jest + Testing Library (frontend) |
+| **Packaging** | Dockerfile for the backend, Android Studio for the APK |
 
 ---
 
-## 🚀 Cài đặt & chạy thử
+## 🚀 Getting started
 
-### Yêu cầu
+### Prerequisites
 
-- **Python** 3.10 trở lên (Dockerfile dùng 3.11)
-- **Node.js** 18 trở lên và npm
-- Một cơ sở dữ liệu **PostgreSQL** (khuyến nghị Supabase)
-- **Redis** (chỉ cần cho Social Quest)
-- **Android Studio** (chỉ khi build APK)
+- **Python** 3.10+ (the Dockerfile uses 3.11)
+- **Node.js** 18+ and npm
+- A **PostgreSQL** database (Supabase recommended)
+- **Redis** (only needed for Social Quests)
+- **Android Studio** (only for building the APK)
 
 ```bash
 git clone https://github.com/AnhSangNguyen0102/TraDaGo.git
@@ -153,38 +152,38 @@ source venv/bin/activate
 
 pip install -r requirements.txt
 
-cp .env.example .env   # rồi điền giá trị thật vào .env
+cp .env.example .env   # then fill in real values
 uvicorn main:app --reload --port 8000
 ```
 
-Sau khi chạy, tài liệu API tương tác có tại `http://localhost:8000/docs` (Swagger) và `http://localhost:8000/redoc`.
+Once running, interactive API docs are available at `http://localhost:8000/docs` (Swagger) and `http://localhost:8000/redoc`.
 
-**Biến môi trường chính** (đầy đủ trong [`Source/Backend/.env.example`](Source/Backend/.env.example)):
+**Main environment variables** (full list in [`Source/Backend/.env.example`](Source/Backend/.env.example)):
 
-| Nhóm | Biến | Ghi chú |
-|------|------|---------|
-| Cơ sở dữ liệu | `DATABASE_URL`, `DB_ECHO` | Chuỗi kết nối PostgreSQL |
-| Môi trường | `ENVIRONMENT`, `REQUIRE_HTTPS`, `RATE_LIMIT_*` | Bật/tắt rate limit và HTTPS |
-| Bảo mật | `SECRET_KEY`, `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES` | `SECRET_KEY` cần đủ dài, không dùng giá trị mặc định khi lên production |
-| Supabase | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Service role key **chỉ** dùng cho script seed, không bao giờ đưa vào frontend |
-| Google | `GOOGLE_CLIENT_ID` | Thiếu biến này, endpoint đăng nhập Google trả về 503 |
-| CORS | `CORS_ORIGINS`, `TRUSTED_HOSTS` | Thêm origin của frontend vào đây |
-| AI | `GEMINI_API_KEY`, `GEMINI_API_KEY_1..6` | Các key phụ để xoay vòng khi hết quota |
-| Realtime | `REDIS_URL` | Cho Social Quest |
-| Email OTP | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Tùy chọn |
-| Lộ trình | `AVG_CITY_SPEED_KMH`, `OSRM_BASE_URL` | Ước lượng thời gian di chuyển |
-| Seed dữ liệu | `SEED_USER_AGENT` | User-Agent khi gọi Nominatim/Wikimedia |
+| Group | Variables | Notes |
+|-------|-----------|-------|
+| Database | `DATABASE_URL`, `DB_ECHO` | PostgreSQL connection string |
+| Environment | `ENVIRONMENT`, `REQUIRE_HTTPS`, `RATE_LIMIT_*` | Toggle rate limiting and HTTPS |
+| Security | `SECRET_KEY`, `ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES` | `SECRET_KEY` must be long enough; never use the default in production |
+| Supabase | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | The service role key is **only** for seed scripts; never put it in the frontend |
+| Google | `GOOGLE_CLIENT_ID` | Without it, the Google sign-in endpoint returns 503 |
+| CORS | `CORS_ORIGINS`, `TRUSTED_HOSTS` | Add the frontend origin here |
+| AI | `GEMINI_API_KEY`, `GEMINI_API_KEY_1..6` | Extra keys are rotated when a quota runs out |
+| Realtime | `REDIS_URL` | For Social Quests |
+| Email OTP | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Optional |
+| Routing | `AVG_CITY_SPEED_KMH`, `OSRM_BASE_URL` | Travel time estimates |
+| Data seeding | `SEED_USER_AGENT` | User-Agent for Nominatim/Wikimedia requests |
 
-> 🗄️ **Cơ sở dữ liệu:** các script SQL cho Supabase nằm trong [`Source/Backend/supabase/`](Source/Backend/supabase/), dữ liệu mẫu và script seed trong [`Source/Backend/database_seeding/`](Source/Backend/database_seeding/) (xem README của từng thư mục).
+> 🗄️ **Database:** SQL scripts for Supabase live in [`Source/Backend/supabase/`](Source/Backend/supabase/); sample data and seed scripts are in [`Source/Backend/database_seeding/`](Source/Backend/database_seeding/) (see each folder's README).
 
-**Chạy test backend:**
+**Run backend tests:**
 
 ```bash
 cd Source/Backend
 pytest
 ```
 
-**Hoặc chạy bằng Docker:**
+**Or run with Docker:**
 
 ```bash
 cd Source/Backend
@@ -197,33 +196,33 @@ docker run --env-file .env -p 8000:8000 tradago-backend
 ```bash
 cd Source/Frontend
 npm install
-cp .env.example .env   # rồi điền giá trị
+cp .env.example .env   # then fill in values
 npm start
 ```
 
-Ứng dụng web chạy tại `http://localhost:3000`.
+The web app runs at `http://localhost:3000`.
 
-| Biến | Ghi chú |
-|------|---------|
-| `REACT_APP_API_URL` | URL backend, ví dụ `http://localhost:8000`. Khi thử trên điện thoại thật, dùng IP LAN của máy chạy backend |
-| `REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY` | Supabase (chỉ dùng anon key công khai) |
-| `REACT_APP_GOOGLE_CLIENT_ID` | OAuth Client ID (Web) cho đăng nhập Google |
-| `REACT_APP_AUTH_REDIRECT_URL` | URL chuyển hướng sau khi đăng nhập |
+| Variable | Notes |
+|----------|-------|
+| `REACT_APP_API_URL` | Backend URL, e.g. `http://localhost:8000`. When testing on a real phone, use the LAN IP of the machine running the backend |
+| `REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY` | Supabase (public anon key only) |
+| `REACT_APP_GOOGLE_CLIENT_ID` | OAuth Client ID (Web) for Google sign-in |
+| `REACT_APP_AUTH_REDIRECT_URL` | Redirect URL after sign-in |
 
-Chạy test frontend: `npm test`.
+Run frontend tests: `npm test`.
 
-### 3. Build bản production & APK Android
+### 3. Production build & Android APK
 
 ```bash
 cd Source/Frontend
-CI=false npx react-scripts build   # xem "Lỗi đã biết" bên dưới
+CI=false npx react-scripts build   # see "Known issues" below
 npx cap sync android
-npx cap open android               # build/ký APK trong Android Studio
+npx cap open android               # build/sign the APK in Android Studio
 ```
 
-### ⚠️ Lỗi đã biết
+### ⚠️ Known issues
 
-- **`npm run build` không chạy được trong cmd của Windows.** Script `build` được khai báo là `CI=false react-scripts build`, cú pháp gán biến môi trường kiểu Unix mà `cmd.exe` không hiểu. Cách khắc phục: chạy trong **bash** (Git Bash, WSL, macOS/Linux):
+- **`npm run build` doesn't work in Windows `cmd`.** The `build` script is defined as `CI=false react-scripts build`, a Unix-style environment variable assignment that `cmd.exe` doesn't understand. Workaround: run it from **bash** (Git Bash, WSL, macOS/Linux):
 
   ```bash
   CI=false npx react-scripts build
@@ -231,88 +230,78 @@ npx cap open android               # build/ký APK trong Android Studio
 
 ---
 
-## 📁 Cấu trúc thư mục
+## 📁 Project structure
 
 ```
 TraDaGo/
-├── docs/                         # Tài liệu hệ thống (kiến trúc, API, CSDL, UI, triển khai)
+├── docs/                         # System docs (architecture, API, database, UI, deployment)
 ├── Source/
 │   ├── Backend/                  # FastAPI
-│   │   ├── main.py               # Điểm vào ứng dụng, đăng ký router & middleware
+│   │   ├── main.py               # App entry point, registers routers & middleware
 │   │   ├── api/                  # planning, trips, locations, leaderboard, achievements…
-│   │   ├── routers/              # auth, enterprise, voucher, community, admin, social/hidden quest…
-│   │   ├── core/                 # Cấu hình, bảo mật, thuật toán lộ trình, GPS, Redis lock
-│   │   ├── crud/                 # Lớp truy vấn CSDL
-│   │   ├── services/             # Gemini AI, email, ảnh địa điểm, chatbot hỗ trợ
+│   │   ├── routers/              # auth, enterprise, voucher, community, admin, social/hidden quests…
+│   │   ├── core/                 # Config, security, itinerary algorithms, GPS, Redis locks
+│   │   ├── crud/                 # Database query layer
+│   │   ├── services/             # Gemini AI, email, place images, support chatbot
 │   │   ├── models.py / schemas.py
-│   │   ├── migrations/           # Migration SQL
-│   │   ├── supabase/             # Script dựng schema & storage trên Supabase
-│   │   ├── database_seeding/     # Dữ liệu mẫu & script seed
-│   │   ├── tests/                # Bộ test pytest
+│   │   ├── migrations/           # SQL migrations
+│   │   ├── supabase/             # Schema & storage setup scripts for Supabase
+│   │   ├── database_seeding/     # Sample data & seed scripts
+│   │   ├── tests/                # pytest suite
 │   │   ├── Dockerfile
 │   │   └── .env.example
 │   └── Frontend/                 # React + Capacitor
 │       ├── src/
-│       │   ├── screens/          # Màn hình: Home, Trip, Auth, hồ sơ, quản trị…
+│       │   ├── screens/          # Screens: Home, Trip, Auth, profile, admin…
 │       │   ├── components/       # CityDiorama, Mascot, Map, FogOfWar, Voucher, SocialQuest…
-│       │   ├── theme/            # Chủ đề giao diện theo nhóm tuổi
-│       │   ├── services/         # Client gọi API (Axios)
-│       │   ├── platform/         # Lớp trừu tượng web/native (GPS, camera, storage)
-│       │   └── navigation/       # Điều hướng
-│       ├── android/              # Dự án Android (Capacitor)
+│       │   ├── theme/            # Age-group UI themes
+│       │   ├── services/         # API clients (Axios)
+│       │   ├── platform/         # Web/native abstraction (GPS, camera, storage)
+│       │   └── navigation/       # Navigation
+│       ├── android/              # Android project (Capacitor)
 │       ├── public/
 │       ├── capacitor.config.ts
 │       └── package.json
 └── README.md
 ```
 
-Tài liệu chi tiết hơn: [`docs/README.md`](docs/README.md) · [`Source/README.md`](Source/README.md) · [`Source/Frontend/README.md`](Source/Frontend/README.md)
+More detailed docs: [`docs/README.md`](docs/README.md) · [`Source/README.md`](Source/README.md) · [`Source/Frontend/README.md`](Source/Frontend/README.md)
 
 ---
 
 ## 🛣️ Roadmap
 
-- [x] Lập lộ trình theo thành phố và sở thích
-- [x] Check-in GPS, nhiệm vụ Q&A / QR / ảnh AI
-- [x] Xu, voucher, thành tựu, bảng xếp hạng, rương báu
-- [x] Đăng nhập Google
-- [x] Giao diện theo nhóm tuổi + mascot 3D
-- [x] Bản đồ lộ trình 3D dạng diorama (3 mẫu địa hình)
-- [ ] Ảnh chụp màn hình & video demo trong README
-- [ ] Thêm cấu hình riêng (landmark, hồ, bờ biển) cho nhiều thành phố hơn trong diorama
-- [ ] Sửa script `build` để chạy được trên mọi hệ điều hành
-- [ ] CI tự động chạy test backend & frontend
-- [ ] Bản iOS (Capacitor)
-- [ ] Hỗ trợ đa ngôn ngữ (Tiếng Anh)
+- [x] Itinerary planning by city and interests
+- [x] GPS check-ins, Q&A / QR / AI photo tasks
+- [x] Coins, vouchers, achievements, leaderboards, treasure chests
+- [x] Google sign-in
+- [x] Age-group themes + 3D mascot
+- [x] 3D diorama route map (3 terrain templates)
+- [ ] Screenshots & demo video in the README
+- [ ] Per-city overrides (landmarks, lakes, coastlines) for more cities in the diorama
+- [ ] Fix the `build` script so it works on every OS
+- [ ] CI that runs backend & frontend tests automatically
+- [ ] iOS build (Capacitor)
+- [ ] Multi-language support (English UI)
 
 ---
 
-## 🤝 Đóng góp
+## 🤝 Contributing
 
-Mọi đóng góp đều được chào đón: báo lỗi, đề xuất tính năng, cải thiện tài liệu hay gửi pull request.
+All contributions are welcome: bug reports, feature ideas, documentation improvements or pull requests.
 
-1. Fork repo và tạo nhánh mới: `git checkout -b feat/ten-tinh-nang`
-2. Viết code kèm test (backend: `pytest`, frontend: `npm test`).
-3. Commit theo chuẩn [Conventional Commits](https://www.conventionalcommits.org/), ví dụ `feat(frontend): ...`, `fix(backend): ...`.
-4. Mở pull request vào nhánh `main` và mô tả rõ thay đổi.
+1. Fork the repo and create a new branch: `git checkout -b feat/your-feature`
+2. Write code with tests (backend: `pytest`, frontend: `npm test`).
+3. Use [Conventional Commits](https://www.conventionalcommits.org/), e.g. `feat(frontend): ...`, `fix(backend): ...`.
+4. Open a pull request against `main` with a clear description of the change.
 
-**Lưu ý:** không commit file `.env`, API key, mật khẩu hay bất kỳ secret nào. Chỉ cập nhật `.env.example` với giá trị giả.
-
----
-
-## 📄 Giấy phép
-
-Repo hiện chưa có file `LICENSE`. Nếu muốn dùng lại mã nguồn, vui lòng liên hệ tác giả qua GitHub.
+**Note:** never commit `.env` files, API keys, passwords or any other secrets. Only update `.env.example`, with placeholder values.
 
 ---
 
-## 🇬🇧 English summary
+## 📄 License
 
-**TraDaGo** is a smart, gamified travel app for Vietnam. Pick a city and your interests, and TraDaGo builds an itinerary of sights, stays and places to eat. Then the trip plays like a game: GPS check-ins at each stop, Q&A, QR and AI-verified photo tasks, hidden treasure, leaderboards, and coins you can trade for vouchers from local businesses. It ships as a web app and an Android app (Capacitor), with five age-group UI themes, an animated 3D mascot and a three.js **3D city diorama** route map with three terrain templates (river city, coastal, highland).
-
-**Stack:** React 19 · three.js · Leaflet · Capacitor 8 · FastAPI · SQLModel · Supabase/PostgreSQL · Redis · Google Gemini.
-
-**Quick start:** backend: `cd Source/Backend && pip install -r requirements.txt && cp .env.example .env && uvicorn main:app --reload`; frontend: `cd Source/Frontend && npm install && npm start`. Note: `npm run build` fails in Windows `cmd`; run `CI=false npx react-scripts build` from bash instead.
+This repo doesn't have a `LICENSE` file yet. If you'd like to reuse the code, please contact the author on GitHub.
 
 <div align="center">
 
