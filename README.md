@@ -1,7 +1,4 @@
 <div align="center">
-
-<img src="Source/Frontend/assets/logo.png" alt="TraDaGo logo" width="120" />
-
 # TraDaGo
 
 **Turn every trip into an adventure: smart travel in Vietnam that plays like a game.**

@@ -8,7 +8,7 @@ fastapi>=0.111.0
 uvicorn[standard]>=0.29.0
 
 # ORM & Database
-sqlmodel>=0.0.18
+sqlmodel>=0.0.18,<0.0.45  # 0.0.45+ rejects naive datetimes (app uses datetime.utcnow)
 sqlalchemy>=2.0.0
 psycopg2-binary>=2.9.9
 
