@@ -2,7 +2,7 @@
 
 This directory contains Python scripts (`seed_data`) used to initialize and simulate seed data for the project's database (Supabase / PostgreSQL).
 
-Seeding mock data provides frontend, backend, and AI team members with standardized data to develop and test features such as Location Recommendations, Itinerary Planning, and Tracking without manual application data entry.
+Seeding mock data provides developers with standardized data to develop and test features such as Location Recommendations, Itinerary Planning, and Tracking without manual application data entry.
 
 ---
 
