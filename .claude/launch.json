@@ -8,6 +8,12 @@
       "port": 8000
     },
     {
+      "name": "backend-lan",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d Source\\Backend && venv\\Scripts\\python.exe -m uvicorn main:app --reload --host 0.0.0.0 --port 8000"],
+      "port": 8000
+    },
+    {
       "name": "frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "Source/Frontend", "start"],

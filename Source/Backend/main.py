@@ -40,7 +40,12 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 class EnforceHTTPSMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
-        if settings.ENVIRONMENT.lower() == "production" and settings.REQUIRE_HTTPS:
+        # Platform health checks call /health over plain HTTP inside the network
+        if (
+            settings.ENVIRONMENT.lower() == "production"
+            and settings.REQUIRE_HTTPS
+            and request.url.path != "/health"
+        ):
             forwarded_proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip()
             is_https = request.url.scheme == "https" or forwarded_proto == "https"
             if not is_https:

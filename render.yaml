@@ -1,0 +1,36 @@
+# Render Blueprint for the backend.
+services:
+  - type: web
+    name: tradago-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Source/Backend/Dockerfile
+    dockerContext: ./Source/Backend
+    buildFilter:
+      paths:
+        - Source/Backend/**
+    healthCheckPath: /health
+    numInstances: 1 # OTP codes and Social Quest state live in memory
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: REQUIRE_HTTPS
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      # sync: false = Render asks for the value; never commit it here
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_FROM_EMAIL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

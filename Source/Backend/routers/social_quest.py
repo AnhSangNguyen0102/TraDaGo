@@ -1,13 +1,17 @@
+import asyncio
 import json
 import uuid
 from typing import Dict, Any
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.concurrency import run_in_threadpool
+from fastapi.security import HTTPAuthorizationCredentials
 from datetime import datetime, timedelta
 import logging
 
 logger = logging.getLogger(__name__)
 
 from core.redis_locks import acquire_match_lock, release_match_lock
+from core.security import verify_token
 from core.spatial_logic import calculate_haversine_distance, calculate_midpoint
 
 from sqlmodel import Session, select
@@ -20,8 +24,7 @@ class ConnectionManager:
     def __init__(self):
         self.active_connections: Dict[str, WebSocket] = {}
 
-    async def connect(self, websocket: WebSocket, user_id: str):
-        await websocket.accept()
+    def register(self, websocket: WebSocket, user_id: str):
         self.active_connections[user_id] = websocket
 
     def disconnect(self, user_id: str):
@@ -126,10 +129,40 @@ async def cancel_quest_instance(instance_id: str, reason: str = "Nhiệm vụ b�
     del active_instances[instance_id]
 
 
+AUTH_TIMEOUT_SECONDS = 10
+
+
+async def authenticate_websocket(websocket: WebSocket, user_id: str) -> bool:
+    """
+    Tin nhắn đầu tiên phải là {"action": "auth", "token": "<JWT>"} của đúng user_id.
+    Không đặt token trên URL vì URL bị ghi vào access log.
+    """
+    try:
+        raw = await asyncio.wait_for(websocket.receive_text(), timeout=AUTH_TIMEOUT_SECONDS)
+        message = json.loads(raw)
+        if not isinstance(message, dict) or message.get("action") != "auth":
+            return False
+        credentials = HTTPAuthorizationCredentials(scheme="Bearer", credentials=str(message.get("token") or ""))
+        payload = await run_in_threadpool(verify_token, credentials)
+        return str(payload.get("sub")) == user_id
+    except (asyncio.TimeoutError, json.JSONDecodeError, HTTPException):
+        return False
+
+
 @router.websocket("/ws/social_quest/{user_id}")
 async def social_quest_websocket(websocket: WebSocket, user_id: str):
-    await manager.connect(websocket, user_id)
+    await websocket.accept()
+    try:
+        authenticated = await authenticate_websocket(websocket, user_id)
+    except WebSocketDisconnect:
+        return
+    if not authenticated:
+        await websocket.close(code=1008, reason="Unauthorized")
+        return
+
+    manager.register(websocket, user_id)
     player_states[user_id] = PlayerState.IDLE
+    await manager.send_personal_message({"event": "auth_ok"}, user_id)
     
     try:
         while True:

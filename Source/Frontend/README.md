@@ -6,11 +6,11 @@ Frontend client application for the **Smart Tourism Vietnam** platform, built wi
 
 ## ✨ Features
 
-- **Interactive Maps & Navigation:** Leaflet-based interactive maps displaying locations, points of interest, and itinerary stops with live routing.
+- **Interactive Maps & Navigation:** Leaflet-based interactive maps displaying locations, points of interest, and itinerary stops, plus three.js 3D maps for the trip route and the streets around each place.
 - **AI-Powered Check-in:** Camera integration for capturing on-site check-in photos verified by Google Gemini AI.
 - **Gamification & Quests:** Daily Quests, Daily Check-in streaks, Hidden Treasure Chest discovery, Leaderboards, and Achievements.
-- **Real-Time Social Quests & Chat:** Multiplayer co-op quests and live chat powered by WebSocket and Redis Pub/Sub.
-- **Automated Itinerary Planning:** Interactive step-by-step trip planner with budget and tag customization.
+- **Social Quests & Chat:** Real-time two-player quests over WebSocket, and 1-1 chat over the REST API.
+- **Itinerary Planning:** Interactive step-by-step trip planner with budget and tag customization.
 - **Enterprise Portal:** Business location registration, event creation, and voucher campaign management.
 - **Admin Moderation:** Management dashboard for verifying enterprise profiles and moderating community posts.
 
@@ -21,8 +21,8 @@ Frontend client application for the **Smart Tourism Vietnam** platform, built wi
 | Category | Technology |
 |----------|------------|
 | UI Framework | **React 19** |
-| Mobile Runtime | **Capacitor 6+** (Android target) |
-| Mapping Engine | **Leaflet** / **React-Leaflet** |
+| Mobile Runtime | **Capacitor 8** (Android target) |
+| Maps & 3D | **Leaflet**, **three.js** |
 | Auth & Backend Services | **Supabase JS Client**, **Axios** |
 | UI Icons & Styling | **Lucide React**, Modern CSS |
 | Build Tooling | **Create React App** / **Webpack** |

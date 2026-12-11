@@ -36,7 +36,7 @@ const SplashScreen = ({ onFinish }) => {
         <div 
             className="splash-container"
             style={{
-                background: `url('${process.env.PUBLIC_URL || ''}/assets/splash_bg.png') center/cover no-repeat`,
+                background: `url('${process.env.PUBLIC_URL || ''}/assets/splash_bg.webp') center/cover no-repeat`,
                 backgroundColor: '#1a5683'
             }}
         >

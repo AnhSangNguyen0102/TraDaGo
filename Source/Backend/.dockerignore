@@ -37,4 +37,5 @@ dummy_data/
 database_seeding/
 *.txt
 !requirements.txt
+!requirements-lock.txt
 *.md

@@ -5,6 +5,7 @@ from __future__ import annotations
 from html import unescape
 from html.parser import HTMLParser
 import logging
+import os
 import unicodedata
 from typing import Any, Iterable
 
@@ -12,9 +13,10 @@ import httpx
 
 
 WIKIMEDIA_COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+# Wikimedia asks for a User-Agent with contact info: set SEED_USER_AGENT in .env.
 WIKIMEDIA_USER_AGENT = (
-    "SmartTourismSystem/1.0 "
-    "(https://github.com/phantiendung-fr/SmartTourismSystem; location image fallback)"
+    os.getenv("SEED_USER_AGENT", "").strip()
+    or "TraDaGo/1.0 (location image fallback)"
 )
 SUPPORTED_IMAGE_MIME_TYPES = {"image/jpeg", "image/png", "image/webp"}
 ELIGIBLE_LOCATION_CATEGORY_TERMS = {

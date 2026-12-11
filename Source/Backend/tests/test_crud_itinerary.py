@@ -188,10 +188,10 @@ def test_auto_cancel_expired_trips(db_session: Session, itinerary_setup):
     assert cancelled[0].itinerary_id == itinerary.itinerary_id
     assert cancelled[0].status == ItineraryStatus.CANCELLED
 
-    # Check points refunding logic
+    # Auto-cancelling must not touch EXP or coins
     db_session.refresh(profile)
-    assert profile.points_balance == 150 # 50 (original) + 100 (total_points refunded)
-    assert profile.total_points == 0
+    assert profile.points_balance == 50
+    assert profile.total_points == 100
 
 def test_create_itinerary_routes(db_session: Session, itinerary_setup):
     session_id = itinerary_setup["session_id"]

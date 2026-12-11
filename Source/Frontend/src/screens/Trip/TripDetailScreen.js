@@ -916,7 +916,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                     <button className="photo-reset" onClick={() => { setPhotoUploaded(false); setPhotoUrl(''); }} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><X size={12} /> Xóa</button>
                                                 </div>
                                             ) : (
-                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.png'); setPhotoUploaded(true); }}>
+                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
                                                     <Camera size={32} style={{ color: '#a4b0be' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>
@@ -1008,7 +1008,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                     <button className="photo-reset" onClick={() => { setPhotoUploaded(false); setPhotoUrl(''); }} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><X size={12} /> Xóa</button>
                                                 </div>
                                             ) : (
-                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.png'); setPhotoUploaded(true); }}>
+                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
                                                     <Camera size={32} style={{ color: '#a4b0be' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>
@@ -1098,7 +1098,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                     <button className="photo-reset" onClick={() => { setPhotoUploaded(false); setPhotoUrl(''); }} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><X size={12} /> Xóa</button>
                                                 </div>
                                             ) : (
-                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.png'); setPhotoUploaded(true); }}>
+                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
                                                     <Camera size={32} style={{ color: '#a4b0be' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>
@@ -1188,7 +1188,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                     <button className="photo-reset" onClick={() => { setPhotoUploaded(false); setPhotoUrl(''); }} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><X size={12} /> Xóa</button>
                                                 </div>
                                             ) : (
-                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.png'); setPhotoUploaded(true); }}>
+                                                <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
                                                     <Camera size={32} style={{ color: '#a4b0be' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>

@@ -3,6 +3,10 @@ import json
 from datetime import datetime, timedelta
 from fastapi.testclient import TestClient
 from unittest.mock import patch
+from contextlib import contextmanager
+from starlette.websockets import WebSocketDisconnect
+
+from core.security import create_access_token
 
 from routers.social_quest import (
     player_states, player_locations, player_cooldowns,
@@ -33,9 +37,32 @@ def mock_match_locks():
          patch("routers.social_quest.release_match_lock", return_value=None):
         yield
 
+@contextmanager
+def connect(client: TestClient, user_id: str):
+    """Open the socket and complete the auth handshake."""
+    with client.websocket_connect(f"/ws/social_quest/{user_id}") as websocket:
+        websocket.send_json({"action": "auth", "token": create_access_token(data={"sub": user_id, "role": "USER"})})
+        assert websocket.receive_json()["event"] == "auth_ok"
+        yield websocket
+
+
+@pytest.mark.parametrize("first_message", [
+    {"action": "update_location", "payload": {"lat": 10.0, "lng": 100.0}},
+    {"action": "auth", "token": "not-a-jwt"},
+    {"action": "auth", "token": create_access_token(data={"sub": "someone-else", "role": "USER"})},
+])
+def test_websocket_rejects_unauthenticated(client: TestClient, first_message):
+    with client.websocket_connect("/ws/social_quest/userA") as websocket:
+        websocket.send_json(first_message)
+        with pytest.raises(WebSocketDisconnect) as exc:
+            websocket.receive_json()
+    assert exc.value.code == 1008
+    assert "userA" not in manager.active_connections
+
+
 def test_websocket_connect_and_disconnect(client: TestClient):
     user_id = "userA"
-    with client.websocket_connect(f"/ws/social_quest/{user_id}") as websocket:
+    with connect(client, user_id) as websocket:
         assert user_id in player_states
         assert player_states[user_id] == "IDLE"
         assert user_id in manager.active_connections
@@ -49,9 +76,9 @@ def test_location_update_and_matching_flow(client: TestClient):
     user_b = "userB"
 
     # Connect User A
-    with client.websocket_connect(f"/ws/social_quest/{user_a}") as ws_a:
+    with connect(client, user_a) as ws_a:
         # Connect User B
-        with client.websocket_connect(f"/ws/social_quest/{user_b}") as ws_b:
+        with connect(client, user_b) as ws_b:
             # User A updates location
             ws_a.send_json({
                 "action": "update_location",
@@ -110,8 +137,8 @@ def test_matching_rejection_flow(client: TestClient):
     user_a = "userA"
     user_b = "userB"
 
-    with client.websocket_connect(f"/ws/social_quest/{user_a}") as ws_a:
-        with client.websocket_connect(f"/ws/social_quest/{user_b}") as ws_b:
+    with connect(client, user_a) as ws_a:
+        with connect(client, user_b) as ws_b:
             ws_a.send_json({
                 "action": "update_location",
                 "payload": {"lat": 10.0, "lng": 100.0}

@@ -58,7 +58,7 @@ const QRCameraScanner = ({ onScanSuccess, onScannerError }) => {
     onScannerErrorRef.current('');
 
     if (!window.isSecureContext) {
-      onScannerErrorRef.current('Camera chỉ hoạt động trên HTTPS. Vui lòng mở bằng https://smart-tourism-vietnam.vercel.app.');
+      onScannerErrorRef.current(`Camera chỉ hoạt động trên HTTPS. Vui lòng mở bằng https://${window.location.host}.`);
       return;
     }
 
@@ -566,12 +566,12 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
         <div className="task-target-card">
           <div className="target-img-container">
             <img
-              src={task.reference_image_url || '/assets/island/map-dao.png'}
+              src={task.reference_image_url || '/assets/island/map-dao.webp'}
               alt={task.title}
               className="target-img"
               onError={(event) => {
                 event.currentTarget.onerror = null;
-                event.currentTarget.src = '/assets/island/map-dao.png';
+                event.currentTarget.src = '/assets/island/map-dao.webp';
               }}
             />
             <div className="reward-overlay" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>

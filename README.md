@@ -43,7 +43,7 @@ The app runs on the web and ships as an Android app via Capacitor, with a UI tha
 ## ✨ Key features
 
 ### 🗺️ City-based itinerary planning
-- Enter a city, interest tags and a budget; the backend scores places by tag similarity (Jaccard) and distance, then orders them into a multi-stop itinerary.
+- Enter a city, interest tags and a budget; the backend filters out places over budget and ranks the rest by tag similarity (Jaccard). You pick the stops and their order, and the app splits them across days and allocates the budget.
 - Place categories: **Sights**, **Stays**, **Food**.
 - Trip history with per-stop details; save favorite places.
 
@@ -55,12 +55,11 @@ The app runs on the web and ships as an Android app via Capacitor, with a UI tha
 ### 📍 On-site check-ins & tasks
 - **GPS** check-in: only valid within each stop's check-in radius, with protection against duplicate check-ins.
 - On-site tasks: answer questions, **scan QR codes**, take photos verified by **Google Gemini**.
-- A **fog of war** layer on the map that clears wherever you've checked in.
 
 ### 🎁 Gamification
 - Daily quests, check-in streaks, **achievements**, **leaderboards**.
 - **Hidden quests & treasure chests** scattered around places.
-- Real-time **Social Quests**: matches nearby players over WebSocket + Redis.
+- Real-time **Social Quests**: matches nearby players over WebSocket, with Redis locks to prevent double matching.
 - Earn **coins** and **redeem vouchers** from businesses; track claimed and used vouchers.
 
 ### 🎨 Age-group themes & 3D mascot
@@ -96,17 +95,15 @@ flowchart LR
     end
 
     DB[("Supabase<br/>PostgreSQL + Storage")]
-    Redis[("Redis<br/>Pub/Sub")]
+    Redis[("Redis<br/>distributed locks")]
     Gemini["Google Gemini"]
     Google["Google OAuth"]
-    OSRM["OSRM (optional)"]
 
     Client -- "REST / WebSocket" --> API
     Client -. "Sign-in" .-> Google
     API --> DB
     API --> Redis
     Services --> Gemini
-    Core -.-> OSRM
 ```
 
 | Layer | Technologies |
@@ -114,7 +111,7 @@ flowchart LR
 | **Frontend** | React 19 (Create React App), Leaflet, three.js, Axios, Lucide React, `@react-oauth/google`, Supabase JS |
 | **Mobile** | Capacitor 8 (Android): Geolocation, Camera, Barcode Scanner, Local Notifications, Preferences |
 | **Backend** | FastAPI, Uvicorn, SQLModel / SQLAlchemy 2, Pydantic v2, python-jose / PyJWT |
-| **Data** | Supabase (PostgreSQL + Storage), Redis (Social Quests, distributed locks) |
+| **Data** | Supabase (PostgreSQL + Storage), Redis (distributed locks for Social Quests and voucher claims) |
 | **AI** | Google Gemini (check-in photo verification, rotating across multiple API keys) |
 | **Testing** | pytest (backend), Jest + Testing Library (frontend) |
 | **Packaging** | Dockerfile for the backend, Android Studio for the APK |
@@ -125,10 +122,10 @@ flowchart LR
 
 ### Prerequisites
 
-- **Python** 3.10+ (the Dockerfile uses 3.11)
+- **Python** 3.10+ (the Dockerfile uses 3.13)
 - **Node.js** 18+ and npm
 - A **PostgreSQL** database (Supabase recommended)
-- **Redis** (only needed for Social Quests)
+- **Redis** (optional in development: locks for Social Quests and voucher claims are skipped when it is unreachable)
 - **Android Studio** (only for building the APK)
 
 ```bash
@@ -166,9 +163,8 @@ Once running, interactive API docs are available at `http://localhost:8000/docs`
 | Google | `GOOGLE_CLIENT_ID` | Without it, the Google sign-in endpoint returns 503 |
 | CORS | `CORS_ORIGINS`, `TRUSTED_HOSTS` | Add the frontend origin here |
 | AI | `GEMINI_API_KEY`, `GEMINI_API_KEY_1..6` | Extra keys are rotated when a quota runs out |
-| Realtime | `REDIS_URL` | For Social Quests |
-| Email OTP | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Optional |
-| Routing | `AVG_CITY_SPEED_KMH`, `OSRM_BASE_URL` | Travel time estimates |
+| Locks | `REDIS_URL` | For Social Quests and voucher claims |
+| Email OTP | `BREVO_API_KEY`, `BREVO_FROM_EMAIL`, or `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Optional |
 | Data seeding | `SEED_USER_AGENT` | User-Agent for Nominatim/Wikimedia requests |
 
 > 🗄️ **Database:** SQL scripts for Supabase live in [`Source/Backend/supabase/`](Source/Backend/supabase/); sample data and seed scripts are in [`Source/Backend/database_seeding/`](Source/Backend/database_seeding/) (see each folder's README).
@@ -212,18 +208,14 @@ Run frontend tests: `npm test`.
 
 ```bash
 cd Source/Frontend
-CI=false npx react-scripts build   # see "Known issues" below
+npm run build
 npx cap sync android
 npx cap open android               # build/sign the APK in Android Studio
 ```
 
-### ⚠️ Known issues
+### 4. Deploy the web app
 
-- **`npm run build` doesn't work in Windows `cmd`.** The `build` script is defined as `CI=false react-scripts build`, a Unix-style environment variable assignment that `cmd.exe` doesn't understand. Workaround: run it from **bash** (Git Bash, WSL, macOS/Linux):
-
-  ```bash
-  CI=false npx react-scripts build
-  ```
+Frontend on Vercel, backend on Render, data on Supabase. Configuration: [`Source/Frontend/vercel.json`](Source/Frontend/vercel.json) and [`render.yaml`](render.yaml).
 
 ---
 
@@ -250,7 +242,7 @@ TraDaGo/
 │   └── Frontend/                 # React + Capacitor
 │       ├── src/
 │       │   ├── screens/          # Screens: Home, Trip, Auth, profile, admin…
-│       │   ├── components/       # CityDiorama, Mascot, Map, FogOfWar, Voucher, SocialQuest…
+│       │   ├── components/       # CityDiorama, PlaceDiorama, Mascot, Map, Voucher, SocialQuest…
 │       │   ├── theme/            # Age-group UI themes
 │       │   ├── services/         # API clients (Axios)
 │       │   ├── platform/         # Web/native abstraction (GPS, camera, storage)
@@ -275,8 +267,10 @@ More detailed docs: [`docs/README.md`](docs/README.md) · [`Source/README.md`](S
 - [x] Age-group themes + 3D mascot
 - [x] 3D diorama route map (3 terrain templates)
 - [ ] Screenshots & demo video in the README
+- [ ] Fog of war on the trip map (component exists, not wired in yet)
+- [ ] Travel time estimates and stop order optimization
 - [ ] Per-city overrides (landmarks, lakes, coastlines) for more cities in the diorama
-- [ ] Fix the `build` script so it works on every OS
+- [x] `build` script works on every OS
 - [ ] CI that runs backend & frontend tests automatically
 - [ ] iOS build (Capacitor)
 - [ ] Multi-language support (English UI)

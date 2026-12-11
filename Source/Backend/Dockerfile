@@ -1,7 +1,7 @@
 # ==========================================
 # Stage 1: Build dependencies
 # ==========================================
-FROM python:3.11-slim AS builder
+FROM python:3.13-slim AS builder
 
 WORKDIR /app
 
@@ -15,15 +15,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy only the requirements file first to take advantage of Docker caching
-COPY requirements.txt .
+COPY requirements.txt requirements-lock.txt ./
 
 # Install dependencies into a separate directory
-RUN pip install --no-cache-dir --user -r requirements.txt
+RUN pip install --no-cache-dir --user -r requirements.txt -c requirements-lock.txt
 
 # ==========================================
 # Stage 2: Clean runtime image
 # ==========================================
-FROM python:3.11-slim AS runtime
+FROM python:3.13-slim AS runtime
 
 WORKDIR /app
 
@@ -51,8 +51,10 @@ RUN chown -R appuser:appuser /app
 # Switch to the non-root user
 USER appuser
 
-# Expose the default FastAPI port
+# Hosting platforms such as Render inject PORT; 8000 is the local default
+ENV PORT=8000
 EXPOSE 8000
 
-# Start FastAPI using Uvicorn
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# One worker only: OTP codes, rate limits and Social Quest state live in memory.
+# The app is only reachable through the platform's proxy, so its headers are trusted.
+CMD ["sh", "-c", "exec uvicorn main:app --host 0.0.0.0 --port ${PORT} --workers 1 --proxy-headers --forwarded-allow-ips='*'"]
