@@ -79,3 +79,29 @@ def test_send_email_fallback_mode():
             assert any("111222" in str(arg) for arg in printed_args)
     finally:
         settings.SMTP_HOST = old_host
+
+
+def test_production_without_provider_fails_and_hides_otp(monkeypatch):
+    monkeypatch.setattr(settings, "SMTP_HOST", "")
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    for name in ("BREVO_API_KEY", "MAILERSEND_API_KEY", "RESEND_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+
+    with patch("builtins.open", MagicMock()) as mock_open, patch("builtins.print") as mock_print:
+        assert send_otp_email(to_email="customer@example.com", otp_code="111222") is False
+
+    mock_open.assert_not_called()
+    assert "111222" not in str(mock_print.call_args_list)
+
+
+def test_brevo_api(monkeypatch):
+    monkeypatch.setattr(settings, "ENVIRONMENT", "production")
+    monkeypatch.setenv("BREVO_API_KEY", "key")
+    monkeypatch.setenv("BREVO_FROM_EMAIL", "sender@example.com")
+
+    with patch("services.email_service.requests.post", return_value=MagicMock(status_code=201)) as mock_post:
+        assert send_otp_email(to_email="customer@example.com", otp_code="111222") is True
+
+    payload = mock_post.call_args.kwargs["json"]
+    assert payload["sender"]["email"] == "sender@example.com"
+    assert payload["to"] == [{"email": "customer@example.com"}]

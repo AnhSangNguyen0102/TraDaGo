@@ -25,6 +25,7 @@ from google.oauth2 import id_token
 from google.auth.transport import requests as google_requests
 
 from core.config import settings
+from services.email_service import write_otp_debug
 
 
 router = APIRouter(tags=["Auth - Đăng nhập/Đăng ký"])
@@ -223,11 +224,10 @@ def register(request: Request, user_data: schemas.UserCreate, db: Session = Depe
     }
 
     # Ghi mã OTP vào file debug để dễ dàng lấy trong môi trường development
-    try:
-        with open("otp_debug.txt", "w", encoding="utf-8") as f:
-            f.write(f"Mã OTP gần nhất (Đăng ký) của {user_data.email.lower().strip()}: {otp_code}\nThời gian: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    except Exception as debug_err:
-        logger.debug("Lỗi ghi file debug: %s", debug_err)
+    write_otp_debug(
+        f"Mã OTP gần nhất (Đăng ký) của {user_data.email.lower().strip()}: {otp_code}\nThời gian: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        mode="w",
+    )
 
     # Gọi gửi mail OTP
     from services.email_service import send_otp_email
@@ -334,11 +334,10 @@ def resend_register_otp(request: Request, req: ResendRegisterOtpReq, db: Session
     }
 
     # Ghi mã OTP vào file debug để dễ dàng lấy trong môi trường development
-    try:
-        with open("otp_debug.txt", "w", encoding="utf-8") as f:
-            f.write(f"Mã OTP gần nhất (Gửi lại) của {email_lower}: {otp_code}\nThời gian: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    except Exception as debug_err:
-        logger.debug("Lỗi ghi file debug: %s", debug_err)
+    write_otp_debug(
+        f"Mã OTP gần nhất (Gửi lại) của {email_lower}: {otp_code}\nThời gian: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        mode="w",
+    )
 
     # Gửi email
     from services.email_service import send_otp_email
@@ -382,7 +381,6 @@ def login(credentials: schemas.UserLogin, db: Session = Depends(get_session)):
     )
     profile_data = {}
     
-    # Import model (Bạn kiểm tra lại đường dẫn import file models của nhóm nhé)
     from models import UserProfiles, EnterpriseProfiles 
 
     if user_role_str == "ENTERPRISE":
@@ -636,11 +634,10 @@ def forgot_password(request: Request, req: ForgotPasswordReq, db: Session = Depe
     }
 
     # Ghi mã OTP vào file debug để dễ dàng lấy trong môi trường development
-    try:
-        with open("otp_debug.txt", "w", encoding="utf-8") as f:
-            f.write(f"Mã OTP gần nhất (Quên mật khẩu) của {email_clean}: {otp_code}\nThời gian: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    except Exception as debug_err:
-        logger.debug("Lỗi ghi file debug: %s", debug_err)
+    write_otp_debug(
+        f"Mã OTP gần nhất (Quên mật khẩu) của {email_clean}: {otp_code}\nThời gian: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
+        mode="w",
+    )
 
     # Gửi mã OTP khôi phục qua email
     from services.email_service import send_reset_password_email

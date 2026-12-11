@@ -4,6 +4,8 @@
 # ``settings`` instance used throughout the application.
 # ============================================================
 
+import os
+
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -90,7 +92,12 @@ class Settings(BaseSettings):
 
     @property
     def trusted_hosts_list(self) -> list[str]:
-        return [host.strip() for host in self.TRUSTED_HOSTS.split(",") if host.strip()]
+        hosts = [host.strip() for host in self.TRUSTED_HOSTS.split(",") if host.strip()]
+        # Render sets this to the service's public hostname (xxx.onrender.com)
+        render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+        if render_host and render_host not in hosts:
+            hosts.append(render_host)
+        return hosts
 
     @property
     def rate_limit_exempt_paths_list(self) -> list[str]:

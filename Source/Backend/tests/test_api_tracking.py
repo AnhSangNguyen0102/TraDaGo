@@ -154,12 +154,12 @@ def test_checkin_stop_success(client: TestClient, db_session: Session, tracking_
     stop_db = db_session.get(ItineraryStops, stop_id)
     assert stop_db.status == StopStatus.COMPLETED
 
-    # Xác minh được cộng điểm thưởng (mặc định trạm đầu tiên là 10 điểm)
-    assert stop_db.reward == 10
+    # Xác minh được cộng điểm thưởng (30 EXP mỗi trạm)
+    assert stop_db.reward == 30
     db_session.refresh(profile)
-    # Since there was only 1 stop, the itinerary auto-completed, transferring total_points to points_balance
-    assert profile.total_points == 0
-    assert profile.points_balance == 230  # 100 base + 10 checkin + 120 completion bonus (1 stop * 20 + 100 perfect trip)
+    # Only 1 stop, so the itinerary auto-completes. EXP and coins are separate and EXP is never converted to coins.
+    assert profile.total_points == 130  # 0 base + 30 check-in + 100 perfect trip
+    assert profile.points_balance == 220  # 100 base + 20 check-in + 100 perfect trip
 
 def test_checkin_stop_too_far(client: TestClient, db_session: Session, tracking_setup):
     user_uid = tracking_setup["user_id"]

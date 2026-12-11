@@ -1,10 +1,9 @@
 -- ============================================================
--- DU LỊCH THÔNG MINH VIỆT NAM - DATABASE SCHEMA (CŨ)
+-- DU LỊCH THÔNG MINH VIỆT NAM - DATABASE SCHEMA
 -- Platform: Supabase (PostgreSQL)
 --
 -- LỖI THỜI: không dùng file này để dựng project mới.
 -- Dùng supabase/01_schema.sql (sinh từ models.py) – xem supabase/README.md.
--- File này chỉ còn là nguồn cho các bảng/cột cũ mà build_supabase_schema.py giữ lại.
 -- ============================================================
 
 -- Enable UUID extension

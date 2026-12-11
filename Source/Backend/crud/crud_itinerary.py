@@ -366,7 +366,7 @@ def auto_cancel_expired_trips(db: Session, user_id: Optional[UUID] = None) -> li
     """
     Tự động hủy các chuyến đi đã hết hạn (quá ngày kết thúc chuyến đi)
     nhưng chưa được hoàn thành hoặc hủy trước đó.
-    Đồng thời trả lại điểm tích lũy của chuyến đi (total_points) về points_balance của user.
+    EXP (total_points) và xu (points_balance) của user được giữ nguyên.
     """
     from datetime import datetime, timezone, timedelta
     # GMT+7 timezone for Vietnam

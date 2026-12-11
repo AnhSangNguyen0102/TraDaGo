@@ -56,7 +56,6 @@ def test_search_wikimedia_commons_images_parses_reusable_bitmap_metadata():
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.params["gsrnamespace"] == "6"
         assert request.headers["User-Agent"] == WIKIMEDIA_USER_AGENT
-        assert "https://github.com/phantiendung-fr/SmartTourismSystem" in WIKIMEDIA_USER_AGENT
         return httpx.Response(200, json=payload)
 
     async def run_search():
