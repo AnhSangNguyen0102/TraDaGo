@@ -278,7 +278,7 @@ const IslandMap = ({ stops = [], onBuildingClick }) => {
             <div 
                 className="island-background"
                 style={{
-                    backgroundImage: `url('${process.env.PUBLIC_URL || ''}/assets/island/map-dao.png')`,
+                    backgroundImage: `url('${process.env.PUBLIC_URL || ''}/assets/island/map-dao.webp')`,
                     backgroundSize: '100% 100%',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat',

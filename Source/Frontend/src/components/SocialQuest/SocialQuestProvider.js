@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { WS_BASE } from '../../config/api';
 import { startWatchingPosition } from '../../platform/location';
+import { storageGet } from '../../platform/storage';
 import { showAlert } from '../../platform/dialog';
 
 const SocialQuestContext = createContext();
@@ -23,6 +24,7 @@ export const SocialQuestProvider = ({ children, user }) => {
 
         let ws;
         let stopWatchingFn; // Lưu hàm dừng theo dõi GPS
+        let closed = false;
 
         try {
             ws = new WebSocket(`${WS_BASE}/ws/social_quest/${userId}`);
@@ -33,15 +35,22 @@ export const SocialQuestProvider = ({ children, user }) => {
             return;
         }
 
-        ws.onopen = () => {
+        ws.onopen = async () => {
+            // The server only accepts the socket after the first message proves who we are
+            const token = await storageGet('access_token');
+            if (closed || ws.readyState !== WebSocket.OPEN) return;
+            ws.send(JSON.stringify({ action: 'auth', token }));
+
             if (process.env.NODE_ENV === 'development') {
                 console.log('🟢 Social Quest Radar: ONLINE');
             }
             
-            // Gửi tọa độ mặc định ban đầu ngay khi connect thành công
+            // DEV ONLY: tọa độ mặc định. Ở production, mọi người chơi tắt GPS sẽ bị ghép cặp
+            // với nhau vì cùng nằm ở một điểm.
+            const useDefaultLocation = process.env.NODE_ENV === 'development';
             const defaultLat = 10.762622;
             const defaultLng = 106.660172;
-            if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+            if (useDefaultLocation && wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
                 wsRef.current.send(JSON.stringify({ 
                     action: 'update_location', 
                     payload: { lat: defaultLat, lng: defaultLng } 
@@ -67,8 +76,8 @@ export const SocialQuestProvider = ({ children, user }) => {
                     }
                 },
                 onError: (error) => {
-                    console.warn("⚠️ Không thể lấy GPS thật, sử dụng mặc định:", error.message);
-                    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+                    console.warn("⚠️ Không thể lấy GPS thật:", error.message);
+                    if (useDefaultLocation && wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
                         wsRef.current.send(JSON.stringify({ 
                             action: 'update_location', 
                             payload: { lat: defaultLat, lng: defaultLng } 
@@ -132,6 +141,7 @@ export const SocialQuestProvider = ({ children, user }) => {
 
         // Dọn dẹp cả WebSocket lẫn GPS Watcher khi Component Unmount
         return () => {
+            closed = true;
             if (stopWatchingFn) stopWatchingFn();
             if (ws) ws.close();
         };

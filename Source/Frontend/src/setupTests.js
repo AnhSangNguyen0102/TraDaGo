@@ -3,3 +3,9 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+import { TextDecoder, TextEncoder } from 'util';
+
+// CRA's jsdom does not provide these, but every supported browser does
+// (PlaceDiorama/placeData.js decodes map tiles with TextDecoder).
+if (!global.TextDecoder) global.TextDecoder = TextDecoder;
+if (!global.TextEncoder) global.TextEncoder = TextEncoder;
