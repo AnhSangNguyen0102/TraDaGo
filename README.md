@@ -164,7 +164,7 @@ Once running, interactive API docs are available at `http://localhost:8000/docs`
 | CORS | `CORS_ORIGINS`, `TRUSTED_HOSTS` | Add the frontend origin here |
 | AI | `GEMINI_API_KEY`, `GEMINI_API_KEY_1..6` | Extra keys are rotated when a quota runs out |
 | Locks | `REDIS_URL` | For Social Quests and voucher claims |
-| Email OTP | `BREVO_API_KEY`, `BREVO_FROM_EMAIL`, or `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Optional |
+| Email OTP | `RESEND_API_KEY`, `RESEND_FROM`, or `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Optional |
 | Data seeding | `SEED_USER_AGENT` | User-Agent for Nominatim/Wikimedia requests |
 
 > 🗄️ **Database:** SQL scripts for Supabase live in [`Source/Backend/supabase/`](Source/Backend/supabase/); sample data and seed scripts are in [`Source/Backend/database_seeding/`](Source/Backend/database_seeding/) (see each folder's README).

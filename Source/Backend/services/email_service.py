@@ -36,47 +36,14 @@ class IPv4SMTP(smtplib.SMTP):
         return super()._get_socket(host, port, timeout)
 
 
-def _send_email_brevo(to_email: str, subject: str, plain_body: str, html_body: str) -> bool:
-    """Send through Brevo's HTTPS API (works on hosts that block outgoing SMTP ports)."""
-    api_key = os.getenv("BREVO_API_KEY", "").strip()
-    if not api_key:
-        return False
-
-    payload = {
-        "sender": {
-            "email": os.getenv("BREVO_FROM_EMAIL", "").strip() or settings.SMTP_SENDER,
-            "name": os.getenv("BREVO_FROM_NAME", "").strip() or "TraDaGo",
-        },
-        "to": [{"email": to_email}],
-        "subject": subject,
-        "textContent": plain_body,
-        "htmlContent": html_body,
-    }
-
-    try:
-        response = requests.post(
-            "https://api.brevo.com/v3/smtp/email",
-            headers={"api-key": api_key, "Accept": "application/json"},
-            json=payload,
-            timeout=20,
-        )
-        if 200 <= response.status_code < 300:
-            print("[Email Service] Email sent successfully via Brevo")
-            return True
-
-        print(f"[Email Service] Brevo failed: HTTP {response.status_code} {response.text[:500]}")
-        return False
-    except Exception as e:
-        print(f"[Email Service] Brevo request failed: {e}")
-        return False
-
-
 def _send_email_resend(to_email: str, subject: str, plain_body: str, html_body: str) -> bool:
     api_key = os.getenv("RESEND_API_KEY", "").strip()
     if not api_key:
         return False
 
-    from_email = os.getenv("RESEND_FROM", "Smart Tourism <onboarding@resend.dev>").strip()
+    # onboarding@resend.dev only delivers to the Resend account owner.
+    # Set RESEND_FROM to an address on a verified domain to reach real users.
+    from_email = os.getenv("RESEND_FROM", "").strip() or "TraDaGo <onboarding@resend.dev>"
     payload = {
         "from": from_email,
         "to": [to_email],
@@ -165,12 +132,6 @@ def _send_email_smtp_base(to_email: str, subject: str, plain_body: str, html_bod
     # Ghi log bắt đầu gửi vào otp_debug.txt
     write_otp_debug(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] [Email Service] Đang tiến hành gửi email đến {to_email}...")
 
-    if os.getenv("BREVO_API_KEY", "").strip():
-        if _send_email_brevo(to_email, subject, plain_body, html_body):
-            return True
-        if settings.ENVIRONMENT.lower() not in {"development", "test"}:
-            return False
-
     if os.getenv("MAILERSEND_API_KEY", "").strip():
         if _send_email_mailersend(to_email, subject, plain_body, html_body):
             return True
@@ -219,7 +180,7 @@ def _send_email_smtp_base(to_email: str, subject: str, plain_body: str, html_bod
             
     # Never pretend success or log the OTP outside development
     if settings.ENVIRONMENT.lower() not in {"development", "test"}:
-        print("[Email Service] No email provider is configured (set BREVO_API_KEY).")
+        print("[Email Service] No email provider is configured (set RESEND_API_KEY).")
         return False
 
     # Fallback to console print
