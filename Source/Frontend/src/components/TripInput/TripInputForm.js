@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { API_BASE } from '../../config/api';
 import { ArrowLeft, ArrowRight, Compass, Sparkles, Coins, MapPin } from 'lucide-react';
 import { showAlert } from '../../platform/dialog';
+import { groupTags, isGroupSelected, toggleGroup } from './tagGroups';
 import './TripInputForm.css';
 
 const BUDGET_SET_PRESETS = [
@@ -93,13 +94,10 @@ const TripInputForm = ({ onSubmitPlan, onCancel }) => {
         setTripData(prev => ({ ...prev, budget: amount }));
     };
 
-    const togglePreference = (tagId) => {
-        const currentPrefs = tripData.tag_ids;
-        if (currentPrefs.includes(tagId)) {
-            handleChange('tag_ids', currentPrefs.filter(id => id !== tagId));
-        } else {
-            handleChange('tag_ids', [...currentPrefs, tagId]);
-        }
+    const tagGroups = React.useMemo(() => groupTags(tags), [tags]);
+
+    const togglePreference = (group) => {
+        setTripData(prev => ({ ...prev, tag_ids: toggleGroup(group, prev.tag_ids) }));
     };
 
     const handleFinalSubmit = () => {
@@ -343,13 +341,13 @@ const TripInputForm = ({ onSubmitPlan, onCancel }) => {
                     <h3 className="wizard-title"><Sparkles size={22} className="inline-icon" /> CHỌN THIÊN HƯỚNG THÁM HIỂM</h3>
                     <div className="tags-container">
                         {tags.length === 0 && <p className="loading-tags">Đang nạp kỹ năng...</p>}
-                        {tags.map(tag => (
+                        {tagGroups.map(group => (
                             <button
-                                key={tag.tag_id}
-                                className={`tag-btn-cartoon ${tripData.tag_ids.includes(tag.tag_id) ? 'selected' : ''}`}
-                                onClick={() => togglePreference(tag.tag_id)}
+                                key={group.key}
+                                className={`tag-btn-cartoon ${isGroupSelected(group, tripData.tag_ids) ? 'selected' : ''}`}
+                                onClick={() => togglePreference(group)}
                             >
-                                {tag.tag_name}
+                                {group.label}
                             </button>
                         ))}
                     </div>

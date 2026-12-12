@@ -128,12 +128,34 @@ def search_geocode(q: str, lat: float = None, lon: float = None, db: Session = D
 
 @router.get("/weather")
 def get_weather_info(lat: float, lon: float):
-    """Lấy thông tin thời tiết từ tọa độ GPS"""
+    """Lấy thời tiết hiện tại từ tọa độ GPS.
+
+    Ngoài weathercode còn trả về độ che phủ mây và lượng mưa thực tế: mã WMO của mô hình
+    hay báo "mưa phùn" chỉ vì 0.1 mm/h, nên client dựa vào các số đo này để vẽ bầu trời.
+    """
     try:
-        url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true"
+        url = (
+            f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
+            "&current=temperature_2m,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,"
+            "precipitation,is_day,wind_speed_10m"
+        )
         res = requests.get(url, timeout=5)
         res.raise_for_status()
         data = res.json()
+        curr = data.get("current")
+        if curr:
+            return {
+                "temp": curr.get("temperature_2m", 25.0),
+                "windspeed": curr.get("wind_speed_10m", 0.0),
+                "condition": "Thoáng đãng",
+                "weathercode": curr.get("weather_code", 0),
+                "cloud_cover": curr.get("cloud_cover"),
+                "cloud_cover_low": curr.get("cloud_cover_low"),
+                "cloud_cover_mid": curr.get("cloud_cover_mid"),
+                "precipitation": curr.get("precipitation"),
+                "interval": curr.get("interval", 900),
+                "is_day": curr.get("is_day"),
+            }
         curr = data.get("current_weather", {})
         return {
             "temp": curr.get("temperature", 25.0),

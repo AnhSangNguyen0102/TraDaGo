@@ -50,6 +50,24 @@ def test_weather_api(client: TestClient):
         assert data["condition"] == "Thoáng đãng"
         mock_get.assert_called_once()
 
+def test_weather_api_current_measurements(client: TestClient):
+    mock_response = MagicMock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {
+        "current": {
+            "interval": 900, "temperature_2m": 33.6, "wind_speed_10m": 11.9, "weather_code": 51,
+            "cloud_cover": 27, "cloud_cover_low": 4, "cloud_cover_mid": 0, "precipitation": 0.02, "is_day": 1,
+        }
+    }
+
+    with patch("routers.explore.requests.get", return_value=mock_response):
+        data = client.get("/api/discovery/weather?lat=10.78&lon=106.70").json()
+        assert data["temp"] == 33.6
+        assert data["weathercode"] == 51
+        assert data["cloud_cover_low"] == 4
+        assert data["precipitation"] == 0.02
+        assert data["interval"] == 900
+
 def test_weather_api_error(client: TestClient):
     with patch("routers.explore.requests.get", side_effect=Exception("API limit exceeded")):
         response = client.get("/api/discovery/weather?lat=10.3541&lon=107.0768")
