@@ -1,16 +1,28 @@
-// Procedural builder for the 3D city diorama.
+// Procedural builder for the 3D trip island.
 //
-// Draw-call budget: every static solid (base, roads, houses, trees, landmarks,
-// bridges) is merged into ONE vertex-coloured mesh; water is one mesh; contact
-// shadows are one mesh; moving things (cars, boats, clouds, route dots) are
-// InstancedMeshes. The whole map is ~20 draw calls plus the mascot.
+// Draw-call budget: every static solid (island, roads, houses, trees, landmarks,
+// bridges) is merged into ONE vertex-coloured mesh; windows, water, waterfalls and
+// contact shadows are one mesh each; moving things (cars, boats, clouds, route
+// dashes) are InstancedMeshes.
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createActors } from './dioramaActors';
-import { mulberry32, makePolylineSampler, polylineDistance, polylineLength, clipLineX } from './layout';
+import { createZones } from './weatherZones';
+import { mulberry32, makePolylineSampler, polylineDistance, clipToRim, rimRadius } from './layout';
+import {
+    clampToRim, turfGeometry, cliffGeometry, rectOnIsland, seaGeometry, waterfallGeometry, waterfallTexture, patchNoise, CLIFF_BOTTOM,
+} from './islandGeometry';
+import { LANDMARK_MODELS, makeDrawer } from './landmarkModels';
 import { STOP_KINDS } from './stopKinds';
 
-// traffic stays soft too, so it reads as background
-const CAR_COLORS = [0xf3c6c0, 0xf5e2b0, 0xbcd7ee, 0xffffff, 0xc8e3c3, 0xf0d2b8, 0xdccdea, 0xeef0f2];
+const CAR_COLORS = [0xd9523f, 0xf2c14b, 0x4f8fc4, 0xffffff, 0x6aa86a, 0xe88a4a, 0xeef0f2, 0x3f5f7a];
+const HERO_SCALE = 1.22;
+
+// route colours by the state of the leg
+const LEG_STYLE = {
+    done: { color: 0xd9c08a, size: 0.85 },
+    active: { color: 0xffc527, size: 1.2 },
+    ahead: { color: 0xfff0b8, size: 0.95 },
+};
 
 /* ------------------------------------------------------------------------ */
 /* Geometry prototypes                                                       */
@@ -60,6 +72,7 @@ const makePrototypes = (THREE) => {
         blob: prep(new THREE.IcosahedronGeometry(0.5, 0)),
         blob1: prep(new THREE.IcosahedronGeometry(0.5, 1)),
         dome: prep(new THREE.SphereGeometry(0.5, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2)),
+        quad: prep(new THREE.PlaneGeometry(1, 1)), // faces +z
     };
 };
 
@@ -173,21 +186,6 @@ const ellipseLine = (cx, cz, rx, rz, n = 72) => {
         out.push([cx + Math.cos(a) * rx, cz + Math.sin(a) * rz]);
     }
     return out;
-};
-
-const roundedRectShape = (THREE, minX, maxX, minZ, maxZ, r) => {
-    const sh = new THREE.Shape();
-    // shape lives in XY; we rotate it so Y becomes -Z
-    sh.moveTo(minX + r, minZ);
-    sh.lineTo(maxX - r, minZ);
-    sh.quadraticCurveTo(maxX, minZ, maxX, minZ + r);
-    sh.lineTo(maxX, maxZ - r);
-    sh.quadraticCurveTo(maxX, maxZ, maxX - r, maxZ);
-    sh.lineTo(minX + r, maxZ);
-    sh.quadraticCurveTo(minX, maxZ, minX, maxZ - r);
-    sh.lineTo(minX, minZ + r);
-    sh.quadraticCurveTo(minX, minZ, minX + r, minZ);
-    return sh;
 };
 
 /* ------------------------------------------------------------------------ */
@@ -317,16 +315,27 @@ const buildHero = (THREE, P, b, kind) => {
             b.add(P.box, [0, 0.1, 0], [1.05, 0.12, 0.9], null, 0xfff4dc);
             b.add(P.box, [0, 0.22, 0], [0.8, 0.42, 0.62], null, 0xffe08a);
             for (let i = -2; i <= 2; i += 1) b.add(P.box, [i * 0.18, 0.22, 0.33], [0.05, 0.42, 0.05], null, 0xe8433a);
-            b.add(P.hip, [0, 0.62, 0], [1.12, 0.32, 0.86], null, main);
+            b.add(P.hip, [0, 0.62, 0], [1.12, 0.32, 0.86], null, 0xc9502f);
             b.add(P.box, [0, 0.86, 0], [0.5, 0.26, 0.4], null, 0xffe08a);
-            b.add(P.hip, [0, 1.1, 0], [0.74, 0.28, 0.6], null, main);
+            b.add(P.hip, [0, 1.1, 0], [0.74, 0.28, 0.6], null, 0xc9502f);
             b.add(P.cone, [0, 1.34, 0], [0.12, 0.34, 0.12], null, gold);
             [[-0.56, 0.43], [0.56, 0.43], [-0.56, -0.43], [0.56, -0.43]].forEach(([dx, dz]) => {
-                b.add(P.cone, [dx, 0.62, dz], [0.07, 0.18, 0.07], [dz > 0 ? 0.6 : -0.6, 0, dx > 0 ? -0.6 : 0.6], dark);
+                b.add(P.cone, [dx, 0.62, dz], [0.07, 0.18, 0.07], [dz > 0 ? 0.6 : -0.6, 0, dx > 0 ? -0.6 : 0.6], 0x9c3a22);
             });
             return 1.6;
         }
     }
+};
+
+/** One stand-alone model by landmark id or category, for the pin pictures. */
+export const buildModel = (THREE, key) => {
+    const P = makePrototypes(THREE);
+    const b = makeBatch(THREE);
+    if (LANDMARK_MODELS[key]) LANDMARK_MODELS[key](makeDrawer(P, b));
+    else buildHero(THREE, P, b, key);
+    const mesh = new THREE.Mesh(b.build(), new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+    Object.values(P).forEach((g) => g.dispose());
+    return mesh;
 };
 
 /* ------------------------------------------------------------------------ */
@@ -335,25 +344,29 @@ const buildHero = (THREE, P, b, kind) => {
 
 /**
  * @param THREE three.js namespace
- * @param opts { cfg, terrain, placed: [{stop,x,z}], route: [[x,z]...], kinds: ['food'|...],
- *               statuses: ['done'|'current'|'upcoming'], mascotIndex, quality: 'low'|'high' }
+ * @param opts { cfg, terrain, placed: [{stop,x,z}], route: { line, legs }, kinds: ['food'|...],
+ *               landmarks: [model id | null], statuses: ['done'|'current'|'upcoming'],
+ *               fogged: [bool], clearing: [bool] (fog that lifts now), mascotIndex, quality }
  */
 export function buildDiorama(THREE, opts) {
-    const { cfg, terrain, placed, route, quality = 'high', statuses = [], kinds = [], mascotIndex = -1, hiddenFlagIndex = -1 } = opts;
+    const {
+        cfg, terrain, placed, route: { line: route, legs }, quality = 'high', statuses = [], kinds = [], landmarks = [],
+        fogged = [], clearing = [], mascotIndex = -1, hiddenFlagIndex = -1,
+    } = opts;
+    const { R } = terrain;
     const rng = mulberry32(cfg.seed + placed.length * 7);
     const rand = (a, b) => a + rng() * (b - a);
     const pick = (arr) => arr[Math.floor(rng() * arr.length) % arr.length];
     const low = quality === 'low';
     const pal = cfg.palette;
     const LM = pal.landmark;
-    const { base } = cfg;
-
     const disposables = [];
     const track = (x) => { disposables.push(x); return x; };
     const root = new THREE.Group();
     const P = makePrototypes(THREE);
     Object.values(P).forEach(track);
     const batch = makeBatch(THREE);
+    const glass = makeBatch(THREE); // windows: they light up at night
     const shadowSpots = []; // [x, z, rx, rz, strength]
 
     /* ---------- occupancy ---------- */
@@ -366,13 +379,14 @@ export function buildDiorama(THREE, opts) {
         }
         return true;
     };
-    placed.forEach((p) => reserve(p.x, p.z, 1.3));
+    placed.forEach((p) => reserve(p.x, p.z, 1.12));
     const seaPad = cfg.sea ? (cfg.sea.shoreRoad || 1) + 0.55 : 0;
-    const routeClear = (x, z, r) => route.length < 2 || polylineDistance([x, z], route) > r + 0.32;
+    const routeClear = (x, z, r) => route.length < 2 || polylineDistance([x, z], route) > r + 0.26;
     const canBuild = (x, z, r) => (
         terrain.insideBase(x, z, r + 0.25)
         && !terrain.inLake(x, z, r + (cfg.lake && cfg.lake.ringRoad ? terrain.RING_PAD + 0.35 : 0.4))
-        && !terrain.inRiver(x, z, r + 0.55)
+        && !terrain.inRiver(x, z, r + 0.5)
+        && !terrain.inCanal(x, z, r + 0.2)
         && !terrain.inSea(x, z, r + seaPad)
         && !terrain.mountainAt(x, z, r + 0.15)
         && !terrain.onRoad(x, z, r + 0.08)
@@ -380,37 +394,32 @@ export function buildDiorama(THREE, opts) {
         && isFree(x, z, r)
     );
 
-    /* ---------- base slab (slightly rounded corners) ---------- */
-    const r = base.corner || 1.3;
-    const shapeTop = roundedRectShape(THREE, base.minX, base.maxX, -base.maxZ, -base.minZ, r);
-    const topLayer = new THREE.ExtrudeGeometry(shapeTop, { depth: 0.32, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.08, bevelSegments: 1, curveSegments: 5 });
-    topLayer.rotateX(-Math.PI / 2);
-    topLayer.translate(0, -0.38, 0); // bevel adds 0.06 above the depth
-    batch.addGeometry(topLayer, (x, y, z, ny) => (ny > 0.6 ? pal.grass : pal.grassDark));
-    const soilShape = roundedRectShape(THREE, base.minX + 0.15, base.maxX - 0.15, -base.maxZ + 0.15, -base.minZ - 0.15, r);
-    const soil = new THREE.ExtrudeGeometry(soilShape, { depth: base.thickness, bevelEnabled: false, curveSegments: 5 });
-    soil.rotateX(-Math.PI / 2);
-    soil.translate(0, -0.3 - base.thickness, 0);
-    const soilC = new THREE.Color(pal.soil);
-    const soilD = new THREE.Color(pal.soilDark);
-    const tmpC = new THREE.Color();
-    batch.addGeometry(soil, (x, y) => {
-        const t = Math.min(1, Math.max(0, (-y - 0.3) / base.thickness));
-        const band = Math.floor(t * 4) % 2 === 0 ? 0 : 0.08;
-        return tmpC.copy(soilC).lerp(soilD, Math.min(1, t * 0.9 + band)).getHex();
+    /* ---------- island: turf and cliff ---------- */
+    const mixC = new THREE.Color();
+    const grassA = new THREE.Color(pal.grass);
+    const grassB = new THREE.Color(pal.grassDark);
+    const soilA = new THREE.Color(pal.soil);
+    const soilB = new THREE.Color(pal.soilDark);
+    const rockC = new THREE.Color(pal.rock);
+    batch.addGeometry(turfGeometry(THREE, R, low), (x, y, z) => mixC.copy(grassA).lerp(grassB, patchNoise(x, z) * 0.75).getHex());
+    batch.addGeometry(cliffGeometry(THREE, R, low, rand), (x, y, z) => {
+        if (y > -0.24) return mixC.copy(grassB).lerp(grassA, 0.25).getHex();
+        const t = Math.min(1, -y / -CLIFF_BOTTOM);
+        const band = Math.sin(y * 9 + patchNoise(x, z) * 3) > 0.35 ? 0.32 : 0;
+        return mixC.copy(soilA).lerp(soilB, t * 0.85).lerp(rockC, band).getHex();
     });
-    topLayer.dispose();
-    soil.dispose();
 
     /* ---------- district ground (paving) ---------- */
+    const GREEN_KINDS = ['park', 'riverbank', 'terraces', 'forest', 'flowers', 'orchard', 'paddies', 'stilts'];
     cfg.districts.forEach((d) => {
-        if (['park', 'riverbank', 'terraces', 'forest', 'flowers'].includes(d.kind)) return;
-        const [x0, x1, z0, z1] = d.rect;
-        batch.add(P.boxC, [(x0 + x1) / 2, 0.012, (z0 + z1) / 2], [x1 - x0 - 0.1, 0.03, z1 - z0 - 0.1], null, pal.pavement);
+        if (GREEN_KINDS.includes(d.kind)) return;
+        const g = rectOnIsland(THREE, d.rect, R, 0.026, 0.35);
+        if (g) batch.addGeometry(g, pal.pavement);
     });
 
     /* ---------- water ---------- */
     const waterParts = [];
+    const falls = []; // [angle0, angle1] where water runs over the rim
     const waterColor = (g, hex) => {
         const cc = new THREE.Color(hex);
         const n = g.getAttribute('position').count;
@@ -428,7 +437,15 @@ export function buildDiorama(THREE, opts) {
         const l = Math.hypot(dx, dz) || 1;
         return [p[0] - (dz / l) * d, p[1] + (dx / l) * d];
     });
-    const clipX = (line, inset = 0.02) => clipLineX(line, base.minX + inset, base.maxX - inset);
+    const flatRibbon = (line, width, y) => clampToRim(ribbonGeometry(THREE, line, width, y), R);
+    /** Angles between which a channel of half-width h leaves the island, at one end of it. */
+    const mouth = (raw, h, atEnd) => {
+        const ends = [h, -h].map((d) => clipToRim(offsetLine(raw, d), R)).filter((l) => l.length).map((l) => l[atEnd ? l.length - 1 : 0]);
+        if (ends.length < 2) return null;
+        const [a, b] = ends.map((p) => Math.atan2(p[1], p[0]));
+        const d = Math.atan2(Math.sin(b - a), Math.cos(b - a));
+        return d > 0 ? [a, a + d] : [a + d, a];
+    };
     if (cfg.lake) {
         const L = cfg.lake;
         const lakeShape = new THREE.Shape();
@@ -436,68 +453,80 @@ export function buildDiorama(THREE, opts) {
         const lakeGeo = new THREE.ShapeGeometry(lakeShape, 48).rotateX(-Math.PI / 2).translate(0, 0.03, 0);
         waterParts.push(waterColor(lakeGeo.toNonIndexed(), pal.water));
         lakeGeo.dispose();
-        waterParts.push(waterColor(ribbonGeometry(THREE, ellipseLine(L.center[0], L.center[1], L.rx - 0.28, L.rz - 0.28, 72), 0.55, 0.035, true), pal.waterShallow));
-        const rim = ellipseLine(L.center[0], L.center[1], L.rx + 0.05, L.rz + 0.05, 72);
+        waterParts.push(waterColor(ribbonGeometry(THREE, ellipseLine(L.center[0], L.center[1], L.rx - 0.24, L.rz - 0.24, 72), 0.48, 0.035, true), pal.waterShallow));
+        const rim = ellipseLine(L.center[0], L.center[1], L.rx + 0.05, L.rz + 0.05, 64);
         for (let i = 0; i < rim.length; i += 1) {
             const a = rim[i];
             const b = rim[(i + 1) % rim.length];
             const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-            batch.add(P.box, [(a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2], [0.18, 0.12, len + 0.04], [0, Math.atan2(b[0] - a[0], b[1] - a[1]), 0], pal.stone);
+            batch.add(P.box, [(a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2], [0.14, 0.11, len + 0.04], [0, Math.atan2(b[0] - a[0], b[1] - a[1]), 0], pal.stone);
         }
-        batch.addGeometry(ribbonGeometry(THREE, ellipseLine(L.center[0], L.center[1], L.rx + 0.62, L.rz + 0.62, 72), 0.62, 0.03, true), pal.pavement);
+        batch.addGeometry(ribbonGeometry(THREE, ellipseLine(L.center[0], L.center[1], L.rx + 0.5, L.rz + 0.5, 72), 0.6, 0.03, true), pal.pavement);
     }
-    if (cfg.river && terrain.riverLine.length > 1) {
-        // the river (already clipped to the land block) ends flush with its sides
-        const RL = terrain.riverLine;
-        const h = cfg.river.width / 2;
-        waterParts.push(waterColor(ribbonGeometry(THREE, RL, cfg.river.width, 0.02), pal.water));
-        waterParts.push(waterColor(ribbonGeometry(THREE, clipX(offsetLine(RL, h - 0.25)), 0.5, 0.026), pal.waterShallow));
-        waterParts.push(waterColor(ribbonGeometry(THREE, clipX(offsetLine(RL, -(h - 0.25))), 0.5, 0.026), pal.waterShallow));
-        batch.addGeometry(ribbonGeometry(THREE, clipX(offsetLine(RL, h + 0.3)), 0.62, 0.018), pal.sand);
-        batch.addGeometry(ribbonGeometry(THREE, clipX(offsetLine(RL, -(h + 0.3))), 0.62, 0.018), pal.sand);
-        // water face on the side walls of the land block
-        [RL[0], RL[RL.length - 1]].forEach((p) => {
-            batch.add(P.boxC, [p[0] + (p[0] < 0 ? 0.02 : -0.02), -0.16, p[1]], [0.06, 0.34, cfg.river.width], null, pal.water);
-        });
-    }
+    const channel = (raw, width, bank) => {
+        const h = width / 2;
+        batch.addGeometry(flatRibbon(raw, width + bank * 2, 0.018), pal.sand);
+        waterParts.push(waterColor(flatRibbon(raw, width, 0.032), pal.water));
+        const edge = Math.min(0.4, width * 0.2);
+        [1, -1].forEach((s) => waterParts.push(waterColor(flatRibbon(offsetLine(raw, s * (h - edge / 2)), edge, 0.038), pal.waterShallow)));
+        [false, true].forEach((atEnd) => { const m = mouth(raw, h * 0.94, atEnd); if (m) falls.push(m); });
+    };
+    if (cfg.river) channel(terrain.riverRaw, cfg.river.width, cfg.river.width > 1.6 ? 0.34 : 0.18);
+    terrain.canals.forEach((c) => {
+        batch.addGeometry(flatRibbon(c.raw, c.width + 0.3, 0.018), pal.sand);
+        waterParts.push(waterColor(flatRibbon(c.raw, c.width, 0.03), pal.water));
+        const m = mouth(c.raw, c.half * 0.94, true);
+        if (m) falls.push(m);
+    });
     if (cfg.sea) {
-        const SL = terrain.shoreLine;
-        const sh = new THREE.Shape();
-        sh.moveTo(SL[0][0], -SL[0][1]);
-        SL.forEach((p) => sh.lineTo(p[0], -p[1]));
-        sh.lineTo(base.maxX, -(base.minZ + r));
-        sh.quadraticCurveTo(base.maxX, -base.minZ, base.maxX - r, -base.minZ);
-        sh.lineTo(base.minX + r, -base.minZ);
-        sh.quadraticCurveTo(base.minX, -base.minZ, base.minX, -(base.minZ + r));
-        sh.lineTo(SL[0][0], -SL[0][1]);
-        const seaGeo = new THREE.ShapeGeometry(sh, 6).rotateX(-Math.PI / 2).translate(0, 0.03, 0);
-        waterParts.push(waterColor(seaGeo.toNonIndexed(), pal.water));
-        seaGeo.dispose();
-        waterParts.push(waterColor(ribbonGeometry(THREE, clipX(SL.map(([x, z]) => [x, z - 0.45])), 0.9, 0.036), pal.waterShallow));
-        waterParts.push(waterColor(ribbonGeometry(THREE, clipX(SL.map(([x, z]) => [x, z - 0.06])), 0.14, 0.04), 0xf7fdff));
+        const SL = terrain.shoreRaw;
+        waterParts.push(waterColor(seaGeometry(THREE, terrain, 0.03), pal.water));
+        waterParts.push(waterColor(flatRibbon(SL.map(([x, z]) => [x, z - 0.4]), 0.8, 0.036), pal.waterShallow));
+        waterParts.push(waterColor(flatRibbon(SL.map(([x, z]) => [x, z - 0.06]), 0.12, 0.042), 0xf7fdff));
         const beach = cfg.sea.beach || 1;
-        batch.addGeometry(ribbonGeometry(THREE, clipX(SL.map(([x, z]) => [x, z + beach / 2])), beach, 0.02), pal.sand);
-        // sea face on the side walls
-        batch.add(P.boxC, [base.minX + 0.02, -0.16, (SL[0][1] + base.minZ + r) / 2], [0.06, 0.34, Math.max(0.1, SL[0][1] - base.minZ - r)], null, pal.water);
-        batch.add(P.boxC, [base.maxX - 0.02, -0.16, (SL[SL.length - 1][1] + base.minZ + r) / 2], [0.06, 0.34, Math.max(0.1, SL[SL.length - 1][1] - base.minZ - r)], null, pal.water);
-        batch.add(P.boxC, [0, -0.16, base.minZ + 0.02], [base.maxX - base.minX - 2 * r, 0.34, 0.06], null, pal.water);
+        batch.addGeometry(flatRibbon(SL.map(([x, z]) => [x, z + beach / 2]), beach, 0.024), pal.sand);
+        const shoreEnds = [terrain.shoreLine[0], terrain.shoreLine[terrain.shoreLine.length - 1]].map((p) => Math.atan2(p[1], p[0]));
+        falls.push([shoreEnds[0] < 0 ? shoreEnds[0] : shoreEnds[0] - Math.PI * 2, shoreEnds[1]]);
     }
     let waterMat = null;
     if (waterParts.length) {
         const wg = track(mergeGeometries(waterParts.map((g) => (g.index ? g.toNonIndexed() : g)), false));
         waterParts.forEach((g) => g.dispose());
-        waterMat = track(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.05, emissive: 0x0b3d52, emissiveIntensity: 0.15 }));
+        waterMat = track(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28, metalness: 0.02, emissive: 0x0b4a5a, emissiveIntensity: 0.12 }));
         const waterMesh = new THREE.Mesh(wg, waterMat);
         waterMesh.receiveShadow = !low;
         root.add(waterMesh);
     }
 
+    /* ---------- waterfalls over the rim ---------- */
+    let fallTex = null;
+    const foam = [];
+    if (falls.length) {
+        const parts = falls.map(([a0, a1]) => waterfallGeometry(THREE, R, a0, a1));
+        const fg = track(mergeGeometries(parts, false));
+        parts.forEach((g) => g.dispose());
+        fallTex = track(waterfallTexture(THREE, rand));
+        const fallMat = track(new THREE.MeshLambertMaterial({ map: fallTex, transparent: true, side: THREE.DoubleSide, emissive: 0xbfe6ee, emissiveIntensity: 0.25, depthWrite: false }));
+        const fallMesh = new THREE.Mesh(fg, fallMat);
+        fallMesh.renderOrder = 1;
+        root.add(fallMesh);
+        falls.forEach(([a0, a1]) => {
+            const n = Math.max(2, Math.min(low ? 8 : 16, Math.round(((a1 - a0) * R) / 0.55)));
+            for (let i = 0; i <= n; i += 1) {
+                const a = a0 + ((a1 - a0) * i) / n;
+                const rr = rimRadius(R, a) * 1.045;
+                foam.push({ x: Math.cos(a) * rr, z: Math.sin(a) * rr, s: rand(0.32, 0.6), ph: rng() * 6 });
+            }
+        });
+    }
+
     /* ---------- roads ---------- */
     const roadLanes = [];
     const addRoadLine = (fixed, alongX) => {
-        const min = alongX ? base.minX + 0.5 : base.minZ + 0.5;
-        const max = alongX ? base.maxX - 0.5 : base.maxZ - 0.5;
+        const min = -R;
+        const max = R;
         let segStart = null;
+        let gapStart = null; // canal being crossed: a plank bridge fills the gap
         const step = 0.2;
         const flush = (endV) => {
             if (segStart === null || endV - segStart < 0.6) { segStart = null; return; }
@@ -518,11 +547,23 @@ export function buildDiorama(THREE, opts) {
         for (let t = min; t <= max + 1e-6; t += step) {
             const x = alongX ? t : fixed;
             const z = alongX ? fixed : t;
-            const ok = terrain.roadValid(x, z);
+            const wet = terrain.inCanal(x, z, 0.1);
+            const ok = terrain.roadValid(x, z) && !wet;
+            if (wet && gapStart === null && segStart !== null) gapStart = t;
+            if (ok && gapStart !== null) {
+                const mid = (gapStart + t) / 2;
+                const len = t - gapStart + 0.5;
+                batch.add(P.boxC, alongX ? [mid, 0.13, fixed] : [fixed, 0.13, mid], alongX ? [len, 0.07, terrain.roadW] : [terrain.roadW, 0.07, len], null, 0xb58a56);
+                [-1, 1].forEach((s) => {
+                    const o = fixed + (s * terrain.roadW) / 2;
+                    batch.add(P.boxC, alongX ? [mid, 0.24, o] : [o, 0.24, mid], alongX ? [len, 0.04, 0.04] : [0.04, 0.04, len], null, 0x8a5a34);
+                });
+                gapStart = null;
+            }
             if (ok && segStart === null) segStart = t;
             if (!ok && segStart !== null) flush(t - step);
         }
-        flush(max);
+        if (segStart !== null) flush(max);
     };
     if (cfg.roads) {
         cfg.roads.alongX.forEach((z) => addRoadLine(z, true));
@@ -536,7 +577,7 @@ export function buildDiorama(THREE, opts) {
         ringLane = ring;
     }
     if (terrain.shoreRoadLine && terrain.shoreRoadLine.length > 1) {
-        batch.addGeometry(ribbonGeometry(THREE, terrain.shoreRoadLine, terrain.roadW + 0.1, 0.04), pal.road);
+        batch.addGeometry(ribbonGeometry(THREE, terrain.shoreRoadLine, terrain.roadW, 0.04), pal.road);
         roadLanes.push(terrain.shoreRoadLine);
     }
 
@@ -544,7 +585,7 @@ export function buildDiorama(THREE, opts) {
     const addTree = (x, z, scale = 1, kind = null) => {
         const k = kind || (rng() < 0.22 ? 'pine' : 'round');
         const trunkH = 0.28 * scale;
-        batch.add(P.cyl6, [x, 0.02, z], [0.12 * scale, trunkH + 0.1, 0.12 * scale], null, 0xb39a85);
+        batch.add(P.cyl6, [x, 0.02, z], [0.12 * scale, trunkH + 0.1, 0.12 * scale], null, 0x8f6a48);
         if (k === 'pine') {
             const g = pick(pal.pines);
             batch.add(P.cone, [x, trunkH, z], [0.62 * scale, 0.7 * scale, 0.62 * scale], [0, rng() * 3, 0], g);
@@ -575,23 +616,31 @@ export function buildDiorama(THREE, opts) {
     };
 
     /* ---------- background buildings (neutral) ---------- */
-    const addWindowsFront = (x, z, w, d, h, floors) => {
-        const cols = Math.max(1, Math.round(w / 0.32));
+    const HALF_PI = Math.PI / 2;
+    const addWindows = (x, z, w, d, h, floors) => {
+        const cols = Math.max(1, Math.round(w / 0.3));
+        const deep = Math.max(1, Math.round(d / 0.42));
         for (let f = 0; f < floors; f += 1) {
-            const y = 0.18 + f * (h / floors);
-            if (y + 0.2 > h) break;
+            const y = 0.26 + f * (h / floors);
+            if (y + 0.1 > h) break;
             for (let c = 0; c < cols; c += 1) {
                 const wx = x - w / 2 + (w / cols) * (c + 0.5);
-                batch.add(P.box, [wx, y, z + d / 2 + 0.005], [Math.min(0.16, (w / cols) * 0.55), 0.17, 0.02], null, pal.windows);
+                const ww = Math.min(0.15, (w / cols) * 0.55);
+                glass.add(P.quad, [wx, y, z + d / 2 + 0.008], [ww, 0.17, 1], null, pal.windows);
+                glass.add(P.quad, [wx, y, z - d / 2 - 0.008], [ww, 0.17, 1], [0, Math.PI, 0], pal.windows);
             }
-            batch.add(P.box, [x + w / 2 + 0.005, y, z], [0.02, 0.17, Math.min(0.16, d * 0.3)], null, pal.windows);
+            for (let c = 0; c < deep; c += 1) {
+                const wz = z - d / 2 + (d / deep) * (c + 0.5);
+                glass.add(P.quad, [x + w / 2 + 0.008, y, wz], [0.14, 0.17, 1], [0, HALF_PI, 0], pal.windows);
+                glass.add(P.quad, [x - w / 2 - 0.008, y, wz], [0.14, 0.17, 1], [0, -HALF_PI, 0], pal.windows);
+            }
         }
     };
 
     const tubeHouse = (x, z) => {
-        const w = rand(0.5, 0.68);
-        const d = rand(0.75, 1.05);
-        const h = rand(0.7, 1.5);
+        const w = rand(0.44, 0.6);
+        const d = rand(0.62, 0.86);
+        const h = rand(0.55, 1.15);
         const wall = pick(pal.walls);
         batch.add(P.box, [x, 0, z], [w, h, d], null, wall);
         if (rng() < 0.72) {
@@ -600,33 +649,51 @@ export function buildDiorama(THREE, opts) {
             batch.add(P.box, [x, h, z], [w + 0.04, 0.05, d + 0.04], null, 0xeee8dd);
             batch.add(P.box, [x - w * 0.15, h, z - d * 0.15], [w * 0.5, 0.22, d * 0.4], null, wall);
         }
-        addWindowsFront(x, z, w, d, h, Math.max(1, Math.round(h / 0.42)));
+        addWindows(x, z, w, d, h, Math.max(1, Math.round(h / 0.42)));
         shadowSpots.push([x + 0.1, z + 0.08, w * 0.85, d * 0.8, 0.75]);
         return Math.max(w, d) / 2;
     };
 
     const villa = (x, z) => {
-        const w = rand(0.95, 1.35);
-        const d = rand(0.85, 1.2);
-        const h = rand(0.8, 1.1);
+        const w = rand(0.75, 1.05);
+        const d = rand(0.7, 0.95);
+        const h = rand(0.6, 0.9);
         batch.add(P.box, [x, 0, z], [w, h, d], null, pick(pal.villaWalls));
         batch.add(P.box, [x, h - 0.06, z], [w + 0.08, 0.06, d + 0.08], null, 0xfbf8f2);
         batch.add(P.hip, [x, h, z], [w * 1.08, rand(0.4, 0.55), d * 1.08], null, pick(pal.roofs));
-        addWindowsFront(x, z, w, d, h, 2);
+        addWindows(x, z, w, d, h, 2);
         shadowSpots.push([x + 0.15, z + 0.1, w * 0.85, d * 0.85, 0.75]);
         return Math.max(w, d) / 2;
     };
 
     const tower = (x, z) => {
-        const w = rand(0.95, 1.35);
-        const d = rand(0.95, 1.35);
-        const h = rand(1.8, 4.0);
+        const w = rand(0.75, 1.05);
+        const d = rand(0.75, 1.05);
+        const h = rand(1.4, cfg.biome === 'modern' ? 3.4 : 2.6);
         const col = pick(pal.towers);
         batch.add(P.box, [x, 0, z], [w, h, d], null, col);
-        const band = lighten(THREE, col, -0.08);
-        for (let y = 0.35; y < h - 0.2; y += 0.34) batch.add(P.box, [x, y, z], [w + 0.03, 0.1, d + 0.03], null, band);
+        [[0, z + d / 2, w], [Math.PI, z - d / 2, w]].forEach(([ry, zz, ww]) => {
+            for (let y = 0.3; y < h - 0.12; y += 0.27) glass.add(P.quad, [x, y, zz + (ry ? -0.008 : 0.008)], [ww * 0.84, 0.14, 1], [0, ry, 0], pal.windows);
+        });
+        [[HALF_PI, x + w / 2 + 0.008], [-HALF_PI, x - w / 2 - 0.008]].forEach(([ry, xx]) => {
+            for (let y = 0.3; y < h - 0.12; y += 0.27) glass.add(P.quad, [xx, y, z], [d * 0.84, 0.14, 1], [0, ry, 0], pal.windows);
+        });
         batch.add(P.box, [x, h, z], [w * 0.6, 0.2, d * 0.6], null, 0xf6f7f8);
         shadowSpots.push([x + 0.2, z + 0.15, w * 0.95, d * 0.95, 0.85]);
+        return Math.max(w, d) / 2;
+    };
+
+    /** Mekong house on posts, with a palm-leaf roof. */
+    const stiltHouse = (x, z) => {
+        const w = rand(0.7, 0.95);
+        const d = rand(0.6, 0.78);
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => batch.add(P.box, [x + sx * w * 0.42, 0, z + sz * d * 0.42], [0.06, 0.24, 0.06], null, 0x7a5433));
+        batch.add(P.box, [x, 0.22, z], [w * 1.1, 0.05, d * 1.12], null, 0xa87846);
+        batch.add(P.box, [x, 0.27, z], [w * 0.92, 0.36, d * 0.86], null, pick(pal.walls));
+        batch.add(P.gable, [x, 0.6, z], [d * 1.25, 0.36, w * 1.2], [0, HALF_PI, 0], pick(pal.roofs));
+        glass.add(P.quad, [x + w * 0.2, 0.46, z + d * 0.43 + 0.008], [0.15, 0.16, 1], null, pal.windows);
+        batch.add(P.box, [x - w * 0.14, 0.27, z + d * 0.43], [0.16, 0.26, 0.02], null, 0x6b4527);
+        shadowSpots.push([x + 0.1, z + 0.08, w * 0.7, d * 0.7, 0.6]);
         return Math.max(w, d) / 2;
     };
 
@@ -659,15 +726,17 @@ export function buildDiorama(THREE, opts) {
     /* ---------- mountains (highland) ---------- */
     terrain.mountains.forEach((m) => {
         const [x, z] = m.at;
-        batch.add(P.blob1, [x, -0.3, z], [m.r * 2.1, m.h * 1.4, m.r * 1.8], [0, rng() * 3, 0], pal.grassDark);
-        batch.add(P.blob1, [x - m.r * 0.3, m.h * 0.25, z + 0.2], [m.r * 1.1, m.h * 0.9, m.r], [0, rng() * 3, 0], lighten(THREE, pal.grassDark, -0.04));
-        batch.add(P.blob1, [x + m.r * 0.35, m.h * 0.05, z - 0.3], [m.r * 1.2, m.h * 0.7, m.r * 1.1], [0, rng() * 3, 0], pal.grass);
+        const face = lighten(THREE, pal.rock, -0.05);
+        batch.add(P.cone, [x, -0.1, z], [m.r * 1.9, m.h, m.r * 1.75], [0, rng() * 3, 0], (px, py, pz, ny) => (py > m.h * 0.66 ? pal.rock : ny > 0.62 ? pal.grassDark : face));
+        batch.add(P.cone, [x - m.r * 0.5, -0.1, z + m.r * 0.25], [m.r * 1.2, m.h * 0.66, m.r * 1.2], [0, rng() * 3, 0], pal.grassDark);
+        batch.add(P.cone, [x + m.r * 0.5, -0.1, z + m.r * 0.15], [m.r * 1.25, m.h * 0.58, m.r * 1.2], [0, rng() * 3, 0], lighten(THREE, pal.grassDark, -0.04));
+        batch.add(P.blob1, [x, -0.25, z], [m.r * 2.1, m.h * 0.45, m.r * 2.0], [0, rng() * 3, 0], pal.grass);
         const n = low ? 5 : 9;
         for (let i = 0; i < n; i += 1) {
-            const a = rand(0.3, Math.PI - 0.3);
+            const a = rand(0, Math.PI * 2);
             const px = x + Math.cos(a) * m.r * rand(0.95, 1.15);
             const pz = z + Math.sin(a) * m.r * 0.9 * rand(0.95, 1.1);
-            if (terrain.insideBase(px, pz, 0.4) && !terrain.inWater(px, pz, 0.3)) addTree(px, pz, rand(0.7, 1.0), 'pine');
+            if (terrain.insideBase(px, pz, 0.4) && !terrain.inWater(px, pz, 0.3)) addTree(px, pz, rand(0.65, 0.95), 'pine');
         }
         shadowSpots.push([x + 0.4, z + 0.3, m.r * 1.2, m.r, 0.5]);
     });
@@ -792,25 +861,36 @@ export function buildDiorama(THREE, opts) {
         headland: ({ at }) => {
             // the green hilly peninsula reaching into the sea
             const [x, z] = at;
-            batch.add(P.blob1, [x, -0.2, z], [3.6, 2.4, 2.8], [0, 0.4, 0], pal.grassDark);
-            batch.add(P.blob1, [x + 0.6, 0.2, z + 0.5], [2.2, 1.5, 1.8], [0, 1.1, 0], pal.grass);
+            batch.add(P.blob1, [x, -0.2, z], [2.8, 1.9, 2.2], [0, 0.4, 0], pal.grassDark);
+            batch.add(P.blob1, [x + 0.5, 0.1, z + 0.4], [1.8, 1.2, 1.5], [0, 1.1, 0], pal.grass);
+            batch.add(P.blob1, [x - 0.9, -0.1, z - 0.4], [1.2, 1.1, 1.0], [0, 0.7, 0], pal.rock);
             for (let i = 0; i < 7; i += 1) {
                 const a = rand(0, Math.PI * 2);
-                const px = x + Math.cos(a) * rand(1.4, 1.9);
-                const pz = z + Math.sin(a) * rand(1.1, 1.5);
+                const px = x + Math.cos(a) * rand(1.1, 1.5);
+                const pz = z + Math.sin(a) * rand(0.9, 1.2);
                 if (terrain.insideBase(px, pz, 0.3)) addTree(px, pz, rand(0.6, 0.85), 'pine');
             }
-            reserve(x, z, 1.9);
-            shadowSpots.push([x + 0.4, z + 0.3, 2.0, 1.6, 0.5]);
+            reserve(x, z, 1.6);
+            shadowSpots.push([x + 0.3, z + 0.2, 1.6, 1.3, 0.5]);
         },
         lighthouse: ({ at }) => {
             const [x, z] = at;
             batch.add(P.cyl, [x, 0.6, z], [0.5, 0.12, 0.5], null, pal.stone);
             batch.add(P.cyl12, [x, 0.72, z], [0.34, 1.1, 0.34], null, 0xf7f5f0);
-            batch.add(P.cyl12, [x, 1.1, z], [0.36, 0.18, 0.36], null, 0xe5a99c);
+            batch.add(P.cyl12, [x, 1.1, z], [0.36, 0.18, 0.36], null, 0xd6402f);
             batch.add(P.cyl12, [x, 1.82, z], [0.4, 0.06, 0.4], null, 0xdedad2);
             batch.add(P.cyl12, [x, 1.88, z], [0.24, 0.22, 0.24], null, 0xfff3c4);
-            batch.add(P.cone, [x, 2.1, z], [0.36, 0.26, 0.36], null, 0xe5a99c);
+            batch.add(P.cone, [x, 2.1, z], [0.36, 0.26, 0.36], null, 0xd6402f);
+        },
+        /** limestone islet standing in the sea */
+        karst: ({ at, s: k = 1 }) => {
+            const [x, z] = at;
+            if (!terrain.insideBase(x, z, 0.5)) return;
+            [[0, 0, 0.8, 1.7], [0.42, 0.18, 0.6, 1.1], [-0.38, 0.12, 0.56, 1.25]].forEach(([dx, dz, w, h]) => {
+                batch.add(P.cyl6, [x + dx * k, -0.02, z + dz * k], [w * k, h * 0.66 * k, w * 0.9 * k], [0, rng() * 3, 0], pal.rock);
+                batch.add(P.blob1, [x + dx * k, h * 0.68 * k, z + dz * k], [w * 1.12 * k, h * 0.5 * k, w * 1.02 * k], [0, rng() * 3, 0], pick(pal.trees));
+            });
+            shadowSpots.push([x + 0.1, z + 0.1, 0.8 * k, 0.6 * k, 0.6]);
         },
         fountain: ({ at }) => {
             const [x, z] = at;
@@ -833,7 +913,7 @@ export function buildDiorama(THREE, opts) {
     (cfg.river?.bridges || []).forEach((br) => {
         const zc = terrain.riverZAt(br.x);
         if (zc == null) return;
-        const half = cfg.river.width / 2 + 0.9;
+        const half = cfg.river.width / 2 + 0.55;
         const z0 = zc - half;
         const z1 = zc + half;
         const x = br.x;
@@ -841,11 +921,11 @@ export function buildDiorama(THREE, opts) {
         const grey = 0xb8b8b4;
         batch.add(P.boxC, [x, deckY, zc], [0.82, 0.08, z1 - z0], null, grey);
         batch.add(P.boxC, [x, deckY + 0.045, zc], [0.62, 0.02, z1 - z0], null, pal.road);
-        batch.add(P.boxC, [x, deckY / 2, z1 + 0.5], [0.82, 0.08, 1.15], [Math.atan2(deckY, 1.1), 0, 0], grey);
-        batch.add(P.boxC, [x, deckY / 2, z0 - 0.5], [0.82, 0.08, 1.15], [-Math.atan2(deckY, 1.1), 0, 0], grey);
+        batch.add(P.boxC, [x, deckY / 2, z1 + 0.4], [0.82, 0.08, 0.95], [Math.atan2(deckY, 0.85), 0, 0], grey);
+        batch.add(P.boxC, [x, deckY / 2, z0 - 0.4], [0.82, 0.08, 0.95], [-Math.atan2(deckY, 0.85), 0, 0], grey);
         for (let pz = z0 + 0.6; pz < z1 - 0.3; pz += 1.1) batch.add(P.cyl, [x, -0.1, pz], [0.22, deckY + 0.1, 0.22], null, 0xd3cfc6);
         if (br.style === 'truss') {
-            const rust = 0xa8968a;
+            const rust = 0x8f6248;
             [-0.42, 0.42].forEach((ox) => {
                 batch.add(P.boxC, [x + ox, deckY + 0.55, zc], [0.05, 0.05, z1 - z0], null, rust);
                 const n = Math.round((z1 - z0) / 0.55);
@@ -856,22 +936,35 @@ export function buildDiorama(THREE, opts) {
                 }
             });
             for (let pz = z0; pz <= z1; pz += 1.1) batch.add(P.boxC, [x, deckY + 0.55, pz], [0.86, 0.04, 0.04], null, rust);
+        } else if (br.style === 'cable') {
+            // cable-stayed: two pylons with fans of cables
+            const white = 0xf4f1ea;
+            [zc - half * 0.42, zc + half * 0.42].forEach((pz) => {
+                [-0.42, 0.42].forEach((ox) => batch.add(P.box, [x + ox, 0, pz], [0.1, deckY + 1.75, 0.12], null, white));
+                [deckY + 0.95, deckY + 1.6].forEach((y) => batch.add(P.box, [x, y, pz], [0.84, 0.08, 0.1], null, white));
+                [-0.42, 0.42].forEach((ox) => [-1, 1].forEach((side) => [0.35, 0.7, 1.05].forEach((reach, k) => {
+                    const top = deckY + 1.2 + k * 0.2;
+                    batch.add(P.boxC, [x + ox, (top + deckY) / 2, pz + (side * reach) / 2], [0.02, Math.hypot(reach, top - deckY), 0.02], [side * -Math.atan2(reach, top - deckY), 0, 0], 0xf2d58a);
+                })));
+            });
         } else {
             batch.add(P.boxC, [x - 0.4, deckY + 0.1, zc], [0.04, 0.12, z1 - z0], null, 0xf1ece0);
             batch.add(P.boxC, [x + 0.4, deckY + 0.1, zc], [0.04, 0.12, z1 - z0], null, 0xf1ece0);
         }
-        roadLanes.push([[x, z1 + 1.0], [x, z0 - 1.0]]);
+        const foot = z1 + 0.8;
+        roadLanes.push([[x, foot], [x, z0 - 0.8]]);
         const avenue = (cfg.roads?.alongX || []).filter((rz) => rz > z1).sort((a, b) => a - b)[0];
         if (avenue != null) {
-            const len = avenue - (z1 + 1.0);
+            const len = avenue - foot;
             if (len > 0.2) {
-                batch.add(P.boxC, [x, 0.04, z1 + 1.0 + len / 2], [terrain.roadW, 0.03, len], null, pal.road);
-                roadLanes.push([[x, avenue], [x, z1 + 1.0]]);
+                batch.add(P.boxC, [x, 0.04, foot + len / 2], [terrain.roadW, 0.03, len], null, pal.road);
+                roadLanes.push([[x, avenue], [x, foot]]);
             }
         }
-        if (z0 - 1.0 > base.minZ + 0.5 && !terrain.mountainAt(x, z0 - 1.5, 0)) {
-            const len = (z0 - 1.0) - (base.minZ + 0.6);
-            batch.add(P.boxC, [x, 0.04, base.minZ + 0.6 + len / 2], [terrain.roadW, 0.03, len], null, pal.road);
+        const farEnd = -Math.sqrt(Math.max(0, R * R - x * x)) + 0.5;
+        if (z0 - 0.8 > farEnd && !terrain.mountainAt(x, z0 - 1.2, 0)) {
+            const len = z0 - 0.8 - farEnd;
+            batch.add(P.boxC, [x, 0.04, farEnd + len / 2], [terrain.roadW, 0.03, len], null, pal.road);
         }
         reserve(x, z1 + 0.6, 0.6);
         reserve(x, z0 - 0.6, 0.6);
@@ -880,11 +973,11 @@ export function buildDiorama(THREE, opts) {
     /* ---------- lakeside trees ---------- */
     if (cfg.lake && cfg.lake.lakesideTrees) {
         const L = cfg.lake;
-        const n = low ? 26 : 40;
+        const n = low ? 20 : 32;
         for (let i = 0; i < n; i += 1) {
             const a = (i / n) * Math.PI * 2 + rand(-0.04, 0.04);
-            const px = L.center[0] + Math.cos(a) * (L.rx + 0.62);
-            const pz = L.center[1] + Math.sin(a) * (L.rz + 0.62);
+            const px = L.center[0] + Math.cos(a) * (L.rx + 0.46);
+            const pz = L.center[1] + Math.sin(a) * (L.rz + 0.46);
             if (!isFree(px, pz, 0.2) || !routeClear(px, pz, 0.1)) continue;
             addTree(px, pz, rand(0.55, 0.75), cfg.biome === 'highland' ? 'pine' : rng() < 0.15 ? 'pine' : 'round');
         }
@@ -913,15 +1006,18 @@ export function buildDiorama(THREE, opts) {
 
     /* ---------- districts ---------- */
     const SPEC = {
-        oldQuarter: { cell: 0.78, make: tubeHouse, tree: 0.06 },
-        villas: { cell: 1.55, make: villa, tree: 0.35 },
-        modern: { cell: 1.75, make: (x, z) => (rng() < 0.75 ? tower(x, z) : villa(x, z)), tree: 0.2 },
-        mixed: { cell: 1.05, make: (x, z) => (rng() < 0.6 ? tubeHouse(x, z) : villa(x, z)), tree: 0.18 },
+        oldQuarter: { cell: 0.72, make: tubeHouse, tree: 0.06 },
+        villas: { cell: 1.25, make: villa, tree: 0.35 },
+        modern: { cell: 1.35, make: (x, z) => (rng() < 0.75 ? tower(x, z) : villa(x, z)), tree: 0.2 },
+        mixed: { cell: 0.95, make: (x, z) => (rng() < 0.6 ? tubeHouse(x, z) : villa(x, z)), tree: 0.18 },
         park: { cell: 0.9, make: null, tree: 0.75 },
         riverbank: { cell: 1.0, make: (x, z) => tubeHouse(x, z), tree: 0.7 },
         forest: { cell: 0.8, make: null, tree: 0.8, treeKind: 'pine' },
         flowers: { cell: 1.5, make: greenhouse, tree: 0.25 },
-        terraces: { cell: 2.6, make: null, tree: 0, terrace: true },
+        terraces: { cell: 2.2, make: null, tree: 0, terrace: true },
+        stilts: { cell: 1.25, make: stiltHouse, tree: 0.35, treeKind: 'palm' },
+        orchard: { cell: 0.74, make: null, tree: 1, orderly: true },
+        paddies: { cell: 1.3, paddy: true },
     };
     const lowFactor = low ? 0.62 : 1;
     const treeKind = (spec) => spec.treeKind || (cfg.biome === 'highland' ? (rng() < 0.6 ? 'pine' : 'round') : cfg.biome === 'coastal' && rng() < 0.3 ? 'palm' : null);
@@ -948,31 +1044,75 @@ export function buildDiorama(THREE, opts) {
         for (let z = z0 + spec.cell / 2; z < z1; z += spec.cell) {
             for (let x = x0 + spec.cell / 2; x < x1; x += spec.cell) {
                 if (rng() > d.density * lowFactor) continue;
-                const jx = x + rand(-0.12, 0.12) * spec.cell;
-                const jz = z + rand(-0.12, 0.12) * spec.cell;
+                const jitter = spec.orderly || spec.paddy ? 0 : 0.12;
+                const jx = x + rand(-jitter, jitter) * spec.cell;
+                const jz = z + rand(-jitter, jitter) * spec.cell;
+                if (spec.paddy) {
+                    // flooded rice fields between low dykes
+                    if (!canBuild(jx, jz, 0.6)) continue;
+                    batch.add(P.box, [jx, 0.0, jz], [1.24, 0.05, 1.24], null, pal.sand);
+                    batch.add(P.box, [jx, 0.01, jz], [1.12, 0.06, 1.12], null, pick(pal.terrace || [pal.grass]));
+                    for (let k = -2; k <= 2; k += 1) batch.add(P.box, [jx, 0.05, jz + k * 0.21], [1.0, 0.06, 0.06], null, 0x86b53f);
+                    continue;
+                }
                 if (spec.terrace) {
-                    if (canBuild(jx, jz, 1.0)) terraceHill(jx, jz, rand(1.0, 1.25));
+                    if (canBuild(jx, jz, 0.9)) terraceHill(jx, jz, rand(0.9, 1.1));
                     continue;
                 }
                 const isTree = !spec.make || rng() < spec.tree;
-                const rad = isTree ? 0.32 : spec.cell * 0.42;
+                const rad = isTree ? 0.3 : spec.cell * 0.37;
                 if (!canBuild(jx, jz, rad)) continue;
                 if (isTree) {
                     addTree(jx, jz, rand(0.7, 1.15), treeKind(spec));
                     reserve(jx, jz, 0.3);
                 } else {
                     const used = spec.make(jx, jz);
-                    reserve(jx, jz, used * 0.95);
+                    reserve(jx, jz, used * 0.78);
                 }
             }
         }
     });
 
+    /* ---------- fill the gaps: houses on paving, trees on grass ---------- */
+    const decor = cfg.decor || {};
+    [decor.tent, decor.telescope].forEach((at) => { if (at) reserve(at[0], at[1], 0.75); });
+    const paved = cfg.districts.filter((d) => !GREEN_KINDS.includes(d.kind));
+    for (let i = 0; i < (low ? 420 : 1100); i += 1) {
+        const a = rng() * Math.PI * 2;
+        const d = Math.sqrt(rng()) * R * 0.95;
+        const x = Math.cos(a) * d;
+        const z = Math.sin(a) * d;
+        const town = paved.find(({ rect: [x0, x1, z0, z1] }) => x > x0 && x < x1 && z > z0 && z < z1);
+        if (town && rng() < 0.62) {
+            if (canBuild(x, z, 0.3)) reserve(x, z, tubeHouse(x, z) * 0.78);
+        } else if (canBuild(x, z, 0.24)) {
+            addTree(x, z, rand(0.5, 0.95), treeKind({}));
+            reserve(x, z, 0.24);
+        }
+    }
+
+    /* ---------- explorer's props ---------- */
+    if (decor.tent) {
+        const [x, z] = decor.tent;
+        batch.add(P.gable, [x, 0.02, z], [0.85, 0.6, 1.0], [0, 0.5, 0], 0xf0dcae);
+        batch.add(P.box, [x + 0.24, 0.02, z + 0.45], [0.2, 0.36, 0.03], [0, 0.5, 0], 0x9b7a4c);
+        batch.add(P.cyl6, [x + 0.95, 0, z + 0.55], [0.3, 0.05, 0.3], null, 0x8f8a7c);
+        batch.add(P.cone, [x + 0.95, 0.04, z + 0.55], [0.16, 0.26, 0.16], null, 0xff9a2e);
+        shadowSpots.push([x + 0.1, z + 0.1, 0.7, 0.7, 0.6]);
+    }
+    if (decor.telescope) {
+        const [x, z] = decor.telescope;
+        [0, 2.1, 4.2].forEach((a) => batch.add(P.boxC, [x + Math.cos(a) * 0.12, 0.26, z + Math.sin(a) * 0.12], [0.04, 0.56, 0.04], [Math.sin(a) * -0.4, 0, Math.cos(a) * 0.4], 0x7a5433));
+        batch.add(P.boxC, [x, 0.6, z], [0.72, 0.16, 0.16], [0, 0.7, 0.35], 0xc9973f);
+        batch.add(P.boxC, [x + 0.24, 0.72, z - 0.2], [0.14, 0.22, 0.22], [0, 0.7, 0.35], 0x8a6326);
+        shadowSpots.push([x + 0.06, z + 0.06, 0.35, 0.3, 0.6]);
+    }
+
     /* ---------- checkpoint pads (static) ---------- */
     placed.forEach((p) => {
-        batch.add(P.cyl12, [p.x, 0, p.z], [2.3, 0.1, 2.3], null, 0xfbf8f1);
-        batch.add(P.cyl12, [p.x, 0.1, p.z], [1.9, 0.035, 1.9], null, 0xf1ebdf);
-        shadowSpots.push([p.x + 0.08, p.z + 0.06, 1.2, 1.2, 0.35]);
+        batch.add(P.cyl12, [p.x, 0, p.z], [2.05, 0.09, 2.05], null, 0xf7eccd);
+        batch.add(P.cyl12, [p.x, 0.09, p.z], [1.78, 0.03, 1.78], null, 0xe6cf9a);
+        shadowSpots.push([p.x + 0.08, p.z + 0.06, 1.05, 1.05, 0.35]);
     });
 
     /* ---------- build the static background mesh ---------- */
@@ -982,22 +1122,32 @@ export function buildDiorama(THREE, opts) {
     staticMesh.castShadow = !low;
     staticMesh.receiveShadow = !low;
     root.add(staticMesh);
+    const glassGeo = glass.build();
+    let glassMat = null;
+    if (glassGeo) {
+        track(glassGeo);
+        glassMat = track(new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0xffc766, emissiveIntensity: 0 }));
+        root.add(new THREE.Mesh(glassGeo, glassMat));
+    }
 
     /* ---------- the chosen places: vivid hero buildings ---------- */
     const heroMat = track(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, emissive: 0xffffff, emissiveIntensity: 0.06 }));
     const heroes = placed.map((p, i) => {
         const kind = kinds[i] || 'sight';
         const hb = makeBatch(THREE);
-        const height = buildHero(THREE, P, hb, kind);
+        const model = LANDMARK_MODELS[landmarks[i]];
+        const rawHeight = model ? model(makeDrawer(P, hb)) : buildHero(THREE, P, hb, kind);
+        const height = rawHeight * HERO_SCALE;
         const g = track(hb.build());
         const mesh = new THREE.Mesh(g, heroMat);
         mesh.position.set(p.x, 0.12, p.z);
-        mesh.rotation.y = Math.round(rand(-1, 1)) * 0.25;
+        mesh.scale.setScalar(HERO_SCALE);
+        mesh.rotation.y = Math.round(rand(-1, 1)) * 0.2;
         mesh.castShadow = !low;
         mesh.receiveShadow = !low;
         root.add(mesh);
         let wheel = null;
-        if (kind === 'fun') {
+        if (kind === 'fun' && !model) {
             const wb = makeBatch(THREE);
             const k = STOP_KINDS.fun;
             wb.add(P.torus, [0, 0, 0], [1.1, 1.1, 1.1], null, k.hex);
@@ -1010,7 +1160,7 @@ export function buildDiorama(THREE, opts) {
             wheel.position.set(0.42, 1.12, -0.12);
             mesh.add(wheel);
         }
-        return { mesh, wheel, height: height + 0.12, kind };
+        return { mesh, wheel, height: height + 0.12, kind, model: !!model };
     });
 
     /* ---------- contact shadows (one mesh of soft blobs) ---------- */
@@ -1046,47 +1196,55 @@ export function buildDiorama(THREE, opts) {
         root.add(contact);
     }
 
-    /* ---------- route 1 → 2 → … → n: glowing tube + ground glow + running dots ---------- */
-    const routeObjs = {};
-    if (route.length >= 2) {
-        const pts3 = route.map((p) => new THREE.Vector3(p[0], 0.2, p[1]));
-        const curve = new THREE.CatmullRomCurve3(pts3, false, 'centripetal');
-        const len = polylineLength(route);
-        const segs = Math.min(900, Math.max(60, Math.round(len * 10)));
-        const core = new THREE.Mesh(
-            track(new THREE.TubeGeometry(curve, segs, 0.06, 6, false)),
-            track(new THREE.MeshBasicMaterial({ color: 0xfffbe6 })),
-        );
-        const glowMat = track(new THREE.MeshBasicMaterial({ color: 0x3fe0ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
-        const glow = new THREE.Mesh(track(new THREE.TubeGeometry(curve, segs, 0.18, 8, false)), glowMat);
-        const stripe = track(stripeTexture(THREE));
-        const groundMat = track(new THREE.MeshBasicMaterial({ map: stripe, color: 0x2fd8ff, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }));
-        const groundGlow = new THREE.Mesh(track(ribbonGeometry(THREE, route, 1.1, 0.075)), groundMat);
-        groundGlow.renderOrder = 2;
-        glow.renderOrder = 3;
-        root.add(core, glow, groundGlow);
-
-        const sampler = makePolylineSampler(route);
-        const dotCount = Math.max(10, Math.min(low ? 40 : 80, Math.round(len * 1.6)));
-        const dotGeo = track(new THREE.IcosahedronGeometry(0.075, 1));
-        const dotMat = track(new THREE.MeshBasicMaterial({ color: 0xffffff }));
-        const dots = new THREE.InstancedMesh(dotGeo, dotMat, dotCount);
-        const haloTex = track(radialTexture(THREE, 'rgba(255,255,255,1)', 'rgba(255,255,255,0)'));
-        const haloMat = track(new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-        const halos = new THREE.InstancedMesh(track(new THREE.PlaneGeometry(0.55, 0.55)), haloMat, dotCount);
-        const cGold = new THREE.Color(0xffd54a);
-        const cCyan = new THREE.Color(0x5ff2ff);
-        for (let i = 0; i < dotCount; i += 1) {
-            const cc = i % 3 === 0 ? cCyan : cGold;
-            dots.setColorAt(i, cc);
-            halos.setColorAt(i, cc);
+    /* ---------- route 1 → 2 → … → n: golden dashes with arrows ---------- */
+    const haloTex = track(radialTexture(THREE, 'rgba(255,255,255,1)', 'rgba(255,255,255,0)'));
+    const legState = (i) => {
+        if (statuses[i] === 'done' && statuses[i + 1] === 'done') return 'done';
+        return statuses[i + 1] === 'current' || (i === 0 && statuses[0] === 'current') ? 'active' : 'ahead';
+    };
+    const trail = legs.map((leg, i) => {
+        const sampler = makePolylineSampler(leg);
+        // start and end at the edge of the pads
+        const trim = Math.min(0.42, 1.0 / sampler.total);
+        const span = sampler.total * (1 - 2 * trim);
+        return { state: legState(i), sampler, trim, count: Math.max(2, Math.round(span / 0.56)) };
+    }).filter((l) => l.sampler.total > 0.3);
+    let dashes = null;
+    let arrows = null;
+    let glowMat = null;
+    if (trail.length) {
+        const total = trail.reduce((n, l) => n + l.count, 0);
+        const dashMat = track(new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        dashes = new THREE.InstancedMesh(track(new THREE.BoxGeometry(0.15, 0.04, 0.34)), dashMat, total);
+        const tri = new THREE.Shape();
+        tri.moveTo(0, 0.34);
+        tri.lineTo(0.27, -0.18);
+        tri.lineTo(0, -0.06);
+        tri.lineTo(-0.27, -0.18);
+        tri.closePath();
+        const arrowGeo = track(new THREE.ExtrudeGeometry(tri, { depth: 0.04, bevelEnabled: false }).rotateX(-Math.PI / 2).rotateY(Math.PI));
+        arrows = new THREE.InstancedMesh(arrowGeo, dashMat, trail.length * 2);
+        // dark footprint so the gold also reads on pale paving
+        const under = new THREE.InstancedMesh(track(new THREE.BoxGeometry(0.23, 0.02, 0.42)), track(new THREE.MeshBasicMaterial({ color: 0x7a5418, transparent: true, opacity: 0.45, depthWrite: false })), total);
+        const c = new THREE.Color();
+        let k = 0;
+        trail.forEach((l, i) => {
+            l.first = k;
+            for (let n = 0; n < l.count; n += 1) { dashes.setColorAt(k, c.set(LEG_STYLE[l.state].color)); k += 1; }
+            [0, 1].forEach((n) => arrows.setColorAt(i * 2 + n, c.set(LEG_STYLE[l.state].color)));
+        });
+        [under, dashes, arrows].forEach((m) => { m.frustumCulled = false; root.add(m); });
+        under.renderOrder = 2;
+        trail.under = under;
+        // soft golden light under the leg the traveller is on
+        const active = trail.find((l) => l.state === 'active');
+        if (active) {
+            glowMat = track(new THREE.MeshBasicMaterial({ map: track(stripeTexture(THREE)), color: 0xffc445, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+            const line = legs[trail.indexOf(active)] || legs[0];
+            const ground = new THREE.Mesh(track(ribbonGeometry(THREE, line, 0.95, 0.075)), glowMat);
+            ground.renderOrder = 2;
+            root.add(ground);
         }
-        dots.renderOrder = 4;
-        halos.renderOrder = 5;
-        dots.frustumCulled = false;
-        halos.frustumCulled = false;
-        root.add(dots, halos);
-        Object.assign(routeObjs, { glowMat, groundMat, dots, halos, sampler, dotCount, haloTex });
     }
 
     /* ---------- glow rings + ground halo per chosen place, beam on the selected one ---------- */
@@ -1094,16 +1252,16 @@ export function buildDiorama(THREE, opts) {
     const cp = {};
     if (cpCount) {
         const ringMat = track(new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
-        const rings = new THREE.InstancedMesh(track(new THREE.TorusGeometry(0.9, 0.055, 6, 40).rotateX(Math.PI / 2)), ringMat, cpCount * 2);
-        const haloMat = track(new THREE.MeshBasicMaterial({ map: routeObjs.haloTex || track(radialTexture(THREE, 'rgba(255,255,255,1)', 'rgba(255,255,255,0)')), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+        const rings = new THREE.InstancedMesh(track(new THREE.TorusGeometry(0.88, 0.05, 6, 40).rotateX(Math.PI / 2)), ringMat, cpCount * 2);
+        const haloMat = track(new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
         const halos = new THREE.InstancedMesh(track(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), haloMat, cpCount);
         const beamTex = track(stripeTexture(THREE, true));
         const beamMat = track(new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-        const beam = new THREE.Mesh(track(new THREE.CylinderGeometry(0.75, 0.95, 3.2, 20, 1, true).translate(0, 1.6, 0)), beamMat);
+        const beam = new THREE.Mesh(track(new THREE.CylinderGeometry(0.72, 0.9, 2.8, 20, 1, true).translate(0, 1.6, 0)), beamMat);
         beam.visible = false;
         beam.renderOrder = 7;
         placed.forEach((p, i) => {
-            const cc = new THREE.Color(STOP_KINDS[kinds[i]]?.glow || 0x5ff2ff);
+            const cc = new THREE.Color(statuses[i] === 'done' ? 0x58e08c : statuses[i] === 'current' ? 0xffc53a : 0xfff1c8);
             rings.setColorAt(i * 2, cc);
             rings.setColorAt(i * 2 + 1, cc);
             halos.setColorAt(i, cc);
@@ -1121,7 +1279,7 @@ export function buildDiorama(THREE, opts) {
             cp.beam.visible = i >= 0 && !!placed[i];
             if (cp.beam.visible) {
                 cp.beam.position.set(placed[i].x, 0.12, placed[i].z);
-                cp.beamMat.color.set(STOP_KINDS[kinds[i]]?.glow || 0x5ff2ff);
+                cp.beamMat.color.set(statuses[i] === 'done' ? 0x7bf0a6 : 0xffd873);
             }
         }
     };
@@ -1158,18 +1316,23 @@ export function buildDiorama(THREE, opts) {
     if (cfg.river && terrain.riverLine.length > 1) {
         const rs = makePolylineSampler(terrain.riverLine);
         for (let i = 0; i < (cfg.traffic?.boats || 3); i += 1) {
-            boats.push({ sampler: rs, closed: false, u: rng(), dir: i % 2 ? 1 : -1, speed: rand(0.25, 0.4) / rs.total, offset: cfg.river.width > 2 ? (i % 2 ? 0.55 : -0.55) : 0, bob: rng() * 6 });
+            boats.push({ sampler: rs, closed: false, u: rng(), dir: i % 2 ? 1 : -1, speed: rand(0.25, 0.4) / rs.total, offset: cfg.river.width > 1.6 ? (i % 2 ? 0.45 : -0.45) : 0, bob: rng() * 6 });
         }
     }
     if (cfg.sea) {
-        const lanesSea = [2.2, 3.6, 5.0]
-            .map((d) => clipX(terrain.shoreLine.map(([x, z]) => [x, z - d]), 0.5).filter(([, z]) => z > base.minZ + 0.7))
+        const lanesSea = [1.7, 2.9, 4.0]
+            .map((d) => clipToRim(terrain.shoreRaw.map(([x, z]) => [x, z - d]), R, 0.8))
             .filter((l) => l.length > 3);
         for (let i = 0; i < (cfg.traffic?.boats || 3) && lanesSea.length; i += 1) {
             const ls = makePolylineSampler(lanesSea[i % lanesSea.length]);
-            boats.push({ sampler: ls, closed: false, u: rng(), dir: i % 2 ? 1 : -1, speed: rand(0.18, 0.3) / ls.total, offset: 0, bob: rng() * 6, scale: 1.4 });
+            boats.push({ sampler: ls, closed: false, u: rng(), dir: i % 2 ? 1 : -1, speed: rand(0.18, 0.3) / ls.total, offset: 0, bob: rng() * 6, scale: 1.3 });
         }
     }
+    terrain.canals.forEach((c, i) => {
+        if (c.line.length < 3) return;
+        const cs = makePolylineSampler(c.line);
+        for (let k = 0; k < 2; k += 1) boats.push({ sampler: cs, closed: false, u: rng(), dir: (i + k) % 2 ? 1 : -1, speed: 0.2 / cs.total, offset: 0, bob: rng() * 6, scale: 0.9 });
+    });
     if (cfg.lake) {
         const L = cfg.lake;
         const ls = makePolylineSampler(ellipseLine(L.center[0], L.center[1], L.rx - 0.75, L.rz - 0.7, 48), true);
@@ -1181,7 +1344,7 @@ export function buildDiorama(THREE, opts) {
     const boatMesh = new THREE.InstancedMesh(boatHull, boatMat, Math.max(1, boatCount));
     const cabinMesh = new THREE.InstancedMesh(boatCabin, boatMat, Math.max(1, boatCount));
     boats.forEach((b, i) => {
-        boatMesh.setColorAt(i, new THREE.Color(pick([0xd8c4b0, 0xe8b4ad, 0xb7cde3, 0xf4ece0])));
+        boatMesh.setColorAt(i, new THREE.Color(pick([0xa8764a, 0xc9573a, 0x4f8fc4, 0xf4ece0])));
         cabinMesh.setColorAt(i, new THREE.Color(0xfbf8f2));
     });
     boatMesh.frustumCulled = false;
@@ -1195,7 +1358,7 @@ export function buildDiorama(THREE, opts) {
     const sky = { active: fairClouds, dark: 0, darkNow: 0 };
     const puffsPer = 5;
     const cloudGeo = track(new THREE.IcosahedronGeometry(0.5, low ? 1 : 2));
-    const cloudMat = track(new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xfff6e8, emissiveIntensity: 0.35, transparent: true, opacity: 0.94 }));
+    const cloudMat = track(new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xfff6e8, emissiveIntensity: 0.35, transparent: true, opacity: 0.88 }));
     const cloudWhite = new THREE.Color(0xffffff);
     const cloudGrey = new THREE.Color(0x6f7a89);
     const emitWarm = new THREE.Color(0xfff6e8);
@@ -1208,30 +1371,93 @@ export function buildDiorama(THREE, opts) {
     const clouds = [];
     for (let i = 0; i < cloudCount; i += 1) {
         const puffs = [];
-        const size = rand(0.8, 1.35);
+        const size = rand(0.7, 1.15);
+        const turn = rand(-0.7, 0.7);
         for (let k = 0; k < puffsPer; k += 1) {
-            puffs.push({ dx: (k - 2) * 0.55 * size + rand(-0.1, 0.1), dy: (k === 2 ? 0.35 : k % 2 ? 0.15 : 0) * size, dz: rand(-0.3, 0.3) * size, s: (k === 2 ? 1.35 : rand(0.8, 1.1)) * size });
+            const along = (k - 2) * 0.55 * size;
+            puffs.push({ dx: along * Math.cos(turn) + rand(-0.12, 0.12), dy: (k === 2 ? 0.32 : k % 2 ? 0.15 : 0) * size, dz: along * Math.sin(turn) + rand(-0.35, 0.35) * size, s: (k === 2 ? 1.35 : rand(0.8, 1.1)) * size });
         }
-        const y = cfg.lowClouds && i % 2 ? rand(3.4, 4.4) : rand(5.2, 7.5);
+        const y = cfg.lowClouds && i % 2 ? rand(3.6, 4.6) : rand(4.8, 6.6);
         // under a heavy sky the clouds sink lower over the land and swell
-        clouds.push({ x: rand(base.minX - 4, base.maxX + 4), y, yLow: rand(3.3, 4.8), z: rand(base.minZ + 1, base.maxZ - 1), speed: rand(0.18, 0.32), puffs, size, vis: i < fairClouds ? 1 : 0 });
+        clouds.push({ x: rand(-R - 3, R + 3), y, yLow: rand(3.3, 4.6), z: rand(-R, R * 0.7), speed: rand(0.18, 0.32), puffs, size, vis: i < fairClouds ? 1 : 0 });
     }
+    // clouds the compass floats on
     const floor = [];
     for (let i = 0; i < lowCloudN; i += 1) {
-        const a = (i / lowCloudN) * Math.PI * 2;
-        floor.push({ x: Math.cos(a) * (base.maxX + 1.5), y: -base.thickness - rand(0.6, 1.4), z: Math.sin(a) * (base.maxZ + 1.0), s: rand(1.6, 2.4), ph: rng() * 6 });
+        const a = ((i + 0.35) / lowCloudN) * Math.PI * 2;
+        floor.push({ x: Math.cos(a) * R * rand(1.2, 1.3), y: CLIFF_BOTTOM - rand(0.3, 0.9), z: Math.sin(a) * R * rand(1.2, 1.3), s: rand(1.1, 1.9), ph: rng() * 6 });
     }
     cloudMesh.frustumCulled = false;
     cloudShadows.frustumCulled = false;
     root.add(cloudMesh, cloudShadows);
 
+    /* ---------- fog of war: mist over the places still ahead ---------- */
+    const mist = [];
+    placed.forEach((p, i) => {
+        if (!fogged[i] && !clearing[i]) return;
+        const n = low ? 6 : 9;
+        for (let k = 0; k < n; k += 1) {
+            const a = (k / n) * Math.PI * 2;
+            const d = k % 3 === 0 ? 0.35 : 0.95;
+            mist.push({ x: p.x + Math.cos(a) * d, z: p.z + Math.sin(a) * d, y: rand(0.35, 0.8), s: rand(0.95, 1.35), ph: rng() * 6, lift: !!clearing[i], out: a });
+        }
+    });
+    let mistMesh = null;
+    if (mist.length) {
+        mistMesh = new THREE.InstancedMesh(cloudGeo, track(new THREE.MeshLambertMaterial({ color: 0xf3f6f8, emissive: 0xffffff, emissiveIntensity: 0.28, transparent: true, opacity: 0.8, depthWrite: false })), mist.length);
+        mistMesh.frustumCulled = false;
+        mistMesh.renderOrder = 8;
+        root.add(mistMesh);
+    }
+
+    /* ---------- foam at the foot of the waterfalls ---------- */
+    let foamMesh = null;
+    if (foam.length) {
+        foamMesh = new THREE.InstancedMesh(track(new THREE.IcosahedronGeometry(0.5, 1)), track(new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xdff4f8, emissiveIntensity: 0.3, transparent: true, opacity: 0.85 })), foam.length);
+        foamMesh.frustumCulled = false;
+        root.add(foamMesh);
+    }
+
+    /* ---------- hot-air balloon ---------- */
+    let balloon = null;
+    if (decor.balloon) {
+        const bb = makeBatch(THREE);
+        const stripes = [0xf3e2b8, 0xd9683f];
+        const skin = new THREE.SphereGeometry(0.62, low ? 10 : 16, low ? 8 : 12);
+        skin.scale(1, 1.12, 1);
+        bb.addGeometry(skin, (x, y, z) => stripes[Math.floor(((Math.atan2(z, x) + Math.PI) / (Math.PI * 2)) * 8) % 2]);
+        bb.add(P.cone, [0, -0.98, 0], [0.62, 0.5, 0.62], [Math.PI, 0, 0], 0xb5523a);
+        bb.add(P.box, [0, -1.22, 0], [0.26, 0.2, 0.26], null, 0x9a6a3c);
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => bb.add(P.box, [sx * 0.12, -1.04, sz * 0.12], [0.015, 0.36, 0.015], null, 0x6b4a2a));
+        balloon = new THREE.Mesh(track(bb.build()), staticMat);
+        root.add(balloon);
+    }
+
     /* ---------- mascot, flags, confetti, rain & lightning ---------- */
     const actors = createActors(THREE, {
-        root, placed, route, terrain, cfg, low, track, statuses, kinds, mascotIndex, hiddenFlagIndex,
+        root, placed, route, terrain, low, track, statuses, mascotIndex, hiddenFlagIndex,
     });
 
-    /** Real weather → how many clouds, how dark, rain, lightning. */
-    const setWeather = (w) => {
+    /* ---------- weather of single regions (long trips) ---------- */
+    const zones = createZones(THREE, { root, track, low, cloudGeo, haloTex });
+
+    /** Weather over the whole island, or per region when `regions` ([{ x, z, r, weather }]) is given. */
+    let skyKnown = false;
+    const setWeather = (w, regions = []) => {
+        zones.set(regions);
+        setSky(w, regions);
+        // the first reading applies at once, later changes blend in
+        if (!skyKnown) clouds.forEach((c, k) => { c.vis = k < sky.active ? 1 : 0; });
+        skyKnown = skyKnown || !!w || regions.length > 0;
+    };
+    const setSky = (w, regions) => {
+        if (regions.length) {
+            // the regions bring their own clouds and rain; the sky above stays quiet
+            sky.active = Math.min(2, fairClouds);
+            sky.dark = regions.reduce((sum, z) => sum + (z.weather.dark || 0), 0) / regions.length * 0.35;
+            actors.setWeather({});
+            return;
+        }
         if (!w) {
             sky.active = fairClouds;
             sky.dark = 0;
@@ -1250,26 +1476,39 @@ export function buildDiorama(THREE, opts) {
         const speedK = reduced ? 0.35 : 1;
         camera.getWorldQuaternion(camQ);
 
-        if (routeObjs.dots) {
-            const { dots, halos, sampler, dotCount, glowMat, groundMat } = routeObjs;
-            glowMat.opacity = 0.42 + Math.sin(t * 3.2) * 0.1;
-            groundMat.opacity = 0.6 + Math.sin(t * 2.1 + 1) * 0.15;
-            for (let i = 0; i < dotCount; i += 1) {
-                const u = (i / dotCount + t * 0.035 * speedK) % 1;
-                const p = sampler.at(u);
-                const pulse = 0.75 + 0.35 * Math.sin(t * 6 + i * 1.7);
-                dummy.position.set(p.x, 0.2 + Math.sin(t * 4 + i) * 0.02, p.z);
-                dummy.quaternion.identity();
-                dummy.scale.setScalar(pulse);
-                dummy.updateMatrix();
-                dots.setMatrixAt(i, dummy.matrix);
-                dummy.quaternion.copy(camQ);
-                dummy.scale.setScalar(pulse * 1.1);
-                dummy.updateMatrix();
-                halos.setMatrixAt(i, dummy.matrix);
-            }
-            dots.instanceMatrix.needsUpdate = true;
-            halos.instanceMatrix.needsUpdate = true;
+        if (dashes) {
+            trail.forEach((l, i) => {
+                const style = LEG_STYLE[l.state];
+                const room = 1 - 2 * l.trim;
+                // the active leg runs towards the next place, and draws itself in when it opens
+                const flow = l.state === 'active' ? (t * 0.55 * speedK) / l.count % (1 / l.count) : 0;
+                const drawn = l.state === 'active' && !reduced ? Math.min(1, t / 1.8) : 1;
+                for (let n = 0; n < l.count; n += 1) {
+                    const f = (n + 0.5) / l.count + flow;
+                    const p = l.sampler.at(l.trim + Math.min(1, f) * room);
+                    const ends = Math.min(1, Math.min(f, 1 - f) * l.count);
+                    dummy.position.set(p.x, 0.1 + terrain.groundLift(p.x, p.z), p.z);
+                    dummy.rotation.set(0, p.heading, 0);
+                    dummy.scale.setScalar(f <= drawn ? Math.max(0.001, style.size * (l.state === 'active' ? ends : 1)) : 0.001);
+                    dummy.updateMatrix();
+                    dashes.setMatrixAt(l.first + n, dummy.matrix);
+                    dummy.position.y -= 0.02;
+                    dummy.updateMatrix();
+                    trail.under.setMatrixAt(l.first + n, dummy.matrix);
+                }
+                [0.5, 0.985].forEach((f, n) => {
+                    const p = l.sampler.at(l.trim + f * room);
+                    dummy.position.set(p.x, 0.11 + terrain.groundLift(p.x, p.z), p.z);
+                    dummy.rotation.set(0, p.heading, 0);
+                    const show = f <= drawn && (n === 1 || l.count > 6);
+                    dummy.scale.setScalar(show ? style.size * (l.state === 'active' ? 1.15 + Math.sin(t * 4) * 0.08 : 1) : 0.001);
+                    dummy.updateMatrix();
+                    arrows.setMatrixAt(i * 2 + n, dummy.matrix);
+                });
+            });
+            [dashes, arrows, trail.under].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+            dummy.rotation.set(0, 0, 0);
+            if (glowMat) glowMat.opacity = 0.42 + Math.sin(t * 2.4) * 0.14;
         }
 
         if (cp.rings) {
@@ -1291,7 +1530,7 @@ export function buildDiorama(THREE, opts) {
                 const hero = heroes[i];
                 const bounce = i === selected ? Math.abs(Math.sin(t * 3.2)) * 0.12 : 0;
                 hero.mesh.position.y = 0.12 + bounce;
-                hero.mesh.scale.setScalar(i === selected ? 1.12 : 1);
+                hero.mesh.scale.setScalar(HERO_SCALE * (i === selected ? 1.1 : 1));
                 if (hero.wheel) hero.wheel.rotation.z = t * 0.6 * speedK;
             });
             cp.rings.instanceMatrix.needsUpdate = true;
@@ -1313,8 +1552,8 @@ export function buildDiorama(THREE, opts) {
             const heading = p.heading + (c.dir < 0 ? Math.PI : 0);
             const ox = Math.cos(heading) * 0.14;
             const oz = -Math.sin(heading) * 0.14;
-            let y = 0.05;
-            if (cfg.river && terrain.inRiver(p.x, p.z, 1.0)) y = cfg.river.width > 2 ? 0.47 : 0.33;
+            const lift = terrain.groundLift(p.x, p.z);
+            const y = 0.05 + lift;
             dummy.position.set(p.x + ox, y, p.z + oz);
             dummy.rotation.set(0, heading, 0);
             dummy.scale.setScalar(Math.max(0.001, fade));
@@ -1353,7 +1592,7 @@ export function buildDiorama(THREE, opts) {
         dummy.rotation.set(0, 0, 0);
 
         let ci = 0;
-        const span = base.maxX - base.minX + 10;
+        const span = R * 2 + 8;
         sky.darkNow += (sky.dark - sky.darkNow) * (1 - Math.exp(-dt * 1.2));
         cloudMat.color.copy(cloudWhite).lerp(cloudGrey, sky.darkNow);
         cloudMat.emissive.copy(emitWarm).lerp(emitCool, sky.darkNow);
@@ -1365,7 +1604,7 @@ export function buildDiorama(THREE, opts) {
             const vis = (c.vis < 0.01 ? 0.0001 : c.vis) * swell;
             const cy = c.y + (c.yLow - c.y) * Math.min(1, sky.darkNow * 1.4);
             let cx = c.x + t * c.speed * speedK;
-            cx = (((cx - (base.minX - 5)) % span) + span) % span + (base.minX - 5);
+            cx = (((cx + R + 4) % span) + span) % span - R - 4;
             const bob = Math.sin(t * 0.5 + k) * 0.15;
             c.puffs.forEach((pf) => {
                 dummy.position.set(cx + pf.dx * swell, cy + pf.dy + bob, c.z + pf.dz);
@@ -1395,7 +1634,34 @@ export function buildDiorama(THREE, opts) {
         cloudMesh.instanceMatrix.needsUpdate = true;
         cloudShadows.instanceMatrix.needsUpdate = true;
 
-        if (waterMat) waterMat.emissiveIntensity = 0.13 + Math.sin(t * 1.3) * 0.05;
+        if (waterMat) waterMat.emissiveIntensity = 0.1 + Math.sin(t * 1.3) * 0.04;
+        if (fallTex) fallTex.offset.y = (t * 0.55 * speedK) % 1;
+        if (foamMesh) {
+            foam.forEach((f, k) => {
+                dummy.position.set(f.x, CLIFF_BOTTOM + 0.1 + Math.abs(Math.sin(t * 2.2 + f.ph)) * 0.08, f.z);
+                dummy.scale.setScalar(f.s * (0.85 + Math.sin(t * 3 + f.ph) * 0.15));
+                dummy.updateMatrix();
+                foamMesh.setMatrixAt(k, dummy.matrix);
+            });
+            foamMesh.instanceMatrix.needsUpdate = true;
+        }
+        if (mistMesh) {
+            mist.forEach((m, k) => {
+                const gone = m.lift ? Math.min(1, Math.max(0, (t - 0.6) / 2.6)) : 0;
+                const drift = Math.sin(t * 0.5 + m.ph) * 0.12;
+                dummy.position.set(m.x + drift + Math.cos(m.out) * gone * 1.6, m.y + gone * 1.8, m.z + Math.sin(m.out) * gone * 1.6);
+                dummy.scale.set(m.s * (1 - gone) + 0.001, m.s * 0.6 * (1 - gone) + 0.001, m.s * (1 - gone) + 0.001);
+                dummy.updateMatrix();
+                mistMesh.setMatrixAt(k, dummy.matrix);
+            });
+            mistMesh.instanceMatrix.needsUpdate = true;
+        }
+        if (balloon) {
+            const [bx, by, bz] = decor.balloon;
+            balloon.position.set(bx + Math.sin(t * 0.13) * 1.1, by + Math.sin(t * 0.6) * 0.16, bz + Math.cos(t * 0.11) * 0.7);
+            balloon.rotation.y = t * 0.1;
+        }
+        zones.update(t, dt, camera, reduced);
 
         actors.update(t, dt, camera, reduced);
     };
@@ -1416,7 +1682,10 @@ export function buildDiorama(THREE, opts) {
         plantFlag: actors.plantFlag,
         hopMascot: actors.hop,
         setWeather,
+        /** 0 = day … 1 = night: windows light up */
+        setNight(k) { if (glassMat) glassMat.emissiveIntensity = k * 0.95; },
+        heroes: heroes.map((h) => h.mesh),
         get flash() { return actors.flash; },
-        stats: { staticVerts: staticGeo ? staticGeo.getAttribute('position').count : 0 },
+        stats: { staticVerts: staticGeo.getAttribute('position').count + (glassGeo ? glassGeo.getAttribute('position').count : 0) },
     };
 }

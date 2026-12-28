@@ -84,48 +84,63 @@ export const makePolylineSampler = (line, closed = false) => {
     };
 };
 
-/** Clip a polyline that runs left→right to minX..maxX, adding the exact edge points. */
-export const clipLineX = (line, minX, maxX) => {
+/* ---------- the round island ---------- */
+
+/** Rim radius at an angle: a circle with a slightly irregular, natural edge. */
+export const rimRadius = (R, angle) => R * (1 + 0.014 * Math.sin(3 * angle + 0.7) + 0.01 * Math.sin(7 * angle + 2.1) + 0.006 * Math.sin(13 * angle));
+
+/** Part of a polyline inside the rim, with exact points where it crosses the edge. */
+export const clipToRim = (line, R, inset = 0) => {
+    const room = (p) => rimRadius(R, Math.atan2(p[1], p[0])) - inset - Math.hypot(p[0], p[1]);
+    const cross = (a, b) => {
+        let lo = 0;
+        let hi = 1;
+        const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        const startsInside = room(a) > 0;
+        for (let k = 0; k < 24; k += 1) {
+            const mid = (lo + hi) / 2;
+            if ((room(at(mid)) > 0) === startsInside) lo = mid; else hi = mid;
+        }
+        return at((lo + hi) / 2);
+    };
     const out = [];
     for (let i = 0; i < line.length; i += 1) {
-        const p = line[i];
-        const inside = p[0] >= minX && p[0] <= maxX;
-        if (i > 0) {
-            const a = line[i - 1];
-            [minX, maxX].forEach((edge) => {
-                if ((a[0] - edge) * (p[0] - edge) < 0) {
-                    const t = (edge - a[0]) / (p[0] - a[0]);
-                    out.push([edge, a[1] + (p[1] - a[1]) * t]);
-                }
-            });
-        }
-        if (inside) out.push(p.slice());
+        const inside = room(line[i]) > 0;
+        if (i > 0 && inside !== (room(line[i - 1]) > 0)) out.push(cross(line[i - 1], line[i]));
+        if (inside) out.push(line[i].slice());
     }
     return out;
 };
 
 /**
- * Geometry queries for a scene config: lake, river, sea, mountains, roads, base.
+ * Geometry queries for a scene config: lake, river, canals, sea, mountains, roads, rim.
  * Everything that places objects goes through this so nothing overlaps water or streets.
  */
 export const makeTerrain = (cfg) => {
     const { base, lake, river, roads, sea } = cfg;
+    const { R } = base;
     const mountains = cfg.mountains || [];
-    // the river ends flush with the sides of the land block
-    const riverLine = river ? clipLineX(sampleCatmull(river.points, 18), base.minX, base.maxX) : [];
-    const shoreLine = sea ? clipLineX(sampleCatmull(sea.shore, 14), base.minX, base.maxX) : [];
+    // *Raw lines run past the edge (their meshes are clamped to the rim); the clipped ones are for logic
+    const riverRaw = river ? sampleCatmull(river.points, 18) : [];
+    const riverLine = clipToRim(riverRaw, R);
+    const canals = (cfg.canals || []).map((c) => {
+        const raw = sampleCatmull(c.points, 14);
+        return { raw, line: clipToRim(raw, R), half: c.width / 2, width: c.width };
+    });
+    const shoreRaw = sea ? sampleCatmull(sea.shore, 14) : [];
+    const shoreLine = clipToRim(shoreRaw, R);
     const shoreZ = (x) => {
         if (!sea) return -Infinity;
-        for (let i = 0; i < shoreLine.length - 1; i += 1) {
-            const a = shoreLine[i];
-            const b = shoreLine[i + 1];
+        for (let i = 0; i < shoreRaw.length - 1; i += 1) {
+            const a = shoreRaw[i];
+            const b = shoreRaw[i + 1];
             if (x >= a[0] && x <= b[0]) return a[1] + ((b[1] - a[1]) * (x - a[0])) / ((b[0] - a[0]) || 1);
         }
-        return x < shoreLine[0][0] ? shoreLine[0][1] : shoreLine[shoreLine.length - 1][1];
+        return x < shoreRaw[0][0] ? shoreRaw[0][1] : shoreRaw[shoreRaw.length - 1][1];
     };
     const inSea = (x, z, pad = 0) => !!sea && z < shoreZ(x) + pad;
     const shoreRoadLine = sea && sea.shoreRoad
-        ? shoreLine.map(([x, z]) => [x, z + sea.shoreRoad]).filter(([x]) => x > base.minX + 0.4 && x < base.maxX - 0.4)
+        ? clipToRim(shoreRaw.map(([x, z]) => [x, z + sea.shoreRoad]), R, 0.5)
         : null;
     const mountainAt = (x, z, pad = 0) => mountains.some((m) => Math.hypot(x - m.at[0], z - m.at[1]) < m.r + pad);
     const riverHalf = river ? river.width / 2 : 0;
@@ -137,10 +152,11 @@ export const makeTerrain = (cfg) => {
         return Math.sqrt(dx * dx + dz * dz);
     };
     const inLake = (x, z, pad = 0) => lakeNorm(x, z, pad) < 1;
-    const riverDist = (x, z) => (river ? polylineDistance([x, z], riverLine) : Infinity);
+    const riverDist = (x, z) => (riverRaw.length ? polylineDistance([x, z], riverRaw) : Infinity);
     const inRiver = (x, z, pad = 0) => riverDist(x, z) < riverHalf + pad;
+    const inCanal = (x, z, pad = 0) => canals.some((c) => polylineDistance([x, z], c.raw) < c.half + pad);
 
-    const RING_PAD = 1.3; // centre line of the lakeside ring road
+    const RING_PAD = 1.05; // centre line of the lakeside ring road
     const ringPoint = (angle, pad = RING_PAD) => [
         lake.center[0] + Math.cos(angle) * (lake.rx + pad),
         lake.center[1] + Math.sin(angle) * (lake.rz + pad),
@@ -156,15 +172,17 @@ export const makeTerrain = (cfg) => {
         return best ? best[1] : null;
     };
 
-    const roadW = roads ? roads.width : 0.6;
-    const roadValid = (x, z) => !inLake(x, z, RING_PAD - 0.05) && !inRiver(x, z, 0.35)
-        && !inSea(x, z, (sea && sea.shoreRoad ? sea.shoreRoad : 0) + 0.45) && !mountainAt(x, z, 0.3);
+    const insideBase = (x, z, margin = 0) => Math.hypot(x, z) < rimRadius(R, Math.atan2(z, x)) - margin;
+
+    const roadW = roads ? roads.width : 0.5;
+    const roadValid = (x, z) => insideBase(x, z, 0.45) && !inLake(x, z, RING_PAD - 0.05) && !inRiver(x, z, 0.35)
+        && !inSea(x, z, (sea && sea.shoreRoad ? sea.shoreRoad : 0) + 0.4) && !mountainAt(x, z, 0.3);
     const onRoad = (x, z, pad = 0) => {
         if (!roads) return false;
         const half = roadW / 2 + pad;
         for (const rz of roads.alongX) if (Math.abs(z - rz) < half && roadValid(x, rz)) return true;
         for (const rx of roads.alongZ) if (Math.abs(x - rx) < half && roadValid(rx, z)) return true;
-        if (shoreRoadLine && polylineDistance([x, z], shoreRoadLine) < half) return true;
+        if (shoreRoadLine && shoreRoadLine.length > 1 && polylineDistance([x, z], shoreRoadLine) < half) return true;
         if (lake && lake.ringRoad) {
             const n = lakeNorm(x, z, RING_PAD);
             const avgR = (lake.rx + lake.rz) / 2 + RING_PAD;
@@ -173,99 +191,121 @@ export const makeTerrain = (cfg) => {
         return false;
     };
 
-    const insideBase = (x, z, margin = 0) => (
-        x > base.minX + margin && x < base.maxX - margin && z > base.minZ + margin && z < base.maxZ - margin
-    );
+    /** Height of the walking surface: bridges over the river and canals, else the ground. */
+    const groundLift = (x, z) => {
+        if (river && inRiver(x, z, 0.35)) return river.width > 1.6 ? 0.42 : 0.28;
+        if (canals.length && inCanal(x, z, 0.12)) return 0.16;
+        return 0;
+    };
 
     return {
-        cfg, riverLine, riverHalf, RING_PAD, roadW, shoreLine, shoreRoadLine, mountains,
-        lakeNorm, inLake, riverDist, inRiver, ringPoint, ringAngle, riverZAt, onRoad, insideBase, roadValid,
-        inSea, shoreZ, mountainAt,
-        inWater: (x, z, pad = 0) => inLake(x, z, pad) || inRiver(x, z, pad) || inSea(x, z, pad),
+        cfg, R, riverRaw, riverLine, riverHalf, canals, RING_PAD, roadW, shoreRaw, shoreLine, shoreRoadLine, mountains,
+        lakeNorm, inLake, riverDist, inRiver, inCanal, ringPoint, ringAngle, riverZAt, onRoad, insideBase, roadValid,
+        inSea, shoreZ, mountainAt, groundLift,
+        inWater: (x, z, pad = 0) => inLake(x, z, pad) || inRiver(x, z, pad) || inCanal(x, z, pad) || inSea(x, z, pad),
     };
 };
 
+/* ---------- places on the island ---------- */
+
 const KM_PER_DEG_LAT = 110.57;
 
-const terrainFar = (cfg) => Math.max(...cfg.river.points.map((p) => p[1])) + cfg.river.width / 2 + 1.2;
+const coordsOf = (stop) => {
+    const lat = Number(stop.latitude);
+    const lng = Number(stop.longitude);
+    return Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0) ? { lat, lng } : null;
+};
+
+/** Great-circle distance in km. */
+export const haversineKm = (a, b) => {
+    const rad = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * rad;
+    const dLng = (b.lng - a.lng) * rad;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+    return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+};
+
+/** Places stay within this share of the island radius, clear of the rim. */
+export const CORE = 0.78;
 
 /**
- * Place each stop on the diorama, keeping real relative geography around the
- * city anchor but compressing distance so near and far stops both fit.
+ * Place each stop on the island. Real coordinates are normalised by the bounding box of
+ * the trip and fitted into the core of the disc, so a 2 km walk and a 200 km tour both
+ * fill the map; only directions and relative distances are kept. Stops are then pushed
+ * out of the water and apart from each other so every pin can be tapped.
+ *
+ * `cfg.heading` is the compass bearing that points away from the default camera (-z).
+ * `snap` maps a stop index to a fixed [x, z] for places the scenery already draws.
  * Returns [{ stop, x, z }] in stop order.
  */
-export const placeStops = (stops, anchor, terrain) => {
-    const { cfg } = terrain;
-    const { base } = cfg;
-    const lakeR = cfg.lake ? Math.max(cfg.lake.rx, cfg.lake.rz) : 0;
-    const rMin = cfg.lake ? lakeR + 1.6 : 1.5;
-    const rMaxX = Math.min(-base.minX, base.maxX) - 1.3;
-    const zNear = base.maxZ - 1.6;
-    const zFar = cfg.river ? terrainFar(cfg) : base.minZ + 1.6; // stay on the near bank
+export const placeStops = (stops, terrain, snap = {}) => {
+    const { cfg, R } = terrain;
+    const core = R * CORE;
+    const minSep = stops.length > 10 ? 1.75 : stops.length > 6 ? 2.05 : 2.4;
 
-    const kmLng = anchor ? KM_PER_DEG_LAT * Math.cos((anchor.lat * Math.PI) / 180) : KM_PER_DEG_LAT;
-    const offsets = stops.map((s) => {
-        const lat = Number(s.latitude);
-        const lng = Number(s.longitude);
-        if (!anchor || !Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) return null;
-        const north = (lat - anchor.lat) * KM_PER_DEG_LAT;
-        const east = (lng - anchor.lng) * kmLng;
-        // world: +x = south, -z = east
-        return { x: -north, z: -east, d: Math.hypot(north, east) };
+    const coords = stops.map(coordsOf);
+    const known = coords.filter(Boolean);
+    const lats = known.map((c) => c.lat);
+    const lngs = known.map((c) => c.lng);
+    const mid = known.length
+        ? { lat: (Math.min(...lats) + Math.max(...lats)) / 2, lng: (Math.min(...lngs) + Math.max(...lngs)) / 2 }
+        : null;
+    const heading = ((cfg.heading || 0) * Math.PI) / 180;
+    const offsets = coords.map((c) => {
+        if (!c) return null;
+        const north = (c.lat - mid.lat) * KM_PER_DEG_LAT;
+        const east = (c.lng - mid.lng) * KM_PER_DEG_LAT * Math.cos((mid.lat * Math.PI) / 180);
+        return {
+            x: east * Math.cos(heading) - north * Math.sin(heading),
+            z: -(north * Math.cos(heading) + east * Math.sin(heading)),
+            d: Math.hypot(north, east),
+        };
     });
-    const dMax = Math.max(2.5, ...offsets.filter(Boolean).map((o) => o.d));
+    const dMax = Math.max(0.05, ...offsets.filter(Boolean).map((o) => o.d));
 
+    const c0 = cfg.center || [0, 0.6];
     const placed = stops.map((stop, i) => {
+        if (snap[i]) return { stop, x: snap[i][0], z: snap[i][1], fixed: true };
         const o = offsets[i];
-        let x;
-        let z;
-        if (o && o.d > 0.05) {
-            // elliptical rings around the lake: nearest stops hug the shore,
-            // the farthest reach the edge of the diorama
-            const f = Math.sqrt(o.d / dMax);
-            // biomes may stretch the spread (a coast runs north–south, i.e. along x)
-            const [sx, sz] = cfg.spread || [1, 1];
-            const rx = ((cfg.lake ? cfg.lake.rx + 1.6 : rMin) + f * 3.6) * sx;
-            const rz = ((cfg.lake ? cfg.lake.rz + 1.6 : rMin) + f * 6.2) * sz;
-            x = (o.x / o.d) * rx;
-            z = (o.z / o.d) * rz;
-        } else {
-            // no coordinates (or right at the anchor): spread around the centre
-            const angle = (i / Math.max(1, stops.length)) * Math.PI * 2 + 0.6;
-            x = Math.cos(angle) * rMin;
-            z = Math.sin(angle) * rMin * 1.1;
+        if (o && known.length > 1 && o.d > dMax * 0.02) {
+            // mild compression: a far outlier must not squash everything else into one spot
+            const r = core * 0.96 * (o.d / dMax) ** 0.72;
+            return { stop, x: c0[0] + (o.x / o.d) * r, z: c0[1] + (o.z / o.d) * r };
         }
-        const c = cfg.lake ? cfg.lake.center : cfg.center || [0, 0];
-        x += c[0];
-        z += c[1];
-        return { stop, x, z };
+        const a = (i / Math.max(1, stops.length)) * Math.PI * 2 + 0.6;
+        return { stop, x: c0[0] + Math.cos(a) * minSep, z: c0[1] + Math.sin(a) * minSep };
     });
 
     const clampIn = (p) => {
-        p.x = Math.max(-rMaxX, Math.min(rMaxX, p.x));
-        p.z = Math.max(zFar, Math.min(zNear, p.z));
+        const d = Math.hypot(p.x, p.z);
+        if (d > core) { p.x *= core / d; p.z *= core / d; }
+    };
+    const pushOut = (p) => {
+        if (cfg.lake && terrain.inLake(p.x, p.z, 0.95)) {
+            const q = terrain.ringPoint(terrain.ringAngle(p.x, p.z), 1.05);
+            p.x += (q[0] - p.x) * 0.5;
+            p.z += (q[1] - p.z) * 0.5;
+        }
+        // the town is on the near bank of the river and the sea
+        if (cfg.river && p.z < terrain.riverZAt(p.x) + terrain.riverHalf + 1.15) p.z += 0.35;
+        if (terrain.inSea(p.x, p.z, 1.9)) p.z += 0.35;
+        terrain.canals.forEach((c) => {
+            const d = polylineDistance([p.x, p.z], c.raw);
+            if (d < c.half + 0.95) {
+                const near = c.raw.reduce((b, q) => (dist2(q, [p.x, p.z]) < dist2(b, [p.x, p.z]) ? q : b));
+                p.x += p.x >= near[0] ? 0.3 : -0.3;
+            }
+        });
+        terrain.mountains.forEach((m) => {
+            const dx = p.x - m.at[0];
+            const dz = p.z - m.at[1];
+            const d = Math.hypot(dx, dz) || 1;
+            if (d < m.r + 1.0) { p.x += (dx / d) * 0.35; p.z += (dz / d) * 0.35; }
+        });
     };
 
-    // relax: push out of water and away from each other
-    const minSep = stops.length > 8 ? 1.9 : 2.3;
-    for (let iter = 0; iter < 60; iter += 1) {
-        placed.forEach((p) => {
-            if (cfg.lake && terrain.inLake(p.x, p.z, 0.9)) {
-                const a = terrain.ringAngle(p.x, p.z);
-                const q = terrain.ringPoint(a, 1.0);
-                p.x += (q[0] - p.x) * 0.5;
-                p.z += (q[1] - p.z) * 0.5;
-            }
-            if (terrain.inRiver(p.x, p.z, 0.8)) p.z += 0.4;
-            if (terrain.inSea(p.x, p.z, 2.4)) p.z += 0.4;
-            terrain.mountains.forEach((m) => {
-                const dx = p.x - m.at[0];
-                const dz = p.z - m.at[1];
-                const d = Math.hypot(dx, dz) || 1;
-                if (d < m.r + 1.0) { p.x += (dx / d) * 0.4; p.z += (dz / d) * 0.4; }
-            });
-            clampIn(p);
-        });
+    for (let iter = 0; iter < 160; iter += 1) {
+        placed.forEach((p) => { if (!p.fixed) { pushOut(p); clampIn(p); } });
         for (let a = 0; a < placed.length; a += 1) {
             for (let b = a + 1; b < placed.length; b += 1) {
                 const pa = placed[a];
@@ -273,85 +313,64 @@ export const placeStops = (stops, anchor, terrain) => {
                 let dx = pb.x - pa.x;
                 let dz = pb.z - pa.z;
                 let d = Math.hypot(dx, dz);
-                if (d < minSep) {
-                    if (d < 1e-4) {
-                        dx = Math.cos(a + b);
-                        dz = Math.sin(a + b);
-                        d = 1;
-                    }
-                    const push = (minSep - d) / 2;
-                    pa.x -= (dx / d) * push;
-                    pa.z -= (dz / d) * push;
-                    pb.x += (dx / d) * push;
-                    pb.z += (dz / d) * push;
-                }
+                if (d >= minSep || (pa.fixed && pb.fixed)) continue;
+                if (d < 1e-4) { dx = Math.cos(a + b); dz = Math.sin(a + b); d = 1; }
+                const push = minSep - Math.min(d, minSep);
+                const wa = pa.fixed ? 0 : pb.fixed ? 1 : 0.5;
+                pa.x -= (dx / d) * push * wa;
+                pa.z -= (dz / d) * push * wa;
+                pb.x += (dx / d) * push * (1 - wa);
+                pb.z += (dz / d) * push * (1 - wa);
             }
         }
     }
-    placed.forEach(clampIn);
+    placed.forEach((p) => { if (!p.fixed) clampIn(p); });
     return placed;
 };
 
-/** Count how many samples of a polyline fall into the lake (with pad). */
-const lakeHits = (line, terrain, pad, any = false) => {
-    if (!terrain.cfg.lake && !any) return 0;
-    let hits = 0;
+/** How bad a leg is: samples in the lake, the sea, a mountain or off the island. */
+const legCost = (line, terrain) => {
+    let lake = 0;
+    let other = 0;
     for (let i = 0; i < line.length - 1; i += 1) {
         const a = line[i];
         const b = line[i + 1];
         const steps = Math.max(2, Math.ceil(dist2(a, b) / 0.25));
         for (let s = 0; s <= steps; s += 1) {
-            const t = s / steps;
-            const x = a[0] + (b[0] - a[0]) * t;
-            const z = a[1] + (b[1] - a[1]) * t;
-            if (any ? terrain.inSea(x, z, 1.0) || terrain.inRiver(x, z, 0.3) : terrain.inLake(x, z, pad)) hits += 1;
+            const x = a[0] + ((b[0] - a[0]) * s) / steps;
+            const z = a[1] + ((b[1] - a[1]) * s) / steps;
+            if (terrain.inLake(x, z, 0.6)) lake += 1;
+            if (terrain.inSea(x, z, 1.0) || terrain.inRiver(x, z, 0.3) || terrain.mountainAt(x, z, 0.1) || !terrain.insideBase(x, z, 0.8)) other += 1;
         }
     }
-    return hits;
+    return { lake, other };
 };
 
 /** Street-like leg from a to b: an L along the grid, or around the lake ring. */
 const legBetween = (a, b, terrain) => {
+    const longX = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]);
     const viaX = [a, [b[0], a[1]], b];
     const viaZ = [a, [a[0], b[1]], b];
-    const hx = lakeHits(viaX, terrain, 0.6);
-    const hz = lakeHits(viaZ, terrain, 0.6);
-    if (hx === 0 || hz === 0) {
-        if (hx === 0 && hz === 0) {
-            // prefer the leg that stays on land (sea / river), then the longer-first one
-            const wx = lakeHits(viaX, terrain, 0, true);
-            const wz = lakeHits(viaZ, terrain, 0, true);
-            if (wx !== wz) return wx < wz ? viaX : viaZ;
-            return Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? viaX : viaZ;
-        }
-        return hx === 0 ? viaX : viaZ;
-    }
+    const options = (longX ? [viaX, viaZ] : [viaZ, viaX]).concat([[a, b]])
+        .map((line) => ({ line, ...legCost(line, terrain) }));
+    const dry = options.filter((o) => o.lake === 0);
+    if (dry.length) return dry.reduce((best, o) => (o.other < best.other ? o : best)).line;
     // detour along the lakeside ring road
-    const pad = terrain.RING_PAD;
-    let a0 = terrain.ringAngle(a[0], a[1]);
-    let a1 = terrain.ringAngle(b[0], b[1]);
-    let delta = a1 - a0;
+    const a0 = terrain.ringAngle(a[0], a[1]);
+    let delta = terrain.ringAngle(b[0], b[1]) - a0;
     while (delta > Math.PI) delta -= Math.PI * 2;
     while (delta < -Math.PI) delta += Math.PI * 2;
     const steps = Math.max(3, Math.ceil(Math.abs(delta) / 0.25));
     const ring = [];
-    for (let s = 0; s <= steps; s += 1) ring.push(terrain.ringPoint(a0 + (delta * s) / steps, pad));
+    for (let s = 0; s <= steps; s += 1) ring.push(terrain.ringPoint(a0 + (delta * s) / steps));
     return [a, ...ring, b];
 };
 
-/** Build a smooth, street-following route through the placed checkpoints. */
-export const buildRoute = (placed, terrain) => {
-    if (placed.length < 2) return placed.map((p) => [p.x, p.z]);
-    let poly = [[placed[0].x, placed[0].z]];
-    for (let i = 0; i < placed.length - 1; i += 1) {
-        const leg = legBetween([placed[i].x, placed[i].z], [placed[i + 1].x, placed[i + 1].z], terrain);
-        poly = poly.concat(leg.slice(1));
-    }
-    // drop near-duplicates
-    const clean = [poly[0]];
-    poly.forEach((p) => { if (dist2(p, clean[clean.length - 1]) > 0.05) clean.push(p); });
-
-    // round the corners, then densify long legs so the spline stays street-straight
+/** Rounded corners + dense points, so the spline stays street-straight. */
+const smoothLeg = (leg) => {
+    const clean = [leg[0]];
+    leg.forEach((p) => { if (dist2(p, clean[clean.length - 1]) > 0.05) clean.push(p); });
+    if (clean.length < 2) return clean;
     const rounded = [clean[0]];
     for (let i = 1; i < clean.length - 1; i += 1) {
         const p = clean[i - 1];
@@ -365,7 +384,6 @@ export const buildRoute = (placed, terrain) => {
         rounded.push([c[0] + ((n[0] - c[0]) / dn) * rn, c[1] + ((n[1] - c[1]) / dn) * rn]);
     }
     rounded.push(clean[clean.length - 1]);
-
     const dense = [rounded[0]];
     for (let i = 1; i < rounded.length; i += 1) {
         const a = rounded[i - 1];
@@ -374,4 +392,19 @@ export const buildRoute = (placed, terrain) => {
         for (let s = 1; s <= steps; s += 1) dense.push([a[0] + ((b[0] - a[0]) * s) / steps, a[1] + ((b[1] - a[1]) * s) / steps]);
     }
     return sampleCatmull(dense, 6);
+};
+
+/**
+ * Street-following route through the placed stops.
+ * Returns { line, legs }: the whole polyline, and one polyline per pair of stops.
+ */
+export const buildRoute = (placed, terrain) => {
+    const legs = [];
+    for (let i = 0; i < placed.length - 1; i += 1) {
+        legs.push(smoothLeg(legBetween([placed[i].x, placed[i].z], [placed[i + 1].x, placed[i + 1].z], terrain)));
+    }
+    const line = legs.length
+        ? legs.reduce((all, leg) => all.concat(all.length ? leg.slice(1) : leg), [])
+        : placed.map((p) => [p.x, p.z]);
+    return { line, legs };
 };

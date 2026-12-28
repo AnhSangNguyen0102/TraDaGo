@@ -1,8 +1,9 @@
-// Current weather of the trip's city, turned into what the diorama shows:
-// how many clouds and how dark, rain or snow, lightning, haze.
-// One reading for the whole city (its centre), refreshed every 15 minutes.
+// Current weather of a trip, turned into what the island shows: how many clouds and how
+// dark, rain or snow, lightning, haze. A trip within one town needs a single reading; a
+// trip that spans several towns is split into 2-3 regions, each with its own reading.
 import { useEffect, useState } from 'react';
 import { API_BASE } from '../../config/api';
+import { haversineKm } from './layout';
 
 const num = (v) => (v == null || v === '' ? NaN : Number(v));
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -88,16 +89,82 @@ export const precipRate = (precipitation, interval) => {
     return p * (3600 / (Number.isFinite(secs) && secs > 0 ? secs : 900));
 };
 
-// DEV: /?trip-map-demo&weather=storm|rain|drizzle|overcast|cloudy|fog|clear|snow
+const SHORT = {
+    clear: 'Nắng ráo', fair: 'Nắng nhẹ', cloudy: 'Có mây', overcast: 'Nhiều mây', fog: 'Sương mù',
+    drizzle: 'Mưa nhẹ', rain: 'Mưa rào', storm: 'Mưa giông', snow: 'Tuyết rơi',
+};
+
+/** "Nắng ráo", "Mưa rào"... for labels and cards. */
+export const weatherLabel = (weather, night = false) => {
+    if (night && weather.kind === 'clear') return 'Trời quang';
+    if (night && weather.kind === 'fair') return 'Ít mây';
+    return SHORT[weather.kind] || 'Thời tiết đẹp';
+};
+
+/** Second line of the weather widget: the chance of rain in the next hours. */
+export const weatherOutlook = (weather) => {
+    const chance = Number(weather.rainChance);
+    if (weather.rainChance == null || !Number.isFinite(chance)) return null;
+    if (chance >= 60) return `Dễ có mưa (${chance}%)`;
+    if (chance >= 30) return `Có thể mưa (${chance}%)`;
+    return 'Ít khả năng mưa';
+};
+
+/** 'day' | 'dusk' (also dawn) | 'night' by the clock in Vietnam. */
+export const dayPhase = (now = new Date()) => {
+    const h = ((now.getUTCHours() + 7) % 24) + now.getUTCMinutes() / 60;
+    if (h >= 6.25 && h < 16.75) return 'day';
+    if ((h >= 5 && h < 6.25) || (h >= 16.75 && h < 18.5)) return 'dusk';
+    return 'night';
+};
+
+const REGION_RADIUS_KM = 20;
+
+/** Split a wide trip into 2-3 groups of nearby stops; [] when one reading is enough. */
+export const weatherRegions = (stops) => {
+    const pts = stops
+        .map((s, index) => ({ index, lat: Number(s.latitude), lng: Number(s.longitude) }))
+        .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng) && (p.lat !== 0 || p.lng !== 0));
+    if (pts.length < 2) return [];
+    const centre = (list) => ({
+        lat: list.reduce((n, p) => n + p.lat, 0) / list.length,
+        lng: list.reduce((n, p) => n + p.lng, 0) / list.length,
+    });
+    const mid = centre(pts);
+    const radius = Math.max(...pts.map((p) => haversineKm(p, mid)));
+    if (radius <= REGION_RADIUS_KM) return [];
+
+    // farthest-point seeds, then a few rounds of k-means
+    const k = radius > 45 && pts.length >= 4 ? 3 : 2;
+    const nearestOf = (p, list) => Math.min(...list.map((c) => haversineKm(p, c)));
+    const farthest = (list) => pts.reduce((a, b) => (nearestOf(b, list) > nearestOf(a, list) ? b : a));
+    const assign = (list) => {
+        const groups = list.map(() => []);
+        pts.forEach((p) => {
+            const d = list.map((c) => haversineKm(p, c));
+            groups[d.indexOf(Math.min(...d))].push(p);
+        });
+        return groups.filter((g) => g.length);
+    };
+    const seeds = [farthest([mid])];
+    while (seeds.length < k) seeds.push(farthest(seeds));
+    let groups = assign(seeds);
+    for (let round = 0; round < 5; round += 1) groups = assign(groups.map(centre));
+    const centres = groups.map(centre);
+    return groups.map((g, i) => ({ ...centres[i], stops: g.map((p) => p.index) }));
+};
+
+// DEV: /?trip-map-demo&weather=storm|rain|drizzle|overcast|cloudy|fog|clear|snow|mix
 const DEV_CODES = { clear: 0, fair: 1, cloudy: 2, overcast: 3, fog: 45, drizzle: 53, rain: 63, heavy: 65, snow: 73, storm: 95 };
-const devOverride = () => {
+const devOverride = (region = 0) => {
     if (process.env.NODE_ENV !== 'development') return null;
-    const w = new URLSearchParams(window.location.search).get('weather');
-    return w && DEV_CODES[w] != null ? { weathercode: DEV_CODES[w], temperature: 27, windspeed: 12 } : null;
+    let w = new URLSearchParams(window.location.search).get('weather');
+    if (w === 'mix') w = ['clear', 'rain', 'overcast'][region % 3];
+    return w && DEV_CODES[w] != null ? { weathercode: DEV_CODES[w], temperature: 27 - region, windspeed: 12, rainChance: w === 'clear' ? 10 : 65 } : null;
 };
 
 const cache = new Map(); // "lat,lng" → { at, data }
-const TTL = 15 * 60 * 1000;
+const TTL = 30 * 60 * 1000;
 
 const fetchJson = async (url) => {
     const res = await fetch(url);
@@ -108,8 +175,8 @@ const fetchJson = async (url) => {
 const OM_CURRENT = 'temperature_2m,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,precipitation,is_day,wind_speed_10m';
 
 /** Backend first (it proxies Open-Meteo); Open-Meteo directly if that fails. */
-const loadWeather = async (lat, lng) => {
-    const dev = devOverride();
+const loadWeather = async (lat, lng, region) => {
+    const dev = devOverride(region);
     if (dev) return dev;
     try {
         const d = await fetchJson(`${API_BASE}/api/discovery/weather?lat=${lat}&lon=${lng}`);
@@ -117,49 +184,65 @@ const loadWeather = async (lat, lng) => {
             return {
                 weathercode: d.weathercode, temperature: d.temp, windspeed: d.windspeed,
                 cloud: d.cloud_cover, cloudLow: d.cloud_cover_low, cloudMid: d.cloud_cover_mid,
-                precipRate: precipRate(d.precipitation, d.interval),
+                precipRate: precipRate(d.precipitation, d.interval), rainChance: d.rain_chance,
             };
         }
     } catch (_) { /* fall through */ }
-    const d = await fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=${OM_CURRENT}`);
+    const d = await fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=${OM_CURRENT}&hourly=precipitation_probability&forecast_hours=6`);
     const cur = d && d.current;
     if (!cur) throw new Error('no weather');
     return {
         weathercode: cur.weather_code, temperature: cur.temperature_2m, windspeed: cur.wind_speed_10m,
         cloud: cur.cloud_cover, cloudLow: cur.cloud_cover_low, cloudMid: cur.cloud_cover_mid,
         precipRate: precipRate(cur.precipitation, cur.interval),
+        rainChance: Math.max(...((d.hourly && d.hourly.precipitation_probability) || []).filter((v) => v != null), -1),
     };
 };
 
-/** Weather of the city around `anchor` ({lat, lng}); null until known or on failure. */
-export const useCityWeather = (anchor) => {
-    const lat = anchor && Number.isFinite(anchor.lat) ? anchor.lat.toFixed(2) : null;
-    const lng = anchor && Number.isFinite(anchor.lng) ? anchor.lng.toFixed(2) : null;
-    const [weather, setWeather] = useState(null);
+/** One reading for a point, from the cache when it is fresh; null on failure. */
+const readSky = async (point, region) => {
+    const lat = point.lat.toFixed(2);
+    const lng = point.lng.toFixed(2);
+    const key = `${lat},${lng}`;
+    const hit = cache.get(key);
+    let raw = hit && Date.now() - hit.at < TTL ? hit.data : null;
+    if (!raw) {
+        try {
+            raw = await loadWeather(lat, lng, region);
+            cache.set(key, { at: Date.now(), data: raw });
+        } catch (_) {
+            return null;
+        }
+    }
+    const sky = classifyWeather(raw.weathercode, raw.windspeed, raw);
+    return sky ? { ...sky, temp: raw.temperature, rainChance: raw.rainChance >= 0 ? raw.rainChance : null } : null;
+};
+
+/**
+ * Weather of a trip: { main, regions }. `main` is the sky around `anchor` ({ lat, lng });
+ * `regions` ([{ stops: [index], weather }]) is empty unless the stops lie far apart.
+ */
+export const useTripWeather = (anchor, stops) => {
+    const [state, setState] = useState({ main: null, regions: [] });
+    const groups = weatherRegions(stops);
+    const key = [
+        anchor && Number.isFinite(anchor.lat) && Number.isFinite(anchor.lng) ? `${anchor.lat.toFixed(2)},${anchor.lng.toFixed(2)}` : '',
+        ...groups.map((g) => `${g.lat.toFixed(2)},${g.lng.toFixed(2)}:${g.stops.join('.')}`),
+    ].join('|');
 
     useEffect(() => {
-        if (lat == null || lng == null) return undefined;
+        if (!key.split('|')[0]) return undefined;
         let alive = true;
-        const key = `${lat},${lng}`;
         const run = async () => {
-            const hit = cache.get(key);
-            let raw = hit && Date.now() - hit.at < TTL ? hit.data : null;
-            if (!raw) {
-                try {
-                    raw = await loadWeather(lat, lng);
-                    cache.set(key, { at: Date.now(), data: raw });
-                } catch (_) {
-                    raw = null;
-                }
-            }
+            const [main, ...skies] = await Promise.all([readSky(anchor, 0), ...groups.map(readSky)]);
             if (!alive) return;
-            const sky = raw ? classifyWeather(raw.weathercode, raw.windspeed, raw) : null;
-            setWeather(sky ? { ...sky, temp: raw.temperature } : null);
+            setState({ main, regions: groups.map((g, i) => ({ stops: g.stops, weather: skies[i] })).filter((g) => g.weather) });
         };
         run();
         const timer = setInterval(run, TTL);
         return () => { alive = false; clearInterval(timer); };
-    }, [lat, lng]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [key]);
 
-    return weather;
+    return state;
 };

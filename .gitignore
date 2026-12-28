@@ -40,3 +40,6 @@ PROJECT_AUDIT.md
 *.aab
 # Seeding outputs (CSV review files, API caches)
 Source/Backend/database_seeding/output/
+
+# Local SQLite database (scripts/dev/run_local.py)
+local_dev.sqlite3*

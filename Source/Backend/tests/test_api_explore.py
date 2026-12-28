@@ -57,7 +57,8 @@ def test_weather_api_current_measurements(client: TestClient):
         "current": {
             "interval": 900, "temperature_2m": 33.6, "wind_speed_10m": 11.9, "weather_code": 51,
             "cloud_cover": 27, "cloud_cover_low": 4, "cloud_cover_mid": 0, "precipitation": 0.02, "is_day": 1,
-        }
+        },
+        "hourly": {"precipitation_probability": [10, None, 45, 30]},
     }
 
     with patch("routers.explore.requests.get", return_value=mock_response):
@@ -67,6 +68,7 @@ def test_weather_api_current_measurements(client: TestClient):
         assert data["cloud_cover_low"] == 4
         assert data["precipitation"] == 0.02
         assert data["interval"] == 900
+        assert data["rain_chance"] == 45
 
 def test_weather_api_error(client: TestClient):
     with patch("routers.explore.requests.get", side_effect=Exception("API limit exceeded")):

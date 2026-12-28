@@ -138,12 +138,15 @@ def get_weather_info(lat: float, lon: float):
             f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
             "&current=temperature_2m,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,"
             "precipitation,is_day,wind_speed_10m"
+            "&hourly=precipitation_probability&forecast_hours=6"
         )
         res = requests.get(url, timeout=5)
         res.raise_for_status()
         data = res.json()
         curr = data.get("current")
         if curr:
+            # Khả năng mưa cao nhất trong 6 giờ tới (%), None nếu nguồn không trả về
+            chances = [c for c in (data.get("hourly") or {}).get("precipitation_probability") or [] if c is not None]
             return {
                 "temp": curr.get("temperature_2m", 25.0),
                 "windspeed": curr.get("wind_speed_10m", 0.0),
@@ -155,6 +158,7 @@ def get_weather_info(lat: float, lon: float):
                 "precipitation": curr.get("precipitation"),
                 "interval": curr.get("interval", 900),
                 "is_day": curr.get("is_day"),
+                "rain_chance": max(chances) if chances else None,
             }
         curr = data.get("current_weather", {})
         return {
