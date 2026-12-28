@@ -3,6 +3,7 @@ import { getTripDetail, checkinStop, completeTrip, cancelTrip } from '../../serv
 import IslandMap from '../../components/IslandMap/IslandMap';
 import CityDiorama, { isWebGLAvailable } from '../../components/CityDiorama/CityDiorama';
 import { cityNameFromTrip } from '../../components/CityDiorama/cityScenes';
+import { WeatherWidget } from '../../components/CityDiorama/WeatherBadge';
 import LocationTasks from './LocationTasks';
 import TaskDetail from './TaskDetail';
 import './TripDetailScreen.css';
@@ -57,6 +58,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
     const [use3DMap, setUse3DMap] = useState(() => isWebGLAvailable());
     // place highlighted on the 3D map (kept while the place details are open)
     const [mapSelectedId, setMapSelectedId] = useState(null);
+    const [mapWeather, setMapWeather] = useState(null);
 
     useEffect(() => {
         const handleMascotChange = () => {
@@ -742,7 +744,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
 
     return (
         <div className={`trip-detail-screen trip-map-fullbleed ${use3DMap ? 'is-3d' : 'is-2d'}`}>
-            {/* Bản đồ lộ trình tràn viền: diorama 3D thành phố (fallback: bản đồ đảo 2D) */}
+            {/* Bản đồ lộ trình tràn viền: đảo 3D trên la bàn (fallback: bản đồ đảo 2D) */}
             {use3DMap ? (
                 <CityDiorama
                     trip={tripDetail}
@@ -752,11 +754,12 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                     mascotMessage={mascotMessage}
                     onUnavailable={() => setUse3DMap(false)}
                     topInset={84}
-                    bottomInset={isTripOngoing ? 96 : 14}
+                    bottomInset={isTripOngoing ? 94 : 14}
                     selectedStopId={mapSelectedId}
                     onSelectStop={setMapSelectedId}
                     plantFlagStopId={flagStopId}
                     onFlagPlanted={() => setFlagStopId(null)}
+                    onWeather={setMapWeather}
                 />
             ) : (
                 <div className="island-map-section trip-map-2d" style={{ position: 'relative' }}>
@@ -768,19 +771,29 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                 </div>
             )}
 
-            {/* Dải tiêu đề kính mờ nổi trên map */}
+            {/* Thẻ tiến độ + thời tiết nổi trên map */}
             <div className="trip-hud-top">
-                <button className="trip-hud-round-btn" onClick={onBack} aria-label="Quay lại" title="Quay lại">
-                    <ArrowLeft size={20} />
-                </button>
-                <div className="trip-hud-title">
-                    <h2>{routeTitle}</h2>
-                    {allStops.length > 0 && (
-                        <span className="trip-hud-sub">
-                            <MapPin size={12} /> {doneCount}/{allStops.length} điểm đã check-in
-                        </span>
-                    )}
+                <div className="trip-hud-card">
+                    <button className="trip-hud-round-btn" onClick={onBack} aria-label="Quay lại" title="Quay lại">
+                        <ArrowLeft size={20} />
+                    </button>
+                    <div className="trip-hud-title">
+                        <h2>{routeTitle}</h2>
+                        {allStops.length > 0 && (
+                            <span className="trip-hud-sub">
+                                <MapPin size={12} /> {doneCount}/{allStops.length} đã check-in
+                            </span>
+                        )}
+                        {allStops.length > 0 && (
+                            <span className="trip-hud-progress" aria-hidden="true">
+                                {allStops.map((s, i) => (
+                                    <i key={s.stop_id ?? i} className={i < doneCount ? 'is-done' : i === doneCount ? 'is-next' : ''} />
+                                ))}
+                            </span>
+                        )}
+                    </div>
                 </div>
+                {use3DMap && mapWeather && <WeatherWidget weather={mapWeather} />}
             </div>
 
             {/* Nút Hoàn thành / Hủy chuyến nổi 3D */}

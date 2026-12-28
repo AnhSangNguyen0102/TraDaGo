@@ -1,4 +1,4 @@
-// Living things on the city diorama that react to the player:
+// Living things on the trip island that react to the player:
 //  - the mascot, which walks along the route to the place the player picks
 //    and plants a "conquered" flag when a place is checked in,
 //  - the flags standing on every checked-in place,
@@ -7,10 +7,9 @@
 // Everything is built once per world and animated from update(t, dt).
 import { buildMascot } from '../Mascot/mascotModel';
 import { makePolylineSampler } from './layout';
-import { STOP_KINDS } from './stopKinds';
 
-const MASCOT_S = 0.46;
-const FLAG_S = 1.35;
+const MASCOT_S = 0.5;
+const FLAG_S = 1.3;
 const STAND_Y = 0.14 + 1.72 * MASCOT_S; // holder y with the feet on the ground
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2);
@@ -25,7 +24,7 @@ const angleLerp = (a, b, k) => {
     return a + d * k;
 };
 
-/** Pennant texture: the place's colour with a white tick. */
+/** Pennant texture: green with a white tick. */
 const flagTexture = (THREE, color) => {
     const c = document.createElement('canvas');
     c.width = 128;
@@ -51,18 +50,14 @@ const flagTexture = (THREE, color) => {
 
 export function createActors(THREE, opts) {
     const {
-        root, placed, route, terrain, cfg, low, track, statuses = [], kinds = [],
+        root, placed, route, terrain, low, track, statuses = [],
         mascotIndex = -1, hiddenFlagIndex = -1,
     } = opts;
-    const { base } = cfg;
+    const { R, groundLift } = terrain;
     const rnd = Math.random;
 
     const spot = (i) => ({ x: placed[i].x + 0.62, z: placed[i].z + 0.62 });
-    const flagSpot = (i) => ({ x: placed[i].x + 1.22, z: placed[i].z + 0.78 });
-    const groundLift = (x, z) => {
-        if (cfg.river && terrain.inRiver(x, z, 0.2)) return cfg.river.width > 2 ? 0.42 : 0.28; // on a bridge
-        return 0;
-    };
+    const flagSpot = (i) => ({ x: placed[i].x + 1.05, z: placed[i].z + 0.72 });
 
     /* ---------------- flags ---------------- */
     const poleGeo = track(new THREE.CylinderGeometry(0.022, 0.026, 1.0, 8).translate(0, 0.5, 0));
@@ -71,15 +66,7 @@ export function createActors(THREE, opts) {
     const tipMat = track(new THREE.MeshLambertMaterial({ color: 0xffc83d, emissive: 0x7a5200, emissiveIntensity: 0.4 }));
     const clothBase = new THREE.PlaneGeometry(0.46, 0.29, 10, 3).translate(0.23, 0, 0);
     track(clothBase);
-    const texCache = new Map();
-    const clothMatFor = (kind) => {
-        const color = STOP_KINDS[kind]?.color || '#ff5d5d';
-        if (!texCache.has(color)) {
-            const map = track(flagTexture(THREE, color));
-            texCache.set(color, track(new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: 0.08 })));
-        }
-        return texCache.get(color);
-    };
+    const clothMat = track(new THREE.MeshLambertMaterial({ map: track(flagTexture(THREE, '#22a559')), side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: 0.08 }));
     const flags = [];
     const makeFlag = (i) => {
         const group = new THREE.Group();
@@ -87,7 +74,7 @@ export function createActors(THREE, opts) {
         const tip = new THREE.Mesh(tipGeo, tipMat);
         tip.position.y = 1.02;
         const geo = track(clothBase.clone());
-        const cloth = new THREE.Mesh(geo, clothMatFor(kinds[i]));
+        const cloth = new THREE.Mesh(geo, clothMat);
         cloth.position.set(0.02, 0.84, 0);
         pole.castShadow = !low;
         cloth.castShadow = !low;
@@ -155,6 +142,15 @@ export function createActors(THREE, opts) {
     if (mascotIndex >= 0 && placed[mascotIndex]) {
         const built = buildMascot(THREE);
         built.root.scale.setScalar(MASCOT_S);
+        // explorer's hat, over the crest fin
+        const felt = track(new THREE.MeshLambertMaterial({ color: 0xd9b57a }));
+        const band = track(new THREE.MeshLambertMaterial({ color: 0x8a4f2a }));
+        const hat = new THREE.Group();
+        [[new THREE.CylinderGeometry(1.12, 1.2, 0.09, 24), 0, felt], [new THREE.CylinderGeometry(0.7, 0.8, 0.2, 20), 0.12, band], [new THREE.SphereGeometry(0.72, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0.2, felt]]
+            .forEach(([g, y, m]) => { const mesh = new THREE.Mesh(track(g), m); mesh.position.y = y; hat.add(mesh); });
+        hat.position.set(0, 0.72, -0.1);
+        hat.rotation.x = -0.12;
+        built.rig.head.add(hat);
         const holder = new THREE.Group();
         const s = spot(mascotIndex);
         holder.position.set(s.x, STAND_Y, s.z);
@@ -251,8 +247,10 @@ export function createActors(THREE, opts) {
     const drops = [];
     const TOP = 6.2;
     const spawnDrop = (d, anyHeight) => {
-        d.x = base.minX + rnd() * (base.maxX - base.minX);
-        d.z = base.minZ + rnd() * (base.maxZ - base.minZ);
+        const a = rnd() * Math.PI * 2;
+        const far = Math.sqrt(rnd()) * R * 0.98;
+        d.x = Math.cos(a) * far;
+        d.z = Math.sin(a) * far;
         d.y = anyHeight ? rnd() * TOP : TOP + rnd() * 1.5;
         d.v = 0.85 + rnd() * 0.3;
     };
@@ -270,8 +268,9 @@ export function createActors(THREE, opts) {
     const up = new THREE.Vector3(0, 1, 0);
     const dir = new THREE.Vector3();
     const strike = () => {
-        let x = base.minX + 1.5 + rnd() * (base.maxX - base.minX - 3);
-        let z = base.minZ + 1.5 + rnd() * (base.maxZ - base.minZ - 3);
+        const from = rnd() * Math.PI * 2;
+        let x = Math.cos(from) * R * 0.75 * rnd();
+        let z = Math.sin(from) * R * 0.75 * rnd();
         let y = 5.6;
         const segs = [];
         const main = 9;
@@ -488,7 +487,7 @@ export function createActors(THREE, opts) {
                 const d = drops[k];
                 d.y -= speed * d.v * dt;
                 d.x += wind * dt * (wx.snow ? Math.sin(t + k) * 2 : 1);
-                if (d.y < 0 || d.x > base.maxX + 1) spawnDrop(d, false);
+                if (d.y < 0) spawnDrop(d, false);
                 const o = k * 6;
                 rainPos[o] = d.x;
                 rainPos[o + 1] = d.y;

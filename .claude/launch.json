@@ -14,6 +14,12 @@
       "port": 8000
     },
     {
+      "name": "backend-local",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d Source\\Backend && venv\\Scripts\\python.exe scripts\\dev\\run_local.py"],
+      "port": 8000
+    },
+    {
       "name": "frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "Source/Frontend", "start"],
