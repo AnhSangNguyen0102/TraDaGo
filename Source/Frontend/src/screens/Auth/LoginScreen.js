@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { authService } from '../../services/authService';
-import { supabase } from '../../lib/supabase';
 import { ArrowLeft, LogIn, AlertTriangle, Eye, EyeOff } from 'lucide-react';
 import axios from 'axios';
 import { API_BASE } from '../../config/api';
-import { Capacitor } from '@capacitor/core';
-import { Browser } from '@capacitor/browser';
-import { getAuthRedirectUrl } from '../../config/authRedirect';
+import { signInWithGoogle } from '../../services/googleAuth';
 import './LoginScreen.css'; 
 
 // Thêm các hàm điều hướng vào tham số
@@ -111,24 +108,14 @@ const LoginScreen = ({ onBack, onSwitchToRegister, onLoginSuccess, onForgotPassw
     };
 
     const handleGoogleLogin = async () => {
+        setError('');
+        setLoading(true);
         try {
-            const isNative = Capacitor.isNativePlatform();
-            const redirectTo = isNative ? 'smarttourism://callback' : getAuthRedirectUrl();
-
-            const { data, error: oAuthError } = await supabase.auth.signInWithOAuth({
-                provider: 'google',
-                options: { 
-                    redirectTo,
-                    skipBrowserRedirect: isNative
-                }
-            });
-            if (oAuthError) throw oAuthError;
-
-            if (isNative && data?.url) {
-                await Browser.open({ url: data.url });
-            }
+            await signInWithGoogle();
         } catch (err) {
             setError(err.message || 'Đăng nhập Google thất bại');
+        } finally {
+            setLoading(false);
         }
     };
 

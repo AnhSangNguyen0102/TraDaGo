@@ -5,8 +5,7 @@ import { getAuthRedirectUrl } from '../../config/authRedirect';
 import axios from 'axios';
 import { ArrowLeft, User, Building2, CheckCircle, Clock, X, Eye, EyeOff } from 'lucide-react';
 import { showAlert, showConfirm } from '../../platform/dialog';
-import { Capacitor } from '@capacitor/core';
-import { Browser } from '@capacitor/browser';
+import { signInWithGoogle } from '../../services/googleAuth';
 import './LoginScreen.css';
 
 const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
@@ -63,25 +62,11 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
         return msg;
     };
 
-    const handleSocialRegister = async (provider) => {
+    const handleGoogleRegister = async () => {
         try {
-            const isNative = Capacitor.isNativePlatform();
-            const redirectTo = isNative ? 'smarttourism://callback' : getAuthRedirectUrl();
-
-            const { data, error: oAuthError } = await supabase.auth.signInWithOAuth({
-                provider,
-                options: { 
-                    redirectTo,
-                    skipBrowserRedirect: isNative
-                }
-            });
-            if (oAuthError) throw oAuthError;
-
-            if (isNative && data?.url) {
-                await Browser.open({ url: data.url });
-            }
+            await signInWithGoogle();
         } catch (err) {
-            const errMsg = translateError(err.message || 'Lỗi đăng ký Google/Facebook');
+            const errMsg = translateError(err.message || 'Lỗi đăng ký Google');
             void showAlert(errMsg, { title: 'Lỗi đăng ký' });
         }
     };
@@ -534,7 +519,7 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
                     <div className="auth-google-row" style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '16px' }}>
                         <button
                             type="button"
-                            onClick={() => handleSocialRegister('google')}
+                            onClick={handleGoogleRegister}
                             className="login-button"
                             style={{ background: '#ffffff', color: '#2c3e50', border: '3px solid #2c3e50', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                         >
