@@ -9,7 +9,7 @@
    remaps them so screens that already use them follow the theme too.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Noto+Serif:wght@500;600;700&display=swap');
 
 /* --- Decorative backdrop: one art layer per theme --- */
 .theme-backdrop {
@@ -1640,19 +1640,16 @@ body[data-age-theme='senior'] .game-btn-yellow {
     background: #fde68a;
     color: #111827;
 }
-body[data-age-theme='senior'] .skip-btn {
-    font-size: 16px;
-    padding: 10px 18px;
-    background: #ffffff;
-    border-color: var(--sn-ink);
-    box-shadow: none;
+body[data-age-theme='senior'] .welcome-login {
+    color: #111827;
+    font-size: 18px;
+    text-shadow: none;
 }
 /* ==========================================================================
-   WELCOME SCREEN per theme (base jungle styles live in WelcomeScreen.css)
+   WELCOME SCREEN per theme (shared base styles live in WelcomeScreen.css)
    ========================================================================== */
 
 /* These themes draw the title in their own flat colour */
-body[data-age-theme='teen'] .title-gold::after,
 body[data-age-theme='adult'] .title-gold::after,
 body[data-age-theme='senior'] .title-gold::after {
     content: none;
@@ -1676,193 +1673,929 @@ body[data-age-theme='senior'] .sign-hanger {
     margin-top: 56px;
 }
 
-/* --- Kids: cartoon sky --- */
+/* Landscapes drawn only for the welcome screen (Welcome*Art.jsx) */
+.welcome-container > .welcome-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.welcome-scene > * { position: absolute; }
+
+/* --- Kids: sunny lake. Every card and button shares one recipe: cream face, hard navy
+       outline and a solid lip below that sinks when pressed. No blurred shadows.
+       The .kd-* pieces are drawn by screens/WelcomeKidsArt.jsx --- */
+body[data-age-theme='kids'] .welcome-container,
+body[data-age-theme='kids'] .audio-control-btn {
+    --kd-navy: #1e354d;
+    --kd-cream: #fffdf7;
+}
+
+/* scenery */
+.kd-scene { background: linear-gradient(180deg, #3fb2f3 0%, #9bdcfb 38%, #e3f6fb 58%); }
+.kd-land { left: 0; bottom: 0; width: 100%; overflow: visible; }
+/* tall phones: enlarge the land so the lake still shows above the title card */
+@media (min-height: 780px) {
+    .kd-land { left: -4%; width: 108%; }
+}
+.kd-sun {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    right: 72px;
+    width: 74px;
+    height: 74px;
+}
+.kd-glow {
+    top: calc(51px + env(safe-area-inset-top, 0px));
+    right: 109px;
+    width: 0;
+    height: 0;
+    box-shadow: 0 0 90px 80px rgba(255, 246, 190, 0.55);
+    border-radius: 50%;
+}
+.kd-cloud-1 { top: 34px; left: 15%; width: 92px; }
+.kd-cloud-2 { top: 128px; left: -26px; width: 112px; }
+.kd-cloud-3 { top: 112px; right: -34px; width: 118px; }
+.kd-cloud-4 { top: 226px; right: 4%; width: 70px; opacity: 0.85; }
+
+/* round buttons in the top corners */
+body[data-age-theme='kids'] .audio-control-btn,
+body[data-age-theme='kids'] .welcome-theme-btn {
+    width: 44px;
+    height: 44px;
+    color: var(--kd-navy);
+    background: var(--kd-cream);
+    border: 2.5px solid var(--kd-navy);
+    box-shadow: 0 4px 0 var(--kd-navy);
+}
+body[data-age-theme='kids'] .audio-control-btn:active,
+body[data-age-theme='kids'] .welcome-theme-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--kd-navy);
+}
+body[data-age-theme='kids'] .welcome-container > .welcome-top-actions {
+    top: calc(20px + env(safe-area-inset-top, 0px));
+    right: 20px;
+}
+
+/* mascot card: stands straight */
+body[data-age-theme='kids'] .sign-hanger {
+    margin-top: clamp(62px, 10vh, 92px);
+    animation: none;
+}
 body[data-age-theme='kids'] .wood-sign {
-    background: #ffffff;
-    border: 4px solid #2c3e50;
-    border-radius: 32px;
-    box-shadow: 0 8px 0 #2c3e50, 0 18px 26px rgba(20, 90, 140, 0.3), inset 0 -8px 14px rgba(110, 193, 255, 0.4);
+    width: auto;
+    padding: 16px 20px 15px;
+    background: var(--kd-cream);
+    border: 3px solid var(--kd-navy);
+    border-radius: 20px;
+    box-shadow: 0 6px 0 var(--kd-navy);
 }
 body[data-age-theme='kids'] .wood-sign-inner {
-    background: transparent;
+    padding: 0;
+    background: none;
     border: none;
     box-shadow: none;
 }
+body[data-age-theme='kids'] .character-avatar-wrapper {
+    width: 124px;
+    height: 124px;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+.kd-coin { position: absolute; inset: 0; }
+body[data-age-theme='kids'] .lobby-mascot-img {
+    position: relative;
+    width: 76%;
+    height: 76%;
+}
+body[data-age-theme='kids'] .level-badge-float {
+    right: -8px;
+    bottom: 2px;
+    background: linear-gradient(180deg, #ff6b6b 0%, #e53935 100%);
+    border: 2px solid var(--kd-navy);
+    box-shadow: 0 2px 0 var(--kd-navy);
+}
+body[data-age-theme='kids'] .character-stats-row { margin-top: 12px; gap: 8px; }
 body[data-age-theme='kids'] .stat-pill {
-    background: #f1f2f6;
-    color: #2c3e50;
-    border-color: #2c3e50;
+    padding: 2px 11px;
+    background: var(--kd-cream);
+    color: var(--kd-navy);
+    border: 2px solid var(--kd-navy);
+    border-radius: 14px;
+    box-shadow: none;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+/* title card */
+body[data-age-theme='kids'] .scroll-panel {
+    padding: 0 8px;
+    margin-top: clamp(20px, 3.4vh, 30px);
 }
 body[data-age-theme='kids'] .scroll-body {
-    background: radial-gradient(ellipse at 30% 0%, #ffffff 45%, #e6f5ff 100%);
-    border: 3px solid #6ec1ff;
-    border-radius: 32px;
-    box-shadow: 0 6px 0 #6ec1ff, 0 18px 26px rgba(20, 90, 140, 0.25), inset 0 -8px 14px rgba(110, 193, 255, 0.3);
+    padding: 14px 16px 18px;
+    background: var(--kd-cream);
+    border: 3px solid var(--kd-navy);
+    border-radius: 20px;
+    box-shadow: 0 6px 0 var(--kd-navy);
 }
 body[data-age-theme='kids'] .scroll-body::before,
 body[data-age-theme='kids'] .scroll-body::after {
     display: none;
 }
+body[data-age-theme='kids'] .title-line {
+    color: var(--kd-navy);
+    -webkit-text-stroke: 6px var(--kd-navy);
+    text-shadow: 0 3px 0 var(--kd-navy);
+}
+body[data-age-theme='kids'] .title-gold { margin-bottom: -3px; }
+body[data-age-theme='kids'] .title-gold::after {
+    background-image: linear-gradient(180deg, #ffe066 30%, #f59e0b 82%);
+}
+body[data-age-theme='kids'] .title-blue { margin-top: 0; gap: 9px; }
+body[data-age-theme='kids'] .title-text { position: relative; line-height: 1.3; }
+body[data-age-theme='kids'] .title-text::after,
+body[data-age-theme='teen'] .title-text::after,
+body[data-age-theme='jungle'] .title-text::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #4cc9f0 25%, #0284c7 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+}
+body[data-age-theme='kids'] .sparkle-icon path { fill: #ffc94d; stroke: #b8690a; stroke-width: 1.6; }
 body[data-age-theme='kids'] .sub-text {
-    color: #57606f;
+    margin-top: 8px;
+    color: var(--kd-navy);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
 }
 
-/* --- Teen: neon pop --- */
+/* actions: orange first, cream second, text link last */
+body[data-age-theme='kids'] .btn-group { max-width: 296px; }
+body[data-age-theme='kids'] .game-btn {
+    height: 54px;
+    padding: 0 16px;
+    border: 3px solid var(--kd-navy);
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 800;
+}
+body[data-age-theme='kids'] .game-btn-orange {
+    color: #ffffff;
+    text-shadow: 0 2px 0 rgba(140, 48, 0, 0.45);
+    background: linear-gradient(180deg, #ff9f1c 0%, #f46b0a 100%);
+    box-shadow: 0 5px 0 #b84700;
+}
+body[data-age-theme='kids'] .game-btn-orange::before { height: 34%; opacity: 0.7; }
+body[data-age-theme='kids'] .game-btn-yellow {
+    color: var(--kd-navy);
+    background: var(--kd-cream);
+    box-shadow: 0 5px 0 var(--kd-navy);
+}
+body[data-age-theme='kids'] .game-btn-yellow::before,
+body[data-age-theme='kids'] .btn-sparkle { display: none; }
+body[data-age-theme='kids'] .game-btn:active { transform: translateY(3px); }
+body[data-age-theme='kids'] .game-btn-orange:active { box-shadow: 0 2px 0 #b84700; }
+body[data-age-theme='kids'] .game-btn-yellow:active { box-shadow: 0 2px 0 var(--kd-navy); }
+body[data-age-theme='kids'] .welcome-login {
+    color: var(--kd-navy);
+    text-shadow: none;
+}
+body[data-age-theme='kids'] .welcome-login span { font-weight: 800; }
+
+@media (max-height: 720px) {
+    body[data-age-theme='kids'] .wood-sign { padding: 11px 16px; }
+    body[data-age-theme='kids'] .character-avatar-wrapper { width: 98px; height: 98px; }
+    body[data-age-theme='kids'] .character-stats-row { margin-top: 8px; }
+    body[data-age-theme='kids'] .scroll-body { padding: 6px 12px 12px; }
+    body[data-age-theme='kids'] .sub-text { margin-top: 4px; font-size: 14px; line-height: 1.4; }
+    body[data-age-theme='kids'] .game-btn { height: 50px; }
+}
+
+/* --- Teen: dark neon. Mostly night blue and purple; the full-strength neon is kept for the
+       start button, the title and the card outlines.
+       The .tn-* pieces are drawn by screens/WelcomeTeenArt.jsx --- */
+body[data-age-theme='teen'] .welcome-container {
+    --tn-sign-top: clamp(66px, 10vh, 88px);
+    --tn-sign-half: 108px; /* half the card height: centres the radar on it */
+    background: #120e29;
+}
+
+/* scenery */
+.tn-scene {
+    background:
+        radial-gradient(circle at 0% 24%, rgba(190, 40, 150, 0.34) 0, transparent 44%),
+        radial-gradient(circle at 100% 22%, rgba(20, 150, 165, 0.36) 0, transparent 46%),
+        radial-gradient(circle at 100% 96%, rgba(123, 44, 191, 0.32) 0, transparent 42%),
+        linear-gradient(150deg, #120e29 0%, #1d1b4b 55%, #11183c 100%);
+}
+.tn-radar {
+    top: calc(16px + env(safe-area-inset-top, 0px) + var(--tn-sign-top) + var(--tn-sign-half));
+    left: 50%;
+    width: 350px;
+    height: 350px;
+    transform: translate(-50%, -50%);
+    opacity: 0.15;
+}
+.tn-hills {
+    top: calc(16px + env(safe-area-inset-top, 0px) + var(--tn-sign-top) + var(--tn-sign-half) - 34px);
+    width: 50%;
+    opacity: 0.15;
+}
+.tn-hills-left { left: 0; }
+.tn-hills-right { right: 0; }
+.tn-dots {
+    width: 62%;
+    height: 34%;
+    background: radial-gradient(#c4b5fd 1.7px, transparent 2px) 0 0 / 9px 9px;
+    opacity: 0.15;
+}
+.tn-dots-top {
+    top: 0;
+    left: 0;
+    -webkit-mask-image: radial-gradient(ellipse at 0% 0%, #000 10%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 0% 0%, #000 10%, transparent 72%);
+}
+.tn-dots-bottom {
+    right: 0;
+    bottom: 0;
+    -webkit-mask-image: radial-gradient(ellipse at 100% 100%, #000 10%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 100% 100%, #000 10%, transparent 72%);
+}
+
+/* dark glass buttons in the top corners */
+body[data-age-theme='teen'] .audio-control-btn,
+body[data-age-theme='teen'] .welcome-theme-btn {
+    width: 44px;
+    height: 44px;
+    color: #f1f5ff;
+    background:
+        linear-gradient(180deg, rgba(74, 70, 150, 0.85), rgba(30, 27, 75, 0.85)) padding-box,
+        linear-gradient(145deg, #c4b5fd, #60a5fa) border-box;
+    border: 2px solid transparent;
+    box-shadow: 0 3px 0 #0b0920, 0 0 14px rgba(129, 140, 248, 0.35);
+}
+body[data-age-theme='teen'] .audio-control-btn:active,
+body[data-age-theme='teen'] .welcome-theme-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0b0920, 0 0 14px rgba(129, 140, 248, 0.35);
+}
+body[data-age-theme='teen'] .welcome-container > .welcome-top-actions {
+    top: calc(20px + env(safe-area-inset-top, 0px));
+    right: 20px;
+}
+
+/* mascot card: thin glowing frame, stands straight */
+body[data-age-theme='teen'] .sign-hanger {
+    margin-top: var(--tn-sign-top);
+    animation: none;
+}
 body[data-age-theme='teen'] .wood-sign {
-    background: linear-gradient(135deg, #ff2d95 0%, #7c4dff 100%);
-    border: 3px solid #0b0f24;
-    border-radius: 22px;
-    box-shadow: 5px 6px 0 #0b0f24;
+    width: 184px;
+    padding: 8px;
+    background:
+        linear-gradient(#1f143d, #1f143d) padding-box,
+        linear-gradient(135deg, #ff2e93 0%, #7b2cbf 45%, #a855f7 70%, #ff2e93 100%) border-box;
+    border: 3px solid transparent;
+    border-radius: 20px;
+    box-shadow: 0 6px 0 #0d0a22, 0 0 20px rgba(255, 46, 147, 0.25), 0 0 38px rgba(123, 44, 191, 0.35);
 }
 body[data-age-theme='teen'] .wood-sign-inner {
-    background: rgba(11, 15, 36, 0.35);
-    border: 2px solid #0b0f24;
+    padding: 13px 6px 12px;
+    background: linear-gradient(180deg, #1a1036 0%, #281a52 100%);
+    border: 1.5px solid rgba(167, 139, 250, 0.38);
+    border-radius: 12px;
     box-shadow: none;
 }
-body[data-age-theme='teen'] .character-avatar-wrapper { border-color: #0b0f24; }
-body[data-age-theme='teen'] .stat-pill {
-    background: #ffe600;
-    color: #0b0f24;
-    border-color: #0b0f24;
+body[data-age-theme='teen'] .character-avatar-wrapper {
+    width: 122px;
+    height: 122px;
+    background: none;
+    border: none;
+    box-shadow: none;
 }
+.tn-medal {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 22px rgba(251, 191, 58, 0.35);
+}
+body[data-age-theme='teen'] .lobby-mascot-img {
+    position: relative;
+    width: 77%;
+    height: 77%;
+}
+body[data-age-theme='teen'] .level-badge-float {
+    right: -12px;
+    bottom: -4px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: #fff1ec;
+}
+/* brighter wax on the dark card */
+body[data-age-theme='teen'] .ink-seal { filter: brightness(1.22) saturate(1.2) drop-shadow(0 2px 3px rgba(5, 3, 20, 0.6)); }
+body[data-age-theme='teen'] .character-stats-row { margin-top: 11px; gap: 8px; }
+body[data-age-theme='teen'] .stat-pill {
+    padding: 2px 11px;
+    background: rgba(18, 14, 41, 0.75);
+    color: #fde68a;
+    border: 1.5px solid #e9bd3f;
+    border-radius: 14px;
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.22);
+    font-size: 12.5px;
+}
+
+/* title card: navy glass with a cyan outline */
+body[data-age-theme='teen'] .scroll-panel { padding: 0 2px; margin-top: 28px; }
 body[data-age-theme='teen'] .scroll-body {
+    padding: 14px 16px 20px;
     background:
-        radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.4px) 0 0 / 9px 9px,
-        linear-gradient(135deg, #2979ff 0%, #00b0ff 100%);
-    border: 3px solid #0b0f24;
+        radial-gradient(rgba(125, 211, 252, 0.13) 1.4px, transparent 1.7px) 0 0 / 8px 8px,
+        linear-gradient(180deg, #1b3b8c 0%, #0f1e4d 100%);
+    border: 2px solid #38bdf8;
     border-radius: 20px;
-    box-shadow: 5px 6px 0 #0b0f24;
+    box-shadow: 0 6px 0 #09102b, 0 0 20px rgba(56, 189, 248, 0.32), inset 0 0 18px rgba(56, 189, 248, 0.18);
 }
 body[data-age-theme='teen'] .scroll-body::before,
 body[data-age-theme='teen'] .scroll-body::after {
     display: none;
 }
-body[data-age-theme='teen'] .title-line { -webkit-text-stroke: 2px #0b0f24; text-shadow: 3px 3px 0 #0b0f24; }
-body[data-age-theme='teen'] .title-gold {
-    background: none;
-    -webkit-text-fill-color: #ffe600;
-    color: #ffe600;
-    -webkit-text-stroke: 0;
-    filter: none;
-    text-shadow:
-        3px 3px 0 #0b0f24, -2px -2px 0 #0b0f24, 2px -2px 0 #0b0f24, -2px 2px 0 #0b0f24;
+body[data-age-theme='teen'] .title-line {
+    color: #0b122e;
+    -webkit-text-stroke: 6px #0b122e;
+    text-shadow: 0 3px 0 #0b122e;
 }
-body[data-age-theme='teen'] .title-blue {
-    -webkit-text-stroke: 0;
-    text-shadow:
-        3px 3px 0 #0b0f24, -2px -2px 0 #0b0f24, 2px -2px 0 #0b0f24, -2px 2px 0 #0b0f24;
-}
-body[data-age-theme='teen'] .title-blue { color: #ffffff; }
-body[data-age-theme='teen'] .sub-text { color: #ffffff; }
-body[data-age-theme='teen'] .game-btn {
-    border-color: #0b0f24;
-    border-radius: 16px;
-}
-body[data-age-theme='teen'] .game-btn-orange {
-    background: linear-gradient(180deg, #ff5cad 0%, #ff2d95 100%);
-    box-shadow: 4px 5px 0 #0b0f24;
-    text-shadow: 0 2px 0 #9c0057;
-}
-body[data-age-theme='teen'] .game-btn-yellow {
-    background: #ffe600;
-    color: #0b0f24;
-    box-shadow: 4px 5px 0 #0b0f24;
-}
-body[data-age-theme='teen'] .skip-btn {
-    background: #00e5ff;
-    border-color: #0b0f24;
-    color: #0b0f24;
-    box-shadow: 2px 3px 0 #0b0f24;
+body[data-age-theme='teen'] .title-gold { margin-bottom: -3px; }
+body[data-age-theme='teen'] .title-gold::after { background-image: linear-gradient(180deg, #fff0a6 24%, #fcc53c 56%, #f2992a 86%); }
+body[data-age-theme='teen'] .title-blue { margin-top: 0; gap: 9px; }
+body[data-age-theme='teen'] .title-text { position: relative; line-height: 1.3; }
+body[data-age-theme='teen'] .title-text::after { background-image: linear-gradient(180deg, #ffffff 34%, #7fdcfb 86%); }
+body[data-age-theme='teen'] .sparkle-icon path { fill: #fcc53c; stroke: #0b122e; stroke-width: 1.4; }
+body[data-age-theme='teen'] .sub-text {
+    margin-top: 8px;
+    color: #f1f5f9;
+    font-size: 14.5px;
+    line-height: 1.5;
 }
 
-/* --- Adult: ink-wash; keeps the hanging wooden sign and paper scroll --- */
-body[data-age-theme='adult'] .sign-rope {
-    background: repeating-linear-gradient(160deg, #a89878 0 4px, #6b5a3e 4px 7px);
+/* actions: neon pink first, dark with a gold outline second, text link last */
+body[data-age-theme='teen'] .btn-group { max-width: 342px; }
+body[data-age-theme='teen'] .game-btn {
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+}
+body[data-age-theme='teen'] .game-btn-orange {
+    background: linear-gradient(180deg, #ff4d94 0%, #e11d74 100%);
+    border: 1.5px solid #ff8fc0;
+    box-shadow: 0 5px 0 #880e4f, 0 8px 24px rgba(255, 46, 147, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+    text-shadow: 0 2px 0 rgba(110, 6, 60, 0.6);
+}
+body[data-age-theme='teen'] .game-btn-yellow {
+    background: rgba(28, 28, 68, 0.85);
+    border: 2px solid #facc15;
+    color: #fde68a;
+    box-shadow: 0 4px 0 #11112b, 0 0 14px rgba(250, 204, 21, 0.18);
+}
+body[data-age-theme='teen'] .game-btn::before,
+body[data-age-theme='teen'] .btn-sparkle { display: none; }
+body[data-age-theme='teen'] .game-btn:active { transform: translateY(3px); }
+body[data-age-theme='teen'] .game-btn-orange:active { box-shadow: 0 2px 0 #880e4f, 0 4px 14px rgba(255, 46, 147, 0.35); }
+body[data-age-theme='teen'] .game-btn-yellow:active { box-shadow: 0 1px 0 #11112b; }
+body[data-age-theme='teen'] .welcome-login {
+    color: #cbd5e1;
+    font-weight: 500;
+    text-shadow: none;
+}
+body[data-age-theme='teen'] .welcome-login span { color: #38bdf8; font-weight: 600; }
+
+@media (max-height: 720px) {
+    body[data-age-theme='teen'] .welcome-container { --tn-sign-top: 54px; --tn-sign-half: 88px; }
+    body[data-age-theme='teen'] .wood-sign { width: 164px; padding: 6px; }
+    body[data-age-theme='teen'] .wood-sign-inner { padding: 9px 6px 9px; }
+    body[data-age-theme='teen'] .character-avatar-wrapper { width: 98px; height: 98px; }
+    body[data-age-theme='teen'] .character-stats-row { margin-top: 8px; }
+    body[data-age-theme='teen'] .scroll-panel { margin-top: 22px; }
+    body[data-age-theme='teen'] .scroll-body { padding: 6px 12px 13px; }
+    body[data-age-theme='teen'] .sub-text { margin-top: 4px; font-size: 14px; line-height: 1.4; }
+    body[data-age-theme='teen'] .game-btn { height: 50px; }
+}
+
+/* --- Adult: ink-wash landscape, brass-cornered sign and paper scroll.
+       The extra .ink-* pieces are drawn by screens/WelcomeInkArt.jsx --- */
+body[data-age-theme='adult'] .welcome-container {
+    --wl-shadow: rgba(61, 43, 31, 0.22);
+    background: #f1e9d5;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* scenery */
+.ink-peaks { top: 0; left: 0; width: 100%; }
+.ink-river { bottom: 0; left: 0; width: 100%; }
+.ink-sun {
+    right: 23%;
+    bottom: 236px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, #e08a6a 0%, #c85a44 75%);
+    box-shadow: 0 0 34px 12px rgba(200, 90, 68, 0.22);
+}
+.ink-bamboo {
+    top: 0;
+    width: 31%;
+    /* canes dissolve into the mist instead of ending in a cut */
+    -webkit-mask-image: linear-gradient(#000 62%, transparent 96%);
+    mask-image: linear-gradient(#000 62%, transparent 96%);
+}
+.ink-bamboo-left { left: -6px; }
+.ink-bamboo-right { right: -10px; top: 48px; transform: scaleX(-1); opacity: 0.85; }
+
+/* round paper buttons in the top corners */
+body[data-age-theme='adult'] .audio-control-btn,
+body[data-age-theme='adult'] .welcome-theme-btn {
+    width: 44px;
+    height: 44px;
+    color: #5c3d28;
+    background: rgba(251, 245, 230, 0.82);
+    border: 1px solid rgba(92, 61, 40, 0.45);
+    box-shadow: 0 4px 12px rgba(61, 43, 31, 0.18);
+}
+body[data-age-theme='adult'] .audio-control-btn:active { transform: scale(0.95); }
+body[data-age-theme='adult'] .welcome-container > .welcome-top-actions {
+    top: calc(20px + env(safe-area-inset-top, 0px));
+    right: 20px;
+}
+
+/* hanging sign */
+.ink-rope {
+    width: 82px;
+    height: 95px;
+    margin-bottom: -7px;
+    position: relative;
+    z-index: 1;
 }
 body[data-age-theme='adult'] .wood-sign {
-    background: linear-gradient(180deg, #6b4a2f 0%, #4a3423 100%);
-    border: 2px solid #2f2219;
-    border-radius: 14px;
-    box-shadow: 0 12px 24px rgba(47, 34, 25, 0.4), inset 0 1px 0 rgba(255, 220, 170, 0.4), inset 0 -4px 6px rgba(0, 0, 0, 0.35);
+    width: 196px;
+    padding: 11px;
+    background:
+        repeating-linear-gradient(92deg, rgba(40, 22, 10, 0.16) 0 1px, transparent 1px 5px),
+        linear-gradient(160deg, #7d573a 0%, #5c3d28 55%, #452c1b 100%);
+    border: 1px solid #3d2b1f;
+    border-radius: 9px;
+    box-shadow: 0 10px 22px var(--wl-shadow), inset 0 1px 0 rgba(255, 224, 176, 0.45), inset 0 -2px 3px rgba(30, 16, 8, 0.4);
 }
+body[data-age-theme='adult'] .wood-sign::before { display: none; }
 body[data-age-theme='adult'] .wood-sign-inner {
-    background: linear-gradient(180deg, #f3e9cf 0%, #e6d6b0 100%);
-    border: 1px solid #8a6a48;
-    box-shadow: none;
+    position: relative;
+    padding: 15px 8px 13px;
+    background: radial-gradient(ellipse at 50% 35%, #fbf5e6 0%, #f3e7cc 75%, #e9d8b4 100%);
+    border: 1px solid #3d2b1f;
+    border-radius: 3px;
+    box-shadow: inset 0 2px 7px rgba(61, 43, 31, 0.35);
 }
+.ink-brass {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    z-index: 2;
+    filter: drop-shadow(0 1px 1.5px rgba(61, 43, 31, 0.45));
+}
+.ink-brass.ink-tl { top: -3px; left: -3px; }
+.ink-brass.ink-tr { top: -3px; right: -3px; transform: rotate(90deg); }
+.ink-brass.ink-br { bottom: -3px; right: -3px; transform: rotate(180deg); }
+.ink-brass.ink-bl { bottom: -3px; left: -3px; transform: rotate(270deg); }
+
+/* fretwork line on both papers */
+.ink-frame {
+    position: absolute;
+    inset: 6px;
+    color: rgba(166, 128, 66, 0.6);
+    border: 1px solid rgba(166, 128, 66, 0.35);
+    pointer-events: none;
+}
+.ink-fret { position: absolute; width: 20px; height: 20px; }
+.ink-fret.ink-tl { top: -1px; left: -1px; }
+.ink-fret.ink-tr { top: -1px; right: -1px; transform: rotate(90deg); }
+.ink-fret.ink-br { bottom: -1px; right: -1px; transform: rotate(180deg); }
+.ink-fret.ink-bl { bottom: -1px; left: -1px; transform: rotate(270deg); }
+
 body[data-age-theme='adult'] .character-avatar-wrapper {
-    border: 2px solid #c8a96a;
-    box-shadow: none;
+    width: 112px;
+    height: 112px;
+    background: radial-gradient(circle at 38% 30%, #f8e3a4 0%, #e4bd62 60%, #c5953f 100%);
+    border: 3px solid #c5a059;
+    box-shadow: 0 0 0 1px #8d6b32, 0 4px 10px var(--wl-shadow), inset 0 0 0 1px rgba(255, 246, 214, 0.8);
 }
 body[data-age-theme='adult'] .level-badge-float {
-    background: #a33b2b;
-    border: 1px solid #f7f3ea;
+    right: -16px;
+    bottom: -8px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
     box-shadow: none;
+    color: #fbeedd;
+    font-size: 11px;
 }
+.ink-seal {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 2px 3px rgba(61, 43, 31, 0.35));
+}
+.level-badge-float span { position: relative; }
 body[data-age-theme='adult'] .stat-pill {
-    background: #4a3423;
-    color: #f4ecd8;
-    border-color: #2f2219;
+    background: #5c3d28;
+    color: #fbf5e6;
+    border: 1px solid #3d2b1f;
+    border-radius: 6px;
+    font-size: 12px;
 }
+
+/* paper scroll between two turned wooden rods */
+body[data-age-theme='adult'] .scroll-panel { max-width: 368px; margin-top: 26px; }
 body[data-age-theme='adult'] .scroll-body {
-    background: rgba(247, 243, 234, 0.92);
-    border: 1px solid #c9bfa8;
-    border-radius: 4px;
-    box-shadow: 0 10px 24px rgba(59, 58, 48, 0.15);
+    padding: 22px 12px 24px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    filter: drop-shadow(0 8px 14px var(--wl-shadow));
 }
 body[data-age-theme='adult'] .scroll-body::before,
 body[data-age-theme='adult'] .scroll-body::after {
-    border: 1px solid #4a3423;
-    background: linear-gradient(90deg, #4a3423 0%, #7a5536 50%, #4a3423 100%);
-    width: 12px;
+    display: none;
 }
-body[data-age-theme='adult'] .scroll-body::before { left: -12px; }
-body[data-age-theme='adult'] .scroll-body::after { right: -12px; }
+body[data-age-theme='adult'] .scroll-body > .title-line,
+body[data-age-theme='adult'] .scroll-body > .sub-text { position: relative; }
+.ink-paper {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(92, 61, 40, 0.3) 0, transparent 7%, transparent 93%, rgba(92, 61, 40, 0.3) 100%),
+        linear-gradient(180deg, #fbf5e6 0%, #f3e7cc 100%);
+    /* worn top and bottom edges */
+    clip-path: polygon(0 0, 14% 0, 15% 2px, 17% 0, 38% 1px, 61% 0, 62% 3px, 64% 1px, 83% 0, 84% 2px, 86% 0, 100% 0,
+        100% 100%, 91% 100%, 89% calc(100% - 3px), 87% 100%, 58% calc(100% - 1px), 41% 100%, 40% calc(100% - 3px), 37% 100%, 12% calc(100% - 1px), 10% calc(100% - 3px), 8% 100%, 0 100%);
+}
+.scroll-body > .ink-frame { inset: 9px 16px; }
+.scroll-body > .ink-frame .ink-fret { width: 24px; height: 24px; }
+.ink-rod {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    width: 14px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #4a301e 0%, #9a6c47 38%, #6b4730 65%, #3d2b1f 100%);
+}
+.ink-rod-left { left: -10px; }
+.ink-rod-right { right: -10px; }
+.ink-rod::before,
+.ink-rod::after {
+    content: '';
+    position: absolute;
+    left: -3px;
+    width: 20px;
+    height: 15px;
+    border: 1px solid #3d2b1f;
+    /* two turned rings */
+    background:
+        linear-gradient(180deg, transparent 4px, rgba(61, 43, 31, 0.75) 4px 5px, transparent 5px 9px, rgba(61, 43, 31, 0.75) 9px 10px, transparent 10px),
+        linear-gradient(90deg, #54371f 0%, #b07e54 38%, #7a5236 65%, #452c1b 100%);
+}
+.ink-rod::before { top: -9px; border-radius: 7px 7px 3px 3px; }
+.ink-rod::after { bottom: -9px; border-radius: 3px 3px 7px 7px; }
+
 body[data-age-theme='adult'] .title-line,
 body[data-age-theme='adult'] .title-gold {
-    font-family: 'Noto Serif', Georgia, serif;
+    font-family: 'Lora', 'Noto Serif', Georgia, serif;
     font-weight: 700;
+    font-size: 37px;
+    line-height: 1.25;
+    margin: 0;
+    padding: 0;
     -webkit-text-stroke: 0;
     text-shadow: none;
-    filter: none;
     background: none;
-    -webkit-text-fill-color: currentColor;
-    letter-spacing: 2px;
+    letter-spacing: 0.5px;
 }
-body[data-age-theme='adult'] .title-gold { color: #4f5d43; }
-body[data-age-theme='adult'] .title-blue { color: #6b4a2f; font-size: 28px; }
-body[data-age-theme='adult'] .sparkle-icon path { fill: #c8a96a; stroke: #6b4a2f; }
+body[data-age-theme='adult'] .title-gold { color: #345e45; }
+body[data-age-theme='adult'] .title-blue { color: #8a5a33; font-size: 29px; gap: 10px; }
+body[data-age-theme='adult'] .sparkle-icon { width: 17px; height: 17px; }
+body[data-age-theme='adult'] .sparkle-icon path { fill: #c5a059; stroke: none; }
 body[data-age-theme='adult'] .sub-text {
-    color: #4a4638;
-    font-family: 'Be Vietnam Pro', sans-serif;
+    max-width: 276px;
+    margin-top: 8px;
+    color: #3d2b1f;
+    font-size: 13.5px;
+    line-height: 1.5;
 }
+
+/* actions: solid jade first, quiet paper second, text link last */
+body[data-age-theme='adult'] .btn-group { max-width: 296px; gap: 12px; }
 body[data-age-theme='adult'] .game-btn {
-    border: 1px solid transparent;
-    border-radius: 12px;
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 14px;
     text-shadow: none;
     font-family: 'Be Vietnam Pro', sans-serif;
-    font-weight: 600;
-    letter-spacing: 1px;
 }
 body[data-age-theme='adult'] .game-btn::before,
 body[data-age-theme='adult'] .btn-sparkle {
     display: none;
 }
 body[data-age-theme='adult'] .game-btn-orange {
-    background: #4f5d43;
-    color: #f4ecd8;
-    box-shadow: 0 3px 0 #3c4733, 0 8px 16px rgba(59, 58, 48, 0.2);
+    background: linear-gradient(180deg, #41745a 0%, #345e45 60%);
+    color: #fbf5e6;
+    border: 1px solid #244230;
+    box-shadow: 0 3px 0 #244230, 0 8px 18px var(--wl-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 body[data-age-theme='adult'] .game-btn-yellow {
-    background: #c8a96a;
-    color: #2f2a1f;
-    box-shadow: 0 3px 0 #9c8150, 0 8px 16px rgba(59, 58, 48, 0.2);
+    background: linear-gradient(180deg, #fbf5e6 0%, #f3e7cc 100%);
+    color: #5c3d28;
+    border: 1.5px solid #c5a059;
+    box-shadow: 0 4px 12px rgba(61, 43, 31, 0.14);
 }
-body[data-age-theme='adult'] .skip-btn {
-    background: #f7f3ea;
-    color: #4f5d43;
-    border: 1px solid #c9bfa8;
+body[data-age-theme='adult'] .game-btn:active { transform: translateY(2px); }
+body[data-age-theme='adult'] .game-btn-orange:active { box-shadow: 0 1px 0 #244230, 0 4px 10px var(--wl-shadow); }
+body[data-age-theme='adult'] .welcome-login {
+    margin: -10px 0 -12px;
+    color: #3d2b1f;
+    font-weight: 500;
+    text-shadow: 0 0 6px #f1e9d5, 0 0 6px #f1e9d5;
+}
+body[data-age-theme='adult'] .welcome-login span { color: #a5392b; font-weight: 600; }
+
+@media (max-height: 720px) {
+    .ink-sun { right: 43%; bottom: 196px; width: 36px; height: 36px; }
+    .ink-rope { width: 60px; height: 69px; margin-bottom: -5px; }
+    body[data-age-theme='adult'] .wood-sign { width: 176px; padding: 9px; }
+    body[data-age-theme='adult'] .wood-sign-inner { padding: 11px 8px 10px; }
+    body[data-age-theme='adult'] .character-avatar-wrapper { width: 92px; height: 92px; }
+    body[data-age-theme='adult'] .character-stats-row { margin-top: 11px; }
+    body[data-age-theme='adult'] .scroll-panel { margin-top: 20px; }
+    body[data-age-theme='adult'] .scroll-body { padding: 14px 10px 16px; }
+    body[data-age-theme='adult'] .title-line,
+    body[data-age-theme='adult'] .title-gold { font-size: 32px; }
+    body[data-age-theme='adult'] .title-blue { font-size: 25px; }
+    body[data-age-theme='adult'] .sub-text { margin-top: 5px; font-size: 13px; }
+    body[data-age-theme='adult'] .game-btn { height: 52px; }
+}
+
+/* --- Jungle: bamboo grove; hanging plank sign and parchment on bamboo rods.
+       The .jw-* pieces are drawn by screens/WelcomeJungleArt.jsx, .ink-* are shared with Adult --- */
+body[data-age-theme='jungle'] .welcome-container { --jw-text: #422a16; }
+
+/* scenery */
+.jw-scene { background: linear-gradient(180deg, #7cc8ec 0%, #bfe6f0 30%, #eef6dc 55%); }
+.jw-light {
+    inset: 0;
+    background: linear-gradient(118deg, rgba(255, 250, 214, 0.85) 0%, rgba(255, 250, 214, 0.35) 22%, transparent 42%);
+}
+.jw-land, .jw-front { left: 0; bottom: 0; width: 100%; overflow: visible; }
+/* tall phones: lift the peaks above the scroll */
+@media (min-height: 780px) {
+    .jw-peaks { transform: translateY(-64px) scaleY(1.06); }
+}
+.jw-grove { top: 0; width: 30%; overflow: visible; }
+.jw-grove-left { left: 0; }
+.jw-grove-right { right: 0; transform: scaleX(-1); }
+.jw-cloud-1 { top: 176px; left: 12%; width: 96px; opacity: 0.8; }
+.jw-cloud-2 { top: 104px; right: 9%; width: 104px; }
+.jw-cloud-3 { top: 232px; right: 14%; width: 78px; opacity: 0.8; }
+
+/* round buttons in the top corners */
+body[data-age-theme='jungle'] .audio-control-btn,
+body[data-age-theme='jungle'] .welcome-theme-btn {
+    width: 48px;
+    height: 48px;
+    color: #422a16;
+    background: rgba(251, 245, 230, 0.85);
+    border: 1.5px solid #422a16;
+    box-shadow: 0 0 0 2.5px #a8743f, 0 0 0 3.5px #422a16, 0 6px 12px rgba(42, 28, 12, 0.25);
+}
+body[data-age-theme='jungle'] .audio-control-btn:active,
+body[data-age-theme='jungle'] .welcome-theme-btn:active { transform: scale(0.95); }
+body[data-age-theme='jungle'] .welcome-container > .welcome-top-actions {
+    top: calc(20px + env(safe-area-inset-top, 0px));
+    right: 20px;
+}
+
+/* hanging sign */
+.jw-rope {
+    position: relative;
+    z-index: 1;
+    width: 76px;
+    height: 100px;
+    margin-bottom: -16px;
+}
+body[data-age-theme='jungle'] .wood-sign {
+    width: 206px;
+    padding: 13px;
+    background:
+        repeating-linear-gradient(92deg, rgba(66, 34, 10, 0.14) 0 1px, transparent 1px 6px),
+        linear-gradient(160deg, #c08a52 0%, #9a6535 55%, #7a4b24 100%);
+    border: 2px solid #4a2c14;
+    border-radius: 11px;
+    box-shadow: 0 8px 24px rgba(42, 28, 12, 0.28), inset 0 1.5px 0 rgba(255, 226, 176, 0.55), inset 0 -3px 3px rgba(60, 30, 8, 0.35);
+}
+body[data-age-theme='jungle'] .wood-sign::before { display: none; }
+body[data-age-theme='jungle'] .wood-sign-inner {
+    padding: 13px 8px 12px;
+    /* five horizontal planks */
+    background:
+        linear-gradient(90deg, rgba(60, 30, 8, 0.28) 0, transparent 8%, transparent 92%, rgba(60, 30, 8, 0.28) 100%),
+        repeating-linear-gradient(180deg, rgba(255, 224, 170, 0.35) 0 1px, transparent 1px 31px, rgba(74, 40, 14, 0.75) 31px 33px),
+        repeating-linear-gradient(1deg, rgba(74, 40, 14, 0.1) 0 1px, transparent 1px 8px),
+        linear-gradient(170deg, #b97f48 0%, #9c6736 100%);
+    border: 1.5px solid #4a2c14;
+    border-radius: 4px;
+    box-shadow: inset 0 3px 8px rgba(50, 24, 6, 0.45);
+}
+body[data-age-theme='jungle'] .sign-vine { width: 56px; height: 64px; }
+body[data-age-theme='jungle'] .vine-left { top: -15px; left: -14px; }
+body[data-age-theme='jungle'] .vine-right { top: -15px; right: -14px; }
+body[data-age-theme='jungle'] .character-avatar-wrapper {
+    width: 126px;
+    height: 126px;
+    background: none;
+    border: none;
     box-shadow: none;
+}
+.jw-dish {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 3px 5px rgba(42, 20, 4, 0.45));
+}
+body[data-age-theme='jungle'] .lobby-mascot-img {
+    position: relative;
+    width: 74%;
+    height: 74%;
+}
+body[data-age-theme='jungle'] .level-badge-float {
+    right: -12px;
+    bottom: -4px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: #fff2df;
+}
+body[data-age-theme='jungle'] .character-stats-row { margin-top: 10px; gap: 8px; }
+body[data-age-theme='jungle'] .stat-pill {
+    padding: 2px 11px;
+    background: linear-gradient(180deg, #5b3518 0%, #6d4220 100%);
+    color: #fff0d2;
+    border: 1px solid #3a2110;
+    border-radius: 8px;
+    box-shadow: inset 0 1.5px 3px rgba(30, 14, 2, 0.5), 0 1px 0 rgba(255, 220, 160, 0.35);
+    font-size: 13px;
+}
+
+/* parchment on bamboo rods with brass bands */
+body[data-age-theme='jungle'] .scroll-panel { margin-top: 24px; padding: 0 12px; }
+body[data-age-theme='jungle'] .scroll-body {
+    padding: 16px 14px 32px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    filter: drop-shadow(0 8px 12px rgba(42, 28, 12, 0.24));
+}
+body[data-age-theme='jungle'] .scroll-body::before,
+body[data-age-theme='jungle'] .scroll-body::after { display: none; }
+body[data-age-theme='jungle'] .scroll-body > .title-line,
+body[data-age-theme='jungle'] .scroll-body > .sub-text { position: relative; }
+body[data-age-theme='jungle'] .ink-paper {
+    background:
+        linear-gradient(90deg, rgba(110, 66, 24, 0.35) 0, transparent 8%, transparent 92%, rgba(110, 66, 24, 0.35) 100%),
+        radial-gradient(ellipse at 50% 45%, #fdf6e3 0%, #f8ebca 65%, #ecd5a4 100%);
+}
+body[data-age-theme='jungle'] .ink-frame {
+    color: rgba(150, 108, 52, 0.55);
+    border-color: rgba(150, 108, 52, 0.3);
+}
+.ink-sprig { position: absolute; width: 24px; height: 24px; opacity: 0.6; }
+.ink-sprig.ink-tl { top: 8px; left: 8px; }
+.ink-sprig.ink-tr { top: 8px; right: 8px; transform: rotate(90deg); }
+.ink-sprig.ink-br { bottom: 8px; right: 8px; transform: rotate(180deg); }
+.ink-sprig.ink-bl { bottom: 8px; left: 8px; transform: rotate(270deg); }
+body[data-age-theme='jungle'] .ink-rod {
+    width: 17px;
+    border-radius: 3px;
+    background:
+        linear-gradient(180deg, transparent 12px, #6a4310 12px 13px, transparent 13px calc(100% - 13px), #6a4310 calc(100% - 13px) calc(100% - 12px), transparent calc(100% - 12px)),
+        linear-gradient(90deg, #7c4c22 0%, #d9a263 36%, #b07a41 65%, #6f4320 100%);
+}
+body[data-age-theme='jungle'] .ink-rod-left { left: -12px; }
+body[data-age-theme='jungle'] .ink-rod-right { right: -12px; }
+body[data-age-theme='jungle'] .ink-rod::before,
+body[data-age-theme='jungle'] .ink-rod::after {
+    width: 23px;
+    height: 17px;
+    border-color: #5a3812;
+    background:
+        linear-gradient(180deg, transparent 5px, rgba(90, 56, 18, 0.85) 5px 6px, transparent 6px 11px, rgba(90, 56, 18, 0.85) 11px 12px, transparent 12px),
+        linear-gradient(90deg, #8d6420 0%, #f3d58c 36%, #ddb86c 62%, #84591c 100%);
+}
+
+/* title: gradient face on a dark outline */
+body[data-age-theme='jungle'] .title-line { -webkit-text-stroke-width: 6px; }
+body[data-age-theme='jungle'] .title-gold {
+    margin-bottom: -4px;
+    color: #6b2f08;
+    -webkit-text-stroke-color: #6b2f08;
+    text-shadow: 0 3px 0 #6b2f08, 0 6px 7px rgba(80, 45, 10, 0.3);
+}
+body[data-age-theme='jungle'] .title-gold::after {
+    background-image: linear-gradient(180deg, #ffd65a 24%, #ffb703 50%, #fb8500 84%);
+}
+body[data-age-theme='jungle'] .title-blue {
+    margin-top: 0;
+    gap: 9px;
+    color: #023047;
+    -webkit-text-stroke-color: #023047;
+    text-shadow: 0 3px 0 #023047, 0 6px 7px rgba(10, 40, 60, 0.25);
+}
+body[data-age-theme='jungle'] .title-text { position: relative; line-height: 1.3; }
+body[data-age-theme='jungle'] .title-text::after { background-image: linear-gradient(180deg, #8fe0f5 24%, #219ebc 84%); }
+body[data-age-theme='jungle'] .sparkle-icon path { fill: #ffcf4d; stroke: #9a5b10; stroke-width: 1.6; }
+body[data-age-theme='jungle'] .sub-text {
+    max-width: 268px;
+    margin-top: 6px;
+    color: var(--jw-text);
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+/* actions: amber first, ivory second, text link last */
+body[data-age-theme='jungle'] .btn-group { max-width: 296px; }
+body[data-age-theme='jungle'] .game-btn {
+    height: 54px;
+    padding: 0 16px;
+    border-radius: 22px;
+    font-size: 18px;
+    font-weight: 800;
+}
+body[data-age-theme='jungle'] .game-btn-orange {
+    border: 2.5px solid #9e2b00;
+    background: linear-gradient(180deg, #ff8811 0%, #e05300 100%);
+    text-shadow: 0 2px 0 rgba(120, 32, 0, 0.55);
+    box-shadow: 0 5px 0 #9e2b00, 0 11px 16px rgba(42, 28, 12, 0.28), inset 0 1.5px 0 rgba(255, 226, 170, 0.75);
+}
+body[data-age-theme='jungle'] .game-btn-orange::before { height: 36%; opacity: 0.65; }
+body[data-age-theme='jungle'] .game-btn-yellow {
+    border: 1.5px solid #c4924a;
+    background: #fdf8eb;
+    color: var(--jw-text);
+    box-shadow: 0 4px 0 #a87630, 0 9px 14px rgba(42, 28, 12, 0.2);
+}
+body[data-age-theme='jungle'] .game-btn-yellow::before,
+body[data-age-theme='jungle'] .btn-sparkle { display: none; }
+body[data-age-theme='jungle'] .game-btn:active { transform: translateY(3px); }
+body[data-age-theme='jungle'] .game-btn-orange:active { box-shadow: 0 2px 0 #9e2b00; }
+body[data-age-theme='jungle'] .game-btn-yellow:active { box-shadow: 0 1px 0 #a87630; }
+body[data-age-theme='jungle'] .welcome-login {
+    color: var(--jw-text);
+    text-shadow: 0 0 5px rgba(253, 246, 227, 0.9), 0 0 5px rgba(253, 246, 227, 0.9);
+}
+
+@media (max-height: 720px) {
+    .jw-rope { width: 58px; height: 76px; margin-bottom: -12px; }
+    body[data-age-theme='jungle'] .wood-sign { width: 178px; padding: 10px; }
+    body[data-age-theme='jungle'] .wood-sign-inner { padding: 8px 6px 9px; }
+    body[data-age-theme='jungle'] .character-avatar-wrapper { width: 100px; height: 100px; }
+    body[data-age-theme='jungle'] .character-stats-row { margin-top: 7px; }
+    body[data-age-theme='jungle'] .stat-pill { font-size: 12px; }
+    body[data-age-theme='jungle'] .scroll-panel { margin-top: 20px; }
+    body[data-age-theme='jungle'] .scroll-body { padding: 6px 12px 22px; }
+    .ink-sprig.ink-bl, .ink-sprig.ink-br { display: none; }
+    body[data-age-theme='jungle'] .sub-text { margin-top: 4px; font-size: 14px; line-height: 1.4; }
+    body[data-age-theme='jungle'] .game-btn { height: 50px; }
 }
 
 /* Quest hint line has an inline gray color; lift it on dark cards */

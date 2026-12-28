@@ -1,4 +1,4 @@
-// Shaded scenery pieces shared by the splash screen and the theme backdrops.
+// Shaded scenery pieces shared by the splash screen, the theme backdrops and the welcome screens.
 // Light always comes from the top left. Depth is built from gradients and cel-shading
 // shapes, never SVG blur filters, which stutter on low-end phones.
 import React from 'react';
@@ -45,3 +45,37 @@ export const WaveTexture = ({ id, stroke = '#ffffff', fill }) => (
         ))}
     </pattern>
 );
+
+/** Cartoon cloud with a pale blue underside. */
+export const PuffyCloud = ({ className }) => (
+    <svg className={className} viewBox="0 0 140 62" aria-hidden="true">
+        <path d="M16 58Q2 57 3 45Q5 34 19 36Q20 20 36 20Q42 3 62 5Q80 6 85 20Q101 14 110 27Q115 33 113 39Q133 36 136 48Q136 58 122 58Z" fill="#ffffff" />
+        <path d="M16 58Q2 57 3 45Q13 53 28 48Q42 56 58 48Q76 56 92 47Q110 54 136 48Q136 58 122 58Z" fill="#cfeafb" />
+        <path d="M44 24Q49 13 60 13" fill="none" stroke="#e4f4fd" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+);
+
+/** Limestone tower on a 100x100 box, green on top, lit from the left. `rock` and `moss` are fills. */
+export const Karst = ({ x, y, w, h, rock, moss, shade = '#6f9089', foot = '#4f9a45', flip = false }) => (
+    <g transform={`translate(${flip ? x + w : x} ${y}) scale(${(flip ? -w : w) / 100} ${h / 100})`}>
+        <path d="M4 100Q0 80 8 66Q7 46 17 36Q20 14 36 7Q52-2 66 8Q80 16 82 36Q93 48 91 66Q99 82 96 100Z" fill={rock} stroke="#54766f" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path d="M60 12Q80 16 82 36Q93 48 91 66Q99 82 96 100H62Q70 84 62 70Q72 54 63 42Q68 26 60 12Z" fill={shade} opacity=".75" />
+        <path d="M22 44Q27 56 22 70Q28 82 24 96M42 34Q48 50 41 62Q48 76 43 94" fill="none" stroke="#7d9c93" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d="M31 42Q35 54 31 66M52 44Q55 58 51 74" fill="none" stroke="#f1f4e6" strokeWidth="2.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d="M13 42Q11 33 19 31Q17 18 28 15Q31 3 44 3Q57-5 67 6Q80 9 80 22Q90 28 85 41Q78 48 72 38Q65 45 59 33Q51 40 45 28Q38 38 31 31Q26 46 13 42Z" fill={moss} stroke="#3b7a3a" strokeWidth="1.6" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <path d="M4 100Q1 88 10 85Q17 76 26 84Q36 78 42 88Q54 80 62 88Q74 78 82 87Q95 84 96 100Z" fill={foot} />
+    </g>
+);
+
+/** Outline of a winding path from y=`from` to y=`to`; `center` and `half` (half width) take 0..1. */
+export const trailPath = ({ from, to, center, half }) => {
+    const left = [];
+    const right = [];
+    for (let i = 0; i <= 60; i += 1) {
+        const t = i / 60;
+        const y = (from + (to - from) * t ** 1.15).toFixed(1);
+        left.push(`${(center(t) - half(t)).toFixed(1)} ${y}`);
+        right.unshift(`${(center(t) + half(t)).toFixed(1)} ${y}`);
+    }
+    return `M${left.join('L')}L${right.join('L')}Z`;
+};
