@@ -8,6 +8,7 @@ import './App.css';
 import SplashScreen from './screens/SplashScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
 import { initAgeTheme } from './theme/ageThemes';
+import ThemeBackdrop from './components/ThemeBackdrop/ThemeBackdrop';
 import RegisterScreen from './screens/Auth/RegisterScreen';
 import LoginScreen from './screens/Auth/LoginScreen';
 import ForgotPasswordScreen from './screens/Auth/ForgotPasswordScreen';
@@ -35,6 +36,7 @@ import SocialQuestOverlay from './components/SocialQuest/SocialQuestOverlay';
 import AudioControl from './components/AudioControl/AudioControl';
 import { playBGM, pauseBGM, playSound } from './utils/soundUtils';
 
+const AUTH_SCREENS = new Set(['login', 'register', 'forgot_password']);
 const EXIT_GUARD_SCREENS = new Set([
     'trip_detail',
     'plan_recommend',
@@ -482,6 +484,10 @@ function App() {
                                 navigateTo('main', { resetHistory: true });
                             }}
                         />
+                    )}
+
+                    {AUTH_SCREENS.has(currentScreen) && (
+                        <ThemeBackdrop className="auth-backdrop" idPrefix="auth" />
                     )}
 
                     {currentScreen === 'login' && (

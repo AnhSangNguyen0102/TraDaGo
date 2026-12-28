@@ -125,10 +125,19 @@ export const MapPinIcon = (p) => {
 };
 
 /** Royal wax seal (check-in button). */
-export const SealIcon = ({ size = 30, done = false }) => (
+export const SealIcon = ({ size = 30, done = false }) => {
+    const id = useId().replace(/:/g, '');
+    return (
     <svg className="game-icon" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+            <radialGradient id={`${id}w`} cx="35%" cy="28%" r="80%">
+                <stop offset="0" stopColor={done ? '#d5dae1' : '#f26a5c'} />
+                <stop offset="0.5" stopColor={done ? '#9ca3af' : '#c4261f'} />
+                <stop offset="1" stopColor={done ? '#6b7280' : '#7f1212'} />
+            </radialGradient>
+        </defs>
         <path d="M24 3 l4.6 3.4 5.6 -0.6 2.2 5.2 5.2 2.2 -0.6 5.6 3.4 4.6 -3.4 4.6 .6 5.6 -5.2 2.2 -2.2 5.2 -5.6 -.6 L24 45 l-4.6 -3.4 -5.6 .6 -2.2 -5.2 -5.2 -2.2 .6 -5.6 L3.6 24 l3.4 -4.6 -.6 -5.6 5.2 -2.2 2.2 -5.2 5.6 .6 Z"
-            fill={done ? '#9ca3af' : '#b91c1c'} stroke={done ? '#4b5563' : '#5f0f0f'} strokeWidth="1.8" strokeLinejoin="round" />
+            fill={`url(#${id}w)`} stroke={done ? '#4b5563' : '#5f0f0f'} strokeWidth="1.8" strokeLinejoin="round" />
         <circle cx="24" cy="24" r="12.5" fill="none" stroke={done ? '#e5e7eb' : '#fca5a5'} strokeWidth="1.6" opacity="0.8" />
         {done ? (
             <path d="M17 24.5 l5 5 9.5 -10" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -137,20 +146,33 @@ export const SealIcon = ({ size = 30, done = false }) => (
         )}
         <path d="M11 16 A15 15 0 0 1 19 9.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
     </svg>
-);
+    );
+};
 
 /** Rolled explorer's map (tasks button). */
-export const ScrollMapIcon = ({ size = 30 }) => (
+export const ScrollMapIcon = ({ size = 30 }) => {
+    const id = useId().replace(/:/g, '');
+    return (
     <svg className="game-icon" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="9" y="9" width="30" height="30" rx="2" fill="#f6e2b3" stroke="#7a4a16" strokeWidth="1.8" />
+        <defs>
+            <linearGradient id={`${id}p`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#d9b878" /><stop offset="0.2" stopColor="#fbecc4" />
+                <stop offset="0.75" stopColor="#f3dba6" /><stop offset="1" stopColor="#cfa866" />
+            </linearGradient>
+            <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#f0c078" /><stop offset="0.45" stopColor="#c98a3a" /><stop offset="1" stopColor="#8a5520" />
+            </linearGradient>
+        </defs>
+        <rect x="9" y="9" width="30" height="30" rx="2" fill={`url(#${id}p)`} stroke="#7a4a16" strokeWidth="1.8" />
         <path d="M14 18 q5 -4 10 0 t10 0 M14 26 q5 -4 10 0 t10 0" fill="none" stroke="#3d7bff" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
         <path d="M15 32 l4 -3 4 2 6 -5" fill="none" stroke="#b91c1c" strokeWidth="1.8" strokeDasharray="2.5 2" strokeLinecap="round" />
         <path d="M29 24 l2 2 m0 -2 l-2 2" stroke="#b91c1c" strokeWidth="1.8" strokeLinecap="round" />
-        <rect x="5" y="6" width="38" height="5.5" rx="2.75" fill="#c98a3a" stroke="#6b3b10" strokeWidth="1.6" />
-        <rect x="5" y="36.5" width="38" height="5.5" rx="2.75" fill="#c98a3a" stroke="#6b3b10" strokeWidth="1.6" />
+        <rect x="5" y="6" width="38" height="5.5" rx="2.75" fill={`url(#${id}r)`} stroke="#6b3b10" strokeWidth="1.6" />
+        <rect x="5" y="36.5" width="38" height="5.5" rx="2.75" fill={`url(#${id}r)`} stroke="#6b3b10" strokeWidth="1.6" />
         <circle cx="5" cy="8.75" r="2.6" fill="#ffd166" stroke="#6b3b10" strokeWidth="1.2" />
         <circle cx="43" cy="8.75" r="2.6" fill="#ffd166" stroke="#6b3b10" strokeWidth="1.2" />
         <circle cx="5" cy="39.25" r="2.6" fill="#ffd166" stroke="#6b3b10" strokeWidth="1.2" />
         <circle cx="43" cy="39.25" r="2.6" fill="#ffd166" stroke="#6b3b10" strokeWidth="1.2" />
     </svg>
-);
+    );
+};

@@ -1,52 +1,64 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { BannerRig, HaLongPoster } from './SplashArt';
 import './SplashScreen.css';
+
+const FILL_MS = 3000; // the mascot animation needs this long, even when everything is cached
+const TICK_MS = 30;
+const MAX_WAIT_MS = 6000; // a stalled font or image must not keep the user out
+const HOLD_PERCENT = 90; // the bar waits here until loading has really finished
+
+const appLoaded = () => Promise.all([
+    document.fonts?.ready,
+    // Accented letters are a separate font file, fetched only on first use: get it now so
+    // the welcome title does not flash in a fallback font.
+    document.fonts?.load?.("800 36px 'Baloo 2'", 'VIỄN CHINH'),
+    document.readyState === 'complete'
+        ? null
+        : new Promise((resolve) => window.addEventListener('load', resolve, { once: true })),
+]);
 
 const SplashScreen = ({ onFinish }) => {
     const [progress, setProgress] = useState(0);
+    // App passes a new callback on every render; that must not restart the timers.
+    const onFinishRef = useRef(onFinish);
+    onFinishRef.current = onFinish;
 
     useEffect(() => {
-        // Tăng thanh tiến trình dần dần trong vòng 3 giây
-        const duration = 3000;
-        const intervalTime = 30;
-        const step = 100 / (duration / intervalTime);
+        let loaded = false;
+        let finishTimer;
+        let value = 0;
+        const markLoaded = () => { loaded = true; };
+        appLoaded().then(markLoaded, markLoaded);
+        const maxWait = setTimeout(markLoaded, MAX_WAIT_MS);
 
         const interval = setInterval(() => {
-            setProgress(prev => {
-                const next = prev + step;
-                if (next >= 100) {
-                    clearInterval(interval);
-                    return 100;
-                }
-                return next;
-            });
-        }, intervalTime);
-
-        // Chuyển trang sau 3.2 giây (cho người dùng kịp nhìn thấy 100%)
-        const timer = setTimeout(() => {
-            onFinish();
-        }, 3200);
+            value = Math.min(loaded ? 100 : HOLD_PERCENT, value + (100 * TICK_MS) / FILL_MS);
+            setProgress(value);
+            if (value >= 100) {
+                clearInterval(interval);
+                // Cho người dùng kịp nhìn thấy 100%
+                finishTimer = setTimeout(() => onFinishRef.current(), 200);
+            }
+        }, TICK_MS);
 
         return () => {
             clearInterval(interval);
-            clearTimeout(timer);
+            clearTimeout(maxWait);
+            clearTimeout(finishTimer);
         };
-    }, [onFinish]);
+    }, []);
 
     return (
-        <div 
-            className="splash-container"
-            style={{
-                background: `url('${process.env.PUBLIC_URL || ''}/assets/splash_bg.webp') center/cover no-repeat`,
-                backgroundColor: '#1a5683'
-            }}
-        >
-            {/* Lớp mờ (nếu cần) để chữ dễ đọc hơn, tạm thời tắt vì hình đã đẹp */}
-            {/* <div className="splash-overlay"></div> */}
-            
+        <div className="splash-container">
+            <HaLongPoster />
+            <BannerRig />
+
             <div className="splash-bottom-section">
                 <div className="loading-text">Đang tải dữ liệu... {Math.round(progress)}%</div>
                 <div className="progress-container">
-                    <div className="progress-bar" style={{ width: `${progress}%` }}></div>
+                    <div className="progress-track">
+                        <div className="progress-bar" style={{ width: `${progress}%` }}></div>
+                    </div>
                 </div>
             </div>
         </div>

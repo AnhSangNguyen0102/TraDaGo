@@ -1,5 +1,6 @@
 import React from 'react';
 import './WelcomeScreen.css';
+import MascotFigure from '../components/Mascot/MascotArt';
 import { CornerVine } from '../components/Jungle/JungleArt';
 import ThemeBackdrop from '../components/ThemeBackdrop/ThemeBackdrop';
 import ThemeSettingsButton from '../components/ThemeSettings/ThemeSettingsButton';
@@ -24,15 +25,7 @@ const WelcomeScreen = ({ onSignIn, onCreateAccount, onSkip }) => {
                     <CornerVine className="sign-vine vine-right" />
                     <div className="wood-sign-inner">
                         <div className="character-avatar-wrapper">
-                            <img
-                                src="https://api.dicebear.com/7.x/adventurer/svg?seed=tan-thu-viet-nam"
-                                alt="Nhân vật"
-                                className="lobby-mascot-img"
-                                onError={(e) => {
-                                    e.currentTarget.onerror = null;
-                                    e.currentTarget.src = 'https://api.dicebear.com/7.x/adventurer/svg?seed=smart-tourism';
-                                }}
-                            />
+                            <MascotFigure portrait title="Bé cá TraDaGo" className="lobby-mascot-img" />
                             <div className="level-badge-float">LV.1</div>
                         </div>
                         <div className="character-stats-row">
@@ -46,7 +39,7 @@ const WelcomeScreen = ({ onSignIn, onCreateAccount, onSkip }) => {
             {/* Parchment scroll */}
             <div className="scroll-panel">
                 <div className="scroll-body">
-                    <h1 className="title-line title-gold">VIỄN CHINH</h1>
+                    <h1 className="title-line title-gold" data-text="VIỄN CHINH" aria-label="VIỄN CHINH">VIỄN CHINH</h1>
                     <h1 className="title-line title-blue">
                         VIỆT NAM
                         <svg className="sparkle-icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">

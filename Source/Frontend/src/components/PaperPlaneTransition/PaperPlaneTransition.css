@@ -30,16 +30,16 @@
     width: 120px;
     height: 44px;
     border-radius: 44px;
-    background: #fff;
+    background: linear-gradient(#ffffff 35%, #cfe6f8);
     opacity: 0.95;
-    box-shadow: 0 6px 0 rgba(140, 190, 230, 0.35);
+    box-shadow: 0 6px 0 rgba(140, 190, 230, 0.35), 0 14px 18px rgba(70, 130, 185, 0.18);
     animation: ppt-cloud-to 6s linear both;
 }
 .ppt-cloud::before,
 .ppt-cloud::after {
     content: '';
     position: absolute;
-    background: #fff;
+    background: radial-gradient(circle at 36% 26%, #ffffff 45%, #e3f1fb 85%);
     border-radius: 50%;
 }
 .ppt-cloud::before { width: 56px; height: 56px; left: 18px; top: -28px; }

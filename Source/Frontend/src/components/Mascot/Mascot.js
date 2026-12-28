@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import './Mascot.css';
 import Mascot3D from './Mascot3D';
+import MascotFigure from './MascotArt';
 import InkAssistant from './InkAssistant';
 import { useAgeTheme } from '../../theme/ageThemes';
 
@@ -343,7 +344,7 @@ const RoamingMascot = ({ message }) => {
                 {use3D ? (
                     <Mascot3D controlRef={controlRef} width={W} height={H} onUnavailable={() => setUse3D(false)} />
                 ) : (
-                    <img src="/mascot.png" alt="Mascot" draggable="false" className="mascot-fallback-img" />
+                    <MascotFigure title="Mascot" className="mascot-fallback-img" />
                 )}
             </div>
         </div>
