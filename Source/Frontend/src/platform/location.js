@@ -56,6 +56,22 @@ const browserGetCurrentPosition = (options = {}) =>
         navigator.geolocation.getCurrentPosition(resolve, reject, options);
     });
 
+// Laptops locate through Wi-Fi/IP and the first fix is often slower than a phone's GPS,
+// so a timeout gets one longer, low-accuracy attempt before it is reported.
+const browserGetPositionWithRetry = async (options = {}) => {
+    try {
+        return await browserGetCurrentPosition(options);
+    } catch (error) {
+        if (Number(error?.code) !== 3) throw error;
+        return browserGetCurrentPosition({
+            ...options,
+            enableHighAccuracy: false,
+            timeout: 15000,
+            maximumAge: Math.max(options.maximumAge || 0, 60000),
+        });
+    }
+};
+
 const browserWatchPosition = (onSuccess, onError, options = {}) => {
     if (!navigator?.geolocation) {
         onError?.(new Error('Trình duyệt không hỗ trợ định vị GPS.'));
@@ -92,7 +108,7 @@ export const getCurrentPosition = async (options = {}) => {
     }
 
     try {
-        const webPosition = await browserGetCurrentPosition(options);
+        const webPosition = await browserGetPositionWithRetry(options);
         const normalized = normalizePosition(webPosition);
         if (!normalized) throw new Error('Không nhận được dữ liệu GPS.');
         return normalized;

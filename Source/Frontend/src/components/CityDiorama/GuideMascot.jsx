@@ -5,6 +5,7 @@
 // mood: 'talk' (default) | 'happy' | 'wave'. Hidden when it has nothing to say.
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import Mascot3D from '../Mascot/Mascot3D';
+import MascotFigure from '../Mascot/MascotArt';
 
 const TYPE_MS = 26;
 const HOLD_MS = 2600;
@@ -98,7 +99,7 @@ const GuideMascot = forwardRef(({ onTap }, ref) => {
                 {use3D ? (
                     <Mascot3D controlRef={ctrl} width={66} height={84} onUnavailable={() => setUse3D(false)} />
                 ) : (
-                    <img src="/mascot.png" alt="" draggable="false" className="cd-guide__img" />
+                    <MascotFigure className="cd-guide__img" />
                 )}
             </button>
             {(shown || typing) && (

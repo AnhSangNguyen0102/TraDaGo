@@ -5,7 +5,10 @@
     overflow-y: auto;
     padding: 20px;
     padding-top: calc(24px + env(safe-area-inset-top, 0px));
-    background: var(--st-bg, #e0f2fe);
+    /* The themed scenery (.auth-backdrop, rendered by App) shows through */
+    position: relative;
+    z-index: 1;
+    background: transparent;
     box-sizing: border-box;
     font-family: 'Be Vietnam Pro', sans-serif;
 }
@@ -14,8 +17,30 @@
     background: var(--st-surface, #ffffff);
     border: 3px solid #2c3e50;
     border-radius: 22px;
-    box-shadow: 0 6px 0 #2c3e50;
+    box-shadow: 0 6px 0 #2c3e50, 0 20px 28px rgba(10, 40, 30, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -8px 14px rgba(90, 60, 20, 0.12);
     padding: 18px 14px;
+}
+
+/* Text sitting directly on the scenery */
+.login-container > .login-title {
+    text-shadow: 0 0 6px var(--st-surface, #ffffff), 0 0 12px var(--st-surface, #ffffff), 0 0 18px var(--st-surface, #ffffff);
+}
+.login-container > .auth-center-link-row {
+    width: fit-content;
+    margin: 18px auto 0;
+    padding: 8px 16px;
+    border: 2px solid #2c3e50;
+    border-radius: 999px;
+    background: var(--st-surface, #ffffff);
+    box-shadow: 0 3px 0 #2c3e50;
+}
+
+/* The senior theme has no scenery */
+body[data-age-theme='senior'] .login-container {
+    background: var(--st-bg, #fffaf0);
+}
+body.dark-theme .auth-backdrop {
+    filter: brightness(0.45) saturate(0.8);
 }
 
 .login-title {
@@ -35,19 +60,20 @@
     font-size: 16px;
     min-height: 46px;
     background: #fffde8;
+    box-shadow: inset 0 3px 5px rgba(60, 40, 10, 0.16);
     color: var(--st-text, #243447);
 }
 
 .login-input:focus {
     outline: none;
     border-color: #1e90ff;
-    box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2);
+    box-shadow: inset 0 3px 5px rgba(60, 40, 10, 0.16), 0 0 0 3px rgba(30, 144, 255, 0.2);
 }
 
 .login-button {
     width: 100%;
     padding: 12px;
-    background-color: #1e90ff;
+    background: linear-gradient(#58b4ff, #1e90ff 55%, #1273d6);
     color: #ffffff;
     border: 3px solid #2c3e50;
     border-radius: 12px;
@@ -55,7 +81,7 @@
     font-weight: 700;
     cursor: pointer;
     min-height: 46px;
-    box-shadow: 0 4px 0 #2c3e50;
+    box-shadow: 0 4px 0 #2c3e50, 0 8px 12px rgba(20, 40, 60, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(0, 0, 0, 0.15);
 }
 
 .login-button:active {

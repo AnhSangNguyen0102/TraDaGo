@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Capacitor, registerPlugin } from '@capacitor/core';
+import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { supabase } from './lib/supabase';
@@ -8,6 +8,7 @@ import './App.css';
 import SplashScreen from './screens/SplashScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
 import { initAgeTheme } from './theme/ageThemes';
+import ThemeBackdrop from './components/ThemeBackdrop/ThemeBackdrop';
 import RegisterScreen from './screens/Auth/RegisterScreen';
 import LoginScreen from './screens/Auth/LoginScreen';
 import ForgotPasswordScreen from './screens/Auth/ForgotPasswordScreen';
@@ -27,14 +28,15 @@ import LocationDetailScreen from './screens/Trip/LocationDetailScreen';
 import AdminModerationScreen from './screens/AdminModerationScreen';
 import { API_BASE } from './config/api';
 import { storageGet, storageRemove, storageSet } from './platform/storage';
-import { showConfirm } from './platform/dialog';
+import { showAlert, showConfirm } from './platform/dialog';
+import { getOAuthErrorMessage } from './services/googleAuth';
 
 import { SocialQuestProvider } from './components/SocialQuest/SocialQuestProvider';
 import SocialQuestOverlay from './components/SocialQuest/SocialQuestOverlay';
 import AudioControl from './components/AudioControl/AudioControl';
 import { playBGM, pauseBGM, playSound } from './utils/soundUtils';
 
-const NativeApp = registerPlugin('App');
+const AUTH_SCREENS = new Set(['login', 'register', 'forgot_password']);
 const EXIT_GUARD_SCREENS = new Set([
     'trip_detail',
     'plan_recommend',
@@ -266,6 +268,14 @@ function App() {
                 return;
             }
 
+            const oauthError = getOAuthErrorMessage(params);
+            if (oauthError) {
+                console.error('Lỗi Google OAuth:', params.error, params.error_description);
+                window.history.replaceState(null, document.title, window.location.pathname);
+                void showAlert(oauthError, { title: 'Đăng nhập' });
+                return;
+            }
+
             // 2. Nếu là Google/OAuth redirect (chứa access_token và không có type=recovery)
             if (params.access_token) {
                 const accessToken = params.access_token;
@@ -292,9 +302,11 @@ function App() {
                         navigateTo('main', { resetHistory: true });
                     } else {
                         console.error('Lỗi khi lấy thông tin user sau Google OAuth:', res.status);
+                        void showAlert('Không tải được tài khoản sau khi đăng nhập Google. Vui lòng thử lại.', { title: 'Đăng nhập Google' });
                     }
                 } catch (error) {
                     console.error('Lỗi kết nối khi lấy thông tin user:', error);
+                    void showAlert('Không kết nối được máy chủ TraDaGo. Vui lòng thử lại.', { title: 'Đăng nhập Google' });
                 }
             }
         };
@@ -317,6 +329,13 @@ function App() {
                 const hash = parsedUrl.hash;
                 if (hash) {
                     const params = parseHashParams(hash);
+                    const oauthError = getOAuthErrorMessage(params);
+                    if (oauthError) {
+                        console.error('Lỗi Google OAuth:', params.error, params.error_description);
+                        await Browser.close();
+                        void showAlert(oauthError, { title: 'Đăng nhập' });
+                        return;
+                    }
                     const accessToken = params.access_token;
                     const refreshToken = params.refresh_token;
 
@@ -349,9 +368,11 @@ function App() {
                                     navigateTo('main', { resetHistory: true });
                                 } else {
                                     console.error('Lỗi khi lấy thông tin user sau deep link:', res.status);
+                                    void showAlert('Không tải được tài khoản sau khi đăng nhập Google. Vui lòng thử lại.', { title: 'Đăng nhập Google' });
                                 }
                             } catch (e) {
                                 console.error('Lỗi kết nối khi lấy thông tin user qua deep link:', e);
+                                void showAlert('Không kết nối được máy chủ TraDaGo. Vui lòng thử lại.', { title: 'Đăng nhập Google' });
                             }
                         } else {
                             console.error('Lỗi khi setSession trong Supabase:', error.message);
@@ -374,7 +395,7 @@ function App() {
 
         const attachBackHandler = async () => {
             try {
-                backListener = await NativeApp.addListener('backButton', async () => {
+                backListener = await CapacitorApp.addListener('backButton', async () => {
                     const activeScreen = currentScreenRef.current;
 
                     if (activeScreen === 'main') {
@@ -384,7 +405,7 @@ function App() {
                             cancelButtonTitle: 'Ở lại',
                         });
                         if (shouldExit) {
-                            await NativeApp.exitApp();
+                            await CapacitorApp.exitApp();
                         }
                         return;
                     }
@@ -403,7 +424,7 @@ function App() {
                         cancelButtonTitle: 'Ở lại',
                     });
                     if (shouldExit) {
-                        await NativeApp.exitApp();
+                        await CapacitorApp.exitApp();
                     }
                 });
             } catch (error) {
@@ -463,6 +484,10 @@ function App() {
                                 navigateTo('main', { resetHistory: true });
                             }}
                         />
+                    )}
+
+                    {AUTH_SCREENS.has(currentScreen) && (
+                        <ThemeBackdrop className="auth-backdrop" idPrefix="auth" />
                     )}
 
                     {currentScreen === 'login' && (

@@ -523,7 +523,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                 setCheckinLoading(false);
                 showToast('Hết thời gian chờ. Vui lòng thử lại.', 'warning');
             }
-        }, 12000);
+        }, 45000); // GPS may take 8s + a 15s retry, then the API call
 
         const executeCheckinAPI = async (lat, lng, options = {}) => {
             const { allowLocationFallback = true } = options;
