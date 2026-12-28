@@ -477,12 +477,12 @@ function App() {
 
                     {currentScreen === 'welcome' && (
                         <WelcomeScreen
-                            onSignIn={() => navigateTo('login')}
-                            onCreateAccount={() => navigateTo('register')}
-                            onSkip={() => {
+                            onStart={() => {
                                 setIsGuest(true);
                                 navigateTo('main', { resetHistory: true });
                             }}
+                            onCreateAccount={() => navigateTo('register')}
+                            onSignIn={() => navigateTo('login')}
                         />
                     )}
 

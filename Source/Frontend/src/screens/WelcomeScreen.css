@@ -38,7 +38,7 @@
     z-index: 2;
 }
 
-/* ---------- Skip button ---------- */
+/* ---------- Settings button ---------- */
 .welcome-container > .welcome-top-actions {
     position: absolute;
     top: calc(18px + env(safe-area-inset-top, 0px));
@@ -47,26 +47,6 @@
     display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.skip-btn {
-    font-family: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: linear-gradient(180deg, #ffe37a 0%, #ffc72c 100%);
-    border: 3px solid var(--ink);
-    border-radius: 18px;
-    padding: 6px 16px;
-    box-shadow: 0 4px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.6);
-    cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-.skip-btn:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--ink), inset 0 2px 0 rgba(255, 255, 255, 0.6);
 }
 
 /* ---------- Hanging wooden sign ---------- */
@@ -296,6 +276,7 @@
     margin: 10px 0 0;
     line-height: 1.45;
     font-weight: 500;
+    text-wrap: balance; /* no single word left on the last line */
 }
 
 /* ---------- Buttons ---------- */
@@ -323,6 +304,30 @@
     cursor: pointer;
     overflow: hidden;
     transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-icon {
+    margin-right: 10px;
+    vertical-align: -4px;
+}
+
+.welcome-login {
+    align-self: center;
+    min-height: 44px;
+    margin: -4px 0 -12px;
+    padding: 0 12px;
+    border: none;
+    background: none;
+    color: #ffffff;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+.welcome-login span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* glossy highlight */
@@ -409,10 +414,7 @@
 @media (min-width: 481px) {
     .welcome-container {
         max-width: 480px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        border-radius: 40px;
         min-height: auto;
         height: 100%;
-        border: 5px solid #2c3e50;
     }
 }
