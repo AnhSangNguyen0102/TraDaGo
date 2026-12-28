@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Capacitor, registerPlugin } from '@capacitor/core';
+import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { supabase } from './lib/supabase';
@@ -34,7 +34,6 @@ import SocialQuestOverlay from './components/SocialQuest/SocialQuestOverlay';
 import AudioControl from './components/AudioControl/AudioControl';
 import { playBGM, pauseBGM, playSound } from './utils/soundUtils';
 
-const NativeApp = registerPlugin('App');
 const EXIT_GUARD_SCREENS = new Set([
     'trip_detail',
     'plan_recommend',
@@ -374,7 +373,7 @@ function App() {
 
         const attachBackHandler = async () => {
             try {
-                backListener = await NativeApp.addListener('backButton', async () => {
+                backListener = await CapacitorApp.addListener('backButton', async () => {
                     const activeScreen = currentScreenRef.current;
 
                     if (activeScreen === 'main') {
@@ -384,7 +383,7 @@ function App() {
                             cancelButtonTitle: 'Ở lại',
                         });
                         if (shouldExit) {
-                            await NativeApp.exitApp();
+                            await CapacitorApp.exitApp();
                         }
                         return;
                     }
@@ -403,7 +402,7 @@ function App() {
                         cancelButtonTitle: 'Ở lại',
                     });
                     if (shouldExit) {
-                        await NativeApp.exitApp();
+                        await CapacitorApp.exitApp();
                     }
                 });
             } catch (error) {
