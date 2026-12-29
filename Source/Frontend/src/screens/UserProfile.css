@@ -1,12 +1,11 @@
 .user-profile-screen {
     padding: 20px;
     padding-top: calc(20px + env(safe-area-inset-top, 0px));
-    background-color: var(--st-bg, #e0f2fe);
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     box-sizing: border-box;
-    font-family: 'Be Vietnam Pro', sans-serif;
+    font-family: var(--ui-font);
 }
 
 .user-profile-header {
@@ -19,34 +18,34 @@
 .user-profile-back-btn,
 .user-profile-edit-btn {
     min-height: 40px;
-    border-radius: 10px;
-    border: 2px solid #2c3e50;
+    border-radius: var(--ui-radius-sm);
+    border: var(--ui-bw) solid var(--game-border-color);
     padding: 0 12px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 3px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .user-profile-back-btn {
-    background: #ffffff;
-    color: #2c3e50;
+    background: var(--ui-card);
+    color: var(--st-text);
 }
 
 .user-profile-edit-btn {
-    background: #1e90ff;
-    color: #ffffff;
+    background: var(--ui-info);
+    color: var(--ui-on-info);
 }
 
 .user-profile-back-btn:active,
 .user-profile-edit-btn:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .user-profile-title {
-    color: var(--st-text, #243447);
+    color: var(--st-text);
     margin: 0 0 16px;
     font-size: 24px;
     font-weight: 800;
@@ -57,41 +56,41 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: #fffde8;
+    background: var(--ui-accent-soft);
     padding: 14px;
-    border-radius: 16px;
+    border-radius: var(--ui-radius);
     margin-bottom: 20px;
-    border: 2px solid #2c3e50;
-    box-shadow: 0 4px 0 #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
+    box-shadow: var(--ui-lip);
 }
 
 .user-profile-points-icon {
-    background-color: #ffffff;
-    border: 2px solid #2c3e50;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 50%;
     width: 36px;
     height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .user-profile-points-label {
     font-size: 12px;
-    color: #57606f;
+    color: var(--st-text-muted);
     font-weight: 700;
 }
 
 .user-profile-points-value {
     font-size: 20px;
-    color: var(--st-text, #243447);
+    color: var(--st-text);
     font-weight: 800;
 }
 
 .user-profile-points-unit {
     font-size: 13px;
-    color: #57606f;
+    color: var(--st-text-muted);
     font-weight: 700;
 }
 
@@ -104,11 +103,11 @@
     gap: 12px;
     padding: 12px 14px;
     text-align: left;
-    border-radius: 18px;
-    border: 2px solid #2c3e50;
-    background: linear-gradient(135deg, #fff8dc, #ffe08a);
-    color: #243447;
-    box-shadow: 0 4px 0 #2c3e50;
+    border-radius: var(--ui-radius);
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-accent-soft);
+    color: var(--st-text);
+    box-shadow: var(--ui-lip);
     cursor: pointer;
 }
 
@@ -124,7 +123,7 @@
 }
 
 .user-profile-wallet-btn small {
-    color: #6b7280;
+    color: var(--st-text-muted);
     font-size: 11px;
     font-weight: 600;
 }
@@ -132,16 +131,16 @@
 .user-profile-wallet-btn-icon {
     width: 42px;
     height: 42px;
-    border-radius: 14px;
+    border-radius: var(--ui-radius);
     display: grid;
     place-items: center;
-    color: #fff;
-    background: #f59e0b;
+    color: var(--ui-on-warm);
+    background: var(--ui-warm);
 }
 
 .user-profile-wallet-btn:active {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .user-profile-wallet-view {
@@ -155,7 +154,7 @@
     padding: 8px 0;
     background: none;
     border: none;
-    color: var(--st-text-muted, #64748b);
+    color: var(--st-text-muted);
     font-weight: 700;
     cursor: pointer;
     margin-bottom: 10px;
@@ -176,40 +175,40 @@
     height: 96px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #2c3e50;
-    background: #ffffff;
-    box-shadow: 0 4px 0 #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-card);
+    box-shadow: var(--ui-lip);
 }
 
 .user-profile-avatar-edit-btn {
     position: absolute;
     bottom: -4px;
     right: -4px;
-    background: #1e90ff;
-    color: #ffffff;
-    border: 2px solid #2c3e50;
+    background: var(--ui-info);
+    color: var(--ui-on-info);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 50%;
     width: 32px;
     height: 32px;
     cursor: pointer;
     min-height: 32px;
-    box-shadow: 0 2px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .user-profile-avatar-edit-btn:active {
     transform: translateY(1px);
-    box-shadow: 0 1px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .user-profile-form {
     display: flex;
     flex-direction: column;
-    background: #ffffff;
-    border: 3px solid #2c3e50;
-    border-radius: 22px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
     padding: 16px;
-    box-shadow: 0 6px 0 #2c3e50;
+    box-shadow: var(--ui-lip-lg);
     margin-bottom: 30px;
 }
 
@@ -223,7 +222,7 @@
 .user-profile-field label {
     font-size: 13px;
     font-weight: 700;
-    color: #2c3e50;
+    color: var(--st-text);
 }
 
 .user-profile-field input,
@@ -234,14 +233,14 @@
     max-width: 100%;
     min-width: 0;
     padding: 12px;
-    border-radius: 12px;
-    border: 2px solid #2c3e50;
+    border-radius: var(--ui-radius-sm);
+    border: var(--ui-bw) solid var(--game-border-color);
     font-size: 15px;
     min-height: 44px;
     box-sizing: border-box;
-    color: var(--st-text, #243447);
-    background: #fffde8;
-    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--st-text);
+    background: var(--ui-accent-soft);
+    font-family: var(--ui-font);
 }
 
 .user-profile-compact-date {
@@ -250,10 +249,10 @@
     min-width: 0;
     min-height: 44px;
     padding: 10px 12px;
-    border-radius: 12px;
-    border: 2px solid #2c3e50;
-    background: #fffde8;
-    color: var(--st-text, #243447);
+    border-radius: var(--ui-radius-sm);
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-accent-soft);
+    color: var(--st-text);
     font-size: 15px;
     display: flex;
     align-items: center;
@@ -273,7 +272,7 @@
 .user-profile-field select:focus,
 .user-profile-field textarea:focus {
     outline: none;
-    border-color: #1e90ff;
+    border-color: var(--ui-info);
     box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2);
 }
 
@@ -284,12 +283,12 @@
 
 .user-profile-field .view-value {
     padding: 11px 12px;
-    background-color: #f8fafc;
-    border-radius: 12px;
-    color: var(--st-text, #243447);
+    background: var(--st-surface-muted);
+    border-radius: var(--ui-radius-sm);
+    color: var(--st-text);
     min-height: 44px;
     box-sizing: border-box;
-    border: 2px solid #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
     display: flex;
     align-items: center;
 }
@@ -314,8 +313,8 @@
 .user-profile-cancel-btn {
     flex: 1;
     min-height: 46px;
-    border-radius: 12px;
-    border: 2px solid #2c3e50;
+    border-radius: var(--ui-radius-sm);
+    border: var(--ui-bw) solid var(--game-border-color);
     font-weight: 800;
     font-size: 15px;
     cursor: pointer;
@@ -323,24 +322,24 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    box-shadow: 0 4px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .user-profile-save-btn {
-    background: #2ed573;
-    color: #ffffff;
+    background: var(--ui-good);
+    color: var(--ui-on-good);
 }
 
 .user-profile-cancel-btn {
-    background: #ff4757;
-    color: #ffffff;
+    background: var(--ui-bad);
+    color: var(--ui-on-bad);
 }
 
 .user-profile-save-btn:active,
 .user-profile-cancel-btn:active {
     transform: translateY(2px);
-    box-shadow: 0 2px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 @media (max-width: 380px) {
@@ -352,7 +351,7 @@
 
 .user-profile-section-divider {
     height: 2px;
-    background-color: #2c3e50;
+    background: #2c3e50;
     margin: 20px 0;
     border: none;
 }
@@ -360,140 +359,26 @@
 .user-profile-section-title {
     font-size: 16px;
     font-weight: 800;
-    color: #2c3e50;
+    color: var(--st-text);
     margin: 0 0 14px 0;
     text-transform: uppercase;
 }
 
 /* Dark Mode overrides for UserProfile */
-body.dark-theme .user-profile-form {
-    background-color: var(--st-surface);
-    border-color: var(--st-border);
-}
-body.dark-theme .user-profile-field label {
-    color: var(--st-text);
-}
-body.dark-theme .user-profile-field .view-value {
-    background-color: var(--st-surface-muted);
-    color: var(--st-text);
-    border-color: var(--st-border);
-}
-body.dark-theme .user-profile-field input,
-body.dark-theme .user-profile-field select,
-body.dark-theme .user-profile-field textarea {
-    background-color: var(--st-surface-muted);
-    color: var(--st-text);
-    border-color: var(--st-border);
-}
-body.dark-theme .user-profile-section-title {
-    color: var(--st-text);
-}
+
 .user-profile-change-pw-btn {
-    background: #1e90ff;
-    color: #ffffff;
-    border: 1.5px solid #2c3e50;
-    border-radius: 8px;
+    background: var(--ui-info);
+    color: var(--ui-on-info);
+    border: 1.5px solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 4px 10px;
     font-size: 11px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 2px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
     margin-left: 10px;
 }
 .user-profile-change-pw-btn:active {
     transform: translateY(1px);
-    box-shadow: 0 1px 0 #2c3e50;
-}
-body.dark-theme .user-profile-back-btn {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-    border-color: var(--game-border-color);
-    box-shadow: 0 3px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-back-btn:active {
-    box-shadow: 0 1px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-edit-btn {
-    border-color: var(--game-border-color);
-    box-shadow: 0 3px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-edit-btn:active {
-    box-shadow: 0 1px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-avatar-img {
-    border-color: var(--game-border-color);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-avatar-edit-btn {
-    border-color: var(--game-border-color);
-    box-shadow: 0 2px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-avatar-edit-btn:active {
-    box-shadow: 0 1px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-form {
-    border-color: var(--game-border-color);
-    box-shadow: 0 6px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-field .view-value {
-    border-color: var(--game-border-color);
-}
-body.dark-theme .user-profile-field input,
-body.dark-theme .user-profile-field select,
-body.dark-theme .user-profile-field textarea {
-    border-color: var(--game-border-color);
-}
-body.dark-theme .user-profile-save-btn,
-body.dark-theme .user-profile-cancel-btn {
-    border-color: var(--game-border-color);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-save-btn:active,
-body.dark-theme .user-profile-cancel-btn:active {
-    box-shadow: 0 2px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-section-divider {
-    background-color: var(--game-border-color);
-}
-body.dark-theme .user-profile-change-pw-btn {
-    border-color: var(--game-border-color);
-    box-shadow: 0 2px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-change-pw-btn:active {
-    box-shadow: 0 1px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-points-card {
-    background-color: var(--podium-1-bg);
-    border-color: var(--game-yellow, #ffd32d);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-points-icon {
-    background-color: var(--game-yellow, #ffd32d);
-    border-color: var(--game-yellow, #ffd32d);
-    box-shadow: 0 2px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-points-label {
-    color: var(--game-yellow, #ffd32d);
-}
-body.dark-theme .user-profile-points-value {
-    color: var(--st-text);
-}
-body.dark-theme .user-profile-points-unit {
-    color: #d8c290;
-}
-body.dark-theme .user-profile-wallet-btn {
-    color: var(--st-text);
-    background: var(--podium-1-bg);
-    border-color: var(--game-border-color);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .user-profile-field input::placeholder,
-body.dark-theme .user-profile-field textarea::placeholder {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .user-profile-compact-date {
-    background: var(--st-surface-muted);
-    border-color: var(--st-border);
-    color: var(--st-text);
+    box-shadow: var(--ui-lip-sm);
 }

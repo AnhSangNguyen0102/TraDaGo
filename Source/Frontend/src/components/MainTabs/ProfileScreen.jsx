@@ -211,9 +211,9 @@ const ProfileScreen = ({
             <div className="achievements-card">
                 <div style={{
                     display: 'flex',
-                    borderBottom: '3.5px solid var(--game-border-color)',
+                    borderBottom: 'var(--ui-bw) solid var(--game-border-color)',
                     marginBottom: '15px',
-                    backgroundColor: 'var(--st-surface-muted)',
+                    background: 'var(--st-surface-muted)',
                     borderRadius: '14px 14px 0 0',
                     overflow: 'hidden'
                 }}>
@@ -232,9 +232,9 @@ const ProfileScreen = ({
                                 fontWeight: 'bold',
                                 fontSize: '13px',
                                 border: 'none',
-                                borderRight: tab.id !== 'wallet' ? '2.5px solid var(--game-border-color)' : 'none',
-                                backgroundColor: rewardsTab === tab.id ? 'var(--game-yellow)' : 'transparent',
-                                color: rewardsTab === tab.id ? '#2c3e50' : 'var(--st-text)',
+                                borderRight: tab.id !== 'wallet' ? 'var(--ui-bw) solid var(--game-border-color)' : 'none',
+                                background: rewardsTab === tab.id ? 'var(--game-yellow)' : 'transparent',
+                                color: rewardsTab === tab.id ? 'var(--ui-on-accent)' : 'var(--st-text)',
                                 cursor: 'pointer',
                                 transition: 'all 0.1s ease',
                                 outline: 'none'
@@ -248,7 +248,7 @@ const ProfileScreen = ({
                 {rewardsTab === 'badges' && (
                     <>
                         <h4 className="achievements-title" style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '0 0 10px 0' }}>
-                            <Trophy size={18} style={{ color: '#f1c40f' }} /> Huy hiệu thám hiểm ({achievements.filter(a => a.unlocked).length}/{achievements.length})
+                            <Trophy size={18} style={{ color: 'var(--ui-accent-ink)' }} /> Huy hiệu thám hiểm ({achievements.filter(a => a.unlocked).length}/{achievements.length})
                         </h4>
                         
                         <div className="achievements-filter-row">
@@ -316,7 +316,7 @@ const ProfileScreen = ({
                 {rewardsTab === 'quests' && (
                     <div className="achievements-list" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <h4 className="achievements-title" style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '0 0 10px 0' }}>
-                            <Sparkles size={18} style={{ color: '#8e44ad' }} /> Nhiệm vụ thám hiểm tuần
+                            <Sparkles size={18} style={{ color: 'var(--ui-violet-ink)' }} /> Nhiệm vụ thám hiểm tuần
                         </h4>
                         {loadingRewards ? (
                             <div className="profile-loading" style={{ display: 'flex', alignItems: 'center', gap: '6px', justifyContent: 'center' }}>
@@ -328,9 +328,9 @@ const ProfileScreen = ({
                             rewardsData.quests.map((quest) => {
                                 const percent = (quest.progress / quest.max) * 100;
                                 const diffColors = {
-                                    "Dễ": { bg: "#e8f5e9", text: "#2e7d32", border: "#c8e6c9" },
-                                    "Trung bình": { bg: "#e1f5fe", text: "#039be5", border: "#b3e5fc" },
-                                    "Khó": { bg: "#ffebee", text: "#c62828", border: "#ffcdd2" }
+                                    "Dễ": { bg: "var(--ui-good-soft)", text: "var(--ui-good-ink)", border: "var(--ui-good)" },
+                                    "Trung bình": { bg: "var(--ui-info-soft)", text: "var(--ui-info-ink)", border: "var(--ui-info)" },
+                                    "Khó": { bg: "var(--ui-bad-soft)", text: "var(--ui-bad-ink)", border: "var(--ui-bad)" }
                                 };
                                 const styleMeta = diffColors[quest.difficulty] || diffColors["Dễ"];
                                 
@@ -338,7 +338,7 @@ const ProfileScreen = ({
                                     <div 
                                         key={quest.id}
                                         className={`achievement-item ${quest.completed ? 'unlocked' : 'locked'}`}
-                                        style={{ padding: '14px', border: '2.5px solid var(--game-border-color)', borderRadius: '14px', boxShadow: '0 4px 0 var(--game-border-color)', marginBottom: '8px' }}
+                                        style={{ padding: '14px', border: 'var(--ui-bw) solid var(--game-border-color)', borderRadius: '14px', boxShadow: 'var(--ui-lip)', marginBottom: '8px' }}
                                     >
                                         <div className="achievement-details" style={{ width: '100%' }}>
                                             <div className="achievement-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
@@ -353,7 +353,7 @@ const ProfileScreen = ({
                                                 }}>
                                                     Độ khó: {quest.difficulty}
                                                 </span>
-                                                <span style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--game-yellow)', textShadow: '1px 1px 0 var(--game-border-color)', display: 'flex', alignItems: 'center', gap: '2px' }}>
+                                                <span style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--ui-accent-ink)', display: 'flex', alignItems: 'center', gap: '2px' }}>
                                                     🎁 +{quest.reward} EXP
                                                 </span>
                                             </div>
@@ -366,7 +366,7 @@ const ProfileScreen = ({
                                                     <span>{quest.progress}/{quest.max}</span>
                                                 </div>
                                                 <div className="achievement-progress-bar" style={{ height: '10px', background: 'var(--st-surface-muted)', borderRadius: '5px', overflow: 'hidden', border: '1.5px solid var(--game-border-color)' }}>
-                                                    <div className="achievement-progress-fill" style={{ height: '100%', width: `${percent}%`, background: '#2ecc71' }}></div>
+                                                    <div className="achievement-progress-fill" style={{ height: '100%', width: `${percent}%`, background: 'var(--ui-good)' }}></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -380,7 +380,7 @@ const ProfileScreen = ({
                 {rewardsTab === 'shop' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <h4 className="achievements-title" style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '0 0 10px 0' }}>
-                            <Coins size={18} style={{ color: '#ffd32d' }} /> Cửa hàng đổi quà ưu đãi
+                            <Coins size={18} style={{ color: 'var(--ui-accent-ink)' }} /> Cửa hàng đổi quà ưu đãi
                         </h4>
                         <VouchersList onVoucherClaimed={(res) => {
                             const newBalance = res?.new_point_balance ?? res?.new_points_balance ?? res?.new_exp_balance;
@@ -394,14 +394,14 @@ const ProfileScreen = ({
                 {rewardsTab === 'wallet' && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <h4 className="achievements-title" style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '0 0 10px 0' }}>
-                            <Ticket size={18} style={{ color: '#ff4757' }} /> Quà tặng đã đổi của tôi
+                            <Ticket size={18} style={{ color: 'var(--ui-bad-ink)' }} /> Quà tặng đã đổi của tôi
                         </h4>
                         <VoucherWallet />
                     </div>
                 )}
             </div>
 
-            <div className="achievements-card profile-settings-section" style={{ marginTop: '16px', padding: '16px', border: '2.5px solid var(--game-border-color)', borderRadius: '16px', backgroundColor: 'var(--st-surface)', boxShadow: '0 4px 0 var(--game-border-color)' }}>
+            <div className="achievements-card profile-settings-section" style={{ marginTop: '16px', padding: '16px', border: 'var(--ui-bw) solid var(--game-border-color)', borderRadius: '16px', background: 'var(--st-surface)', boxShadow: 'var(--ui-lip)' }}>
                 <h4 style={{ display: 'flex', alignItems: 'center', gap: '6px', margin: '0 0 16px 0', color: 'var(--st-text)', fontSize: '15px', fontWeight: '800' }}>
                     <Settings size={18} /> Cài đặt Trò chơi
                 </h4>
@@ -419,11 +419,11 @@ const ProfileScreen = ({
                                 borderRadius: '20px',
                                 fontWeight: 'bold',
                                 fontSize: '12px',
-                                border: '2px solid var(--game-border-color)',
-                                backgroundColor: bgmOn ? '#2ed573' : '#ff4757',
-                                color: '#fff',
+                                border: 'var(--ui-bw) solid var(--game-border-color)',
+                                background: bgmOn ? 'var(--ui-good)' : 'var(--ui-bad)',
+                                color: bgmOn ? 'var(--ui-on-good)' : 'var(--ui-on-bad)',
                                 cursor: 'pointer',
-                                boxShadow: '0 3px 0 var(--game-border-color)',
+                                boxShadow: 'var(--ui-lip)',
                                 transition: 'all 0.1s'
                             }}
                         >
@@ -438,9 +438,9 @@ const ProfileScreen = ({
                                 min="0" max="1" step="0.05" 
                                 value={bgmVol}
                                 onChange={handleVolumeChange}
-                                style={{ flex: 1, accentColor: '#2563eb' }}
+                                style={{ flex: 1, accentColor: 'var(--ui-primary)' }}
                             />
-                            <span style={{ fontSize: '11px', fontWeight: 'bold', color: '#2563eb', minWidth: '32px', textAlign: 'right' }}>
+                            <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--ui-info-ink)', minWidth: '32px', textAlign: 'right' }}>
                                 {Math.round(bgmVol * 100)}%
                             </span>
                         </div>
@@ -460,11 +460,11 @@ const ProfileScreen = ({
                                 borderRadius: '20px',
                                 fontWeight: 'bold',
                                 fontSize: '12px',
-                                border: '2px solid var(--game-border-color)',
-                                backgroundColor: sfxOn ? '#2ed573' : '#ff4757',
-                                color: '#fff',
+                                border: 'var(--ui-bw) solid var(--game-border-color)',
+                                background: sfxOn ? 'var(--ui-good)' : 'var(--ui-bad)',
+                                color: sfxOn ? 'var(--ui-on-good)' : 'var(--ui-on-bad)',
                                 cursor: 'pointer',
-                                boxShadow: '0 3px 0 var(--game-border-color)',
+                                boxShadow: 'var(--ui-lip)',
                                 transition: 'all 0.1s'
                             }}
                         >
@@ -486,11 +486,11 @@ const ProfileScreen = ({
                                 borderRadius: '20px',
                                 fontWeight: 'bold',
                                 fontSize: '12px',
-                                border: '2px solid var(--game-border-color)',
-                                backgroundColor: mascotOn ? '#2ed573' : '#ff4757',
-                                color: '#fff',
+                                border: 'var(--ui-bw) solid var(--game-border-color)',
+                                background: mascotOn ? 'var(--ui-good)' : 'var(--ui-bad)',
+                                color: mascotOn ? 'var(--ui-on-good)' : 'var(--ui-on-bad)',
                                 cursor: 'pointer',
-                                boxShadow: '0 3px 0 var(--game-border-color)',
+                                boxShadow: 'var(--ui-lip)',
                                 transition: 'all 0.1s'
                             }}
                         >
@@ -511,11 +511,11 @@ const ProfileScreen = ({
                             borderRadius: '20px',
                             fontWeight: 'bold',
                             fontSize: '12px',
-                            border: '2px solid var(--game-border-color)',
-                            backgroundColor: darkMode ? '#2ed573' : '#ff4757',
-                            color: '#fff',
+                            border: 'var(--ui-bw) solid var(--game-border-color)',
+                            background: darkMode ? 'var(--ui-good)' : 'var(--ui-bad)',
+                            color: darkMode ? 'var(--ui-on-good)' : 'var(--ui-on-bad)',
                             cursor: 'pointer',
-                            boxShadow: '0 3px 0 var(--game-border-color)',
+                            boxShadow: 'var(--ui-lip)',
                             transition: 'all 0.1s'
                         }}
                     >
@@ -583,8 +583,8 @@ const ProfileScreen = ({
                                         width: '100%',
                                         padding: '10px',
                                         borderRadius: '10px',
-                                        border: '2.5px solid var(--game-border-color)',
-                                        backgroundColor: 'var(--st-surface)',
+                                        border: 'var(--ui-bw) solid var(--game-border-color)',
+                                        background: 'var(--st-surface)',
                                         color: 'var(--st-text)',
                                         fontWeight: 'bold',
                                         outline: 'none'
@@ -607,8 +607,8 @@ const ProfileScreen = ({
                                         width: '100%',
                                         padding: '12px',
                                         borderRadius: '10px',
-                                        border: '2.5px solid var(--game-border-color)',
-                                        backgroundColor: 'var(--st-surface)',
+                                        border: 'var(--ui-bw) solid var(--game-border-color)',
+                                        background: 'var(--st-surface)',
                                         color: 'var(--st-text)',
                                         outline: 'none',
                                         resize: 'none',
@@ -644,8 +644,8 @@ const ProfileScreen = ({
             {showThankYou && (
                 <div className="modal-overlay" style={{ display: 'flex' }}>
                     <div className="modal-content cartoon-card text-center" style={{ maxWidth: '380px', width: '90%', padding: '24px', borderRadius: '24px' }}>
-                        <div className="badge-3d-hexagon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 15px auto', width: '70px', height: '70px', background: 'var(--game-yellow)', borderRadius: '50%', border: '3px solid var(--game-border-color)', boxShadow: '0 4px 0 var(--game-border-color)' }}>
-                            <Sparkles size={36} style={{ color: '#2c3e50' }} />
+                        <div className="badge-3d-hexagon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 15px auto', width: '70px', height: '70px', background: 'var(--game-yellow)', borderRadius: '50%', border: 'var(--ui-bw) solid var(--game-border-color)', boxShadow: 'var(--ui-lip)' }}>
+                            <Sparkles size={36} style={{ color: 'var(--st-text)' }} />
                         </div>
                         <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '10px', color: 'var(--st-text)' }}>CẢM ƠN BẠN!</h2>
                         <p style={{ fontSize: '14px', color: 'var(--st-text-muted)', lineHeight: '1.5', marginBottom: '20px' }}>

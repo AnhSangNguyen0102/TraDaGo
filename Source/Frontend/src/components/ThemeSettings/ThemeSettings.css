@@ -10,16 +10,16 @@
     justify-content: center;
     border-radius: 50%;
     cursor: pointer;
-    color: var(--at-btn-text, #2c3e50);
-    background: var(--at-btn-bg, #ffffff);
-    border: 2.5px solid var(--at-ink, #2c3e50);
-    box-shadow: 0 3px 0 var(--at-ink, #2c3e50);
+    color: var(--at-btn-text);
+    background: var(--at-btn-bg);
+    border: var(--ui-bw) solid var(--at-ink);
+    box-shadow: var(--ui-lip-sm);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
     padding: 0;
 }
 .theme-settings-btn:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 var(--at-ink, #2c3e50);
+    box-shadow: none;
 }
 .theme-settings-btn svg {
     transition: transform 0.4s ease;
@@ -48,12 +48,12 @@
     overflow-y: auto;
     box-sizing: border-box;
     padding: 18px;
-    border-radius: var(--at-radius, 24px);
-    background: var(--at-panel-bg, #ffffff);
-    border: 3px solid var(--at-ink, #2c3e50);
-    box-shadow: 0 8px 0 var(--at-ink, #2c3e50), 0 20px 40px rgba(0, 0, 0, 0.3);
-    color: var(--at-text, #2c3e50);
-    font-family: var(--at-font, 'Be Vietnam Pro', sans-serif);
+    border-radius: var(--at-radius);
+    background: var(--at-panel-bg);
+    border: var(--ui-bw) solid var(--at-ink);
+    box-shadow: var(--ui-lip-lg), 0 20px 40px rgba(0, 0, 0, 0.3);
+    color: var(--at-text);
+    font-family: var(--at-font);
     animation: theme-pop 0.2s ease;
 }
 
@@ -66,18 +66,18 @@
 
 .theme-modal-header h2 {
     margin: 0;
-    font-size: calc(18px * var(--at-scale, 1));
+    font-size: calc(18px * var(--at-scale));
     font-weight: 800;
-    color: var(--at-heading, #2c3e50);
+    color: var(--at-heading);
 }
 
 .theme-modal-close {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 2px solid var(--at-ink, #2c3e50);
+    border: var(--ui-bw) solid var(--at-ink);
     background: transparent;
-    color: var(--at-text, #2c3e50);
+    color: var(--at-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -87,8 +87,8 @@
 
 .theme-modal-hint {
     margin: 6px 0 14px;
-    font-size: calc(13px * var(--at-scale, 1));
-    color: var(--at-muted, #64748b);
+    font-size: calc(13px * var(--at-scale));
+    color: var(--at-muted);
 }
 
 .theme-option-list {
@@ -105,8 +105,8 @@
     text-align: left;
     padding: 12px;
     border-radius: 16px;
-    border: 2.5px solid var(--at-border, #cbd5e1);
-    background: var(--at-option-bg, #ffffff);
+    border: 2.5px solid var(--at-border);
+    background: var(--at-option-bg);
     color: inherit;
     font-family: inherit;
     cursor: pointer;
@@ -116,8 +116,8 @@
     transform: scale(0.98);
 }
 .theme-option.selected {
-    border-color: var(--at-accent, #2563eb);
-    box-shadow: 0 0 0 3px var(--at-accent-soft, rgba(37, 99, 235, 0.2));
+    border-color: var(--at-accent);
+    box-shadow: 0 0 0 3px var(--at-accent-soft);
 }
 
 .theme-swatches {
@@ -144,19 +144,19 @@
 }
 
 .theme-option-name {
-    font-size: calc(15px * var(--at-scale, 1));
+    font-size: calc(15px * var(--at-scale));
     font-weight: 800;
 }
 
 .theme-option-age {
-    font-size: calc(12px * var(--at-scale, 1));
+    font-size: calc(12px * var(--at-scale));
     font-weight: 700;
-    color: var(--at-accent, #2563eb);
+    color: var(--ui-accent-ink);
 }
 
 .theme-option-desc {
-    font-size: calc(12px * var(--at-scale, 1));
-    color: var(--at-muted, #64748b);
+    font-size: calc(12px * var(--at-scale));
+    color: var(--at-muted);
     line-height: 1.35;
 }
 
@@ -168,12 +168,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--at-border, #cbd5e1);
+    border: 2px solid var(--at-border);
     color: #ffffff;
 }
 .theme-option.selected .theme-option-check {
-    background: var(--at-accent, #2563eb);
-    border-color: var(--at-accent, #2563eb);
+    background: var(--at-accent);
+    border-color: var(--at-accent);
 }
 
 .theme-modal-done {
@@ -181,14 +181,14 @@
     margin-top: 16px;
     padding: 12px;
     border-radius: 16px;
-    border: 2.5px solid var(--at-ink, #2c3e50);
-    background: var(--at-primary-bg, #ff9f1a);
-    color: var(--at-primary-text, #ffffff);
+    border: var(--ui-bw) solid var(--at-ink);
+    background: var(--at-primary-bg);
+    color: var(--at-primary-text);
     font-family: inherit;
-    font-size: calc(15px * var(--at-scale, 1));
+    font-size: calc(15px * var(--at-scale));
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 4px 0 var(--at-ink, #2c3e50);
+    box-shadow: var(--ui-lip);
 }
 
 @keyframes theme-fade {

@@ -221,3 +221,19 @@ body[data-age-theme='senior'] .splash-flash { opacity: 0; }
     .splash-container svg * { animation: none; }
     .splash-face-effort, .splash-flash { opacity: 0; }
 }
+
+/* themes with their own landscape: page-coloured fade, plain themed bar */
+.splash-container:has(.splash-backdrop),
+body[data-age-theme='senior'] .splash-container { background-color: var(--st-bg); }
+body:not([data-age-theme='jungle']) .splash-bottom-section { background: linear-gradient(to top, var(--st-bg) 20%, transparent 100%); }
+body:not([data-age-theme='jungle']) .loading-text { color: var(--st-text); text-shadow: 0 0 6px var(--st-bg); font-family: var(--ui-font); }
+body:not([data-age-theme='jungle']) .progress-container {
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-card);
+    box-shadow: var(--ui-lip-sm);
+}
+body:not([data-age-theme='jungle']) .progress-container::before,
+body:not([data-age-theme='jungle']) .progress-container::after { content: none; }
+body:not([data-age-theme='jungle']) .progress-track { background: var(--st-surface-muted); box-shadow: none; }
+body:not([data-age-theme='jungle']) .progress-bar { background: linear-gradient(var(--ui-primary), var(--ui-primary-deep)); box-shadow: none; }
+body:not([data-age-theme='jungle']) .progress-bar::after { content: none; }

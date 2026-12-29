@@ -36,7 +36,6 @@ import { requestLocationPermission, startWatchingPosition } from '../platform/lo
 import { getSafeAvatarSrc, createInitialAvatarDataUrl } from '../utils/avatar';
 import ThemeSettingsButton from './ThemeSettings/ThemeSettingsButton';
 import { EdgeVine } from './Jungle/JungleArt';
-import ThemeBackdrop from './ThemeBackdrop/ThemeBackdrop';
 
 const getTierMeta = (level) => {
     if (level <= 5) {
@@ -414,7 +413,7 @@ const MainTabs = ({ user, isGuest, onLogout, onRequireLogin, onOpenPlan, onOpenL
                 return isGuest ? (
                     <GuestPlaceholder 
                         title="Địa điểm Yêu thích" 
-                        icon={<Heart size={48} style={{ color: '#e74c3c' }} />} 
+                        icon={<Heart size={48} style={{ color: 'var(--ui-bad-ink)' }} />} 
                         onRequireLogin={onRequireLogin} 
                     />
                 ) : (
@@ -472,8 +471,6 @@ const MainTabs = ({ user, isGuest, onLogout, onRequireLogin, onOpenPlan, onOpenL
 
     return (
         <div className="main-layout">
-            {/* Decorative theme backdrop (only visible in themes that style it, e.g. jungle) */}
-            <ThemeBackdrop className="home-backdrop" idPrefix="home" />
             <div className="theme-edge-vines" aria-hidden="true">
                 <EdgeVine className="edge-vine edge-vine-left" />
                 <EdgeVine className="edge-vine edge-vine-right" flip />

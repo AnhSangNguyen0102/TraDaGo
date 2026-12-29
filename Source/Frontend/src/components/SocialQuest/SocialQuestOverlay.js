@@ -17,12 +17,12 @@ const SocialQuestOverlay = () => {
                 {/* TRẠNG THÁI 1: CHƯA XÁC NHẬN */}
                 {questState === 'MATCHING' && (
                     <>
-                        <div style={{ display: 'flex', justifyContent: 'center', color: '#f39c12', marginBottom: '16px' }}><Users size={48} /></div>
-                        <h2 style={{color: '#f39c12'}}>{currentQuest?.title}</h2>
+                        <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--ui-warm-ink)', marginBottom: '16px' }}><Users size={48} /></div>
+                        <h2 style={{color: 'var(--ui-warm-ink)'}}>{currentQuest?.title}</h2>
                         <p>{questMessage}</p>
                         <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
-                            <button onClick={rejectQuest} style={btnStyle('#e74c3c')}>Từ chối</button>
-                            <button onClick={acceptQuest} style={btnStyle('#2ecc71')}>Tham gia ngay</button>
+                            <button onClick={rejectQuest} style={btnStyle('bad')}>Từ chối</button>
+                            <button onClick={acceptQuest} style={btnStyle('good')}>Tham gia ngay</button>
                         </div>
                     </>
                 )}
@@ -30,8 +30,8 @@ const SocialQuestOverlay = () => {
                 {/* TRẠNG THÁI 2: ĐÃ XÁC NHẬN - CHỜ ĐỐI PHƯƠNG */}
                 {questState === 'WAITING' && (
                     <>
-                        <div style={{ display: 'flex', justifyContent: 'center', color: '#f39c12', marginBottom: '16px' }}><Clock size={48} /></div>
-                        <h2 style={{color: '#f39c12'}}>Đang kết nối...</h2>
+                        <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--ui-warm-ink)', marginBottom: '16px' }}><Clock size={48} /></div>
+                        <h2 style={{color: 'var(--ui-warm-ink)'}}>Đang kết nối...</h2>
                         <p>{questMessage}</p>
                     </>
                 )}
@@ -39,11 +39,11 @@ const SocialQuestOverlay = () => {
                 {/* TRẠNG THÁI 3: TRONG NHIỆM VỤ - TÌM NHAU */}
                 {questState === 'IN_QUEST' && (
                     <>
-                        <div style={{ display: 'flex', justifyContent: 'center', color: '#3498db', marginBottom: '16px' }}><MapPin size={48} /></div>
-                        <h2 style={{color: '#3498db'}}>Điểm Hẹn Lữ Khách</h2>
+                        <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--ui-info-ink)', marginBottom: '16px' }}><MapPin size={48} /></div>
+                        <h2 style={{color: 'var(--ui-info-ink)'}}>Điểm Hẹn Lữ Khách</h2>
                         
                         {/* Thông báo từ Server (sẽ đổi màu đỏ nếu bị báo đứng xa) */}
-                        <p style={{color: questMessage.includes('cách nhau') ? '#ff7675' : '#dfe6e9', fontWeight: 'bold'}}>
+                        <p style={{color: questMessage.includes('cách nhau') ? 'var(--ui-bad-ink)' : 'var(--st-text-muted)', fontWeight: 'bold'}}>
                             {questMessage}
                         </p>
                         
@@ -55,16 +55,16 @@ const SocialQuestOverlay = () => {
                             </div>
                         )}
                         
-                        <p style={{fontSize: '13px', color: '#b2bec3'}}>
+                        <p style={{fontSize: '13px', color: 'var(--st-text-muted)'}}>
                             Hãy di chuyển đến gần nhau. Khi cả hai đã nhìn thấy nhau, hãy bấm nút dưới đây để hệ thống quét GPS xác thực!
                         </p>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px', width: '100%' }}>
-                            <button onClick={interact} style={{ ...btnStyle('#9b59b6', '100%'), display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                            <button onClick={interact} style={{ ...btnStyle('violet', '100%'), display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                                 <Users size={16} /> Đã gặp nhau - Quét GPS!
                             </button>
                             
-                            <button onClick={rejectQuest} style={{...btnStyle('#636e72', '100%'), padding: '8px'}}>
+                            <button onClick={rejectQuest} style={{...btnStyle('bad', '100%'), padding: '8px'}}>
                                 Hủy nhiệm vụ (Bỏ cuộc)
                             </button>
                         </div>
@@ -74,14 +74,14 @@ const SocialQuestOverlay = () => {
                 {/* TRẠNG THÁI 4: THÀNH CÔNG */}
                 {questState === 'SUCCESS' && (
                     <>
-                        <div style={{ display: 'flex', justifyContent: 'center', color: '#f1c40f', marginBottom: '16px' }}><Trophy size={48} /></div>
-                        <h2 style={{color: '#f1c40f'}}>Tuyệt Vời!</h2>
+                        <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--ui-accent-ink)', marginBottom: '16px' }}><Trophy size={48} /></div>
+                        <h2 style={{color: 'var(--ui-accent-ink)'}}>Tuyệt Vời!</h2>
                         <p>{questMessage}</p>
-                        <div style={{background: 'rgba(46, 204, 113, 0.2)', padding: '10px', borderRadius: '10px', margin: '15px 0', border: '1px solid #2ecc71', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'}}>
-                            <Sparkles size={18} style={{ color: '#2ecc71' }} />
-                            <span style={{color: '#2ecc71', fontWeight: 'bold', fontSize: '18px'}}>+50 EXP</span>
+                        <div style={{background: 'var(--ui-good-soft)', padding: '10px', borderRadius: '10px', margin: '15px 0', border: '1px solid var(--ui-good)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'}}>
+                            <Sparkles size={18} style={{ color: 'var(--ui-good-ink)' }} />
+                            <span style={{color: 'var(--ui-good-ink)', fontWeight: 'bold', fontSize: '18px'}}>+50 EXP</span>
                         </div>
-                        <button onClick={resetQuest} style={btnStyle('#f39c12', '100%')}>
+                        <button onClick={resetQuest} style={btnStyle('accent', '100%')}>
                             Nhận Thưởng & Đóng
                         </button>
                     </>
@@ -95,23 +95,23 @@ const SocialQuestOverlay = () => {
 // --- CSS Inline ---
 const overlayStyle = {
     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.85)', zIndex: 9999,
+    backgroundColor: 'var(--ui-scrim)', zIndex: 9999,
     display: 'flex', justifyContent: 'center', alignItems: 'center'
 };
 const modalStyle = {
-    background: '#2d3436', color: 'white', padding: '30px', borderRadius: '20px',
+    background: 'var(--ui-card)', color: 'var(--st-text)', padding: '30px', borderRadius: '20px',
     width: '85%', maxWidth: '400px', textAlign: 'center', boxShadow: '0 10px 40px rgba(0,0,0,0.6)',
-    border: '1px solid rgba(255,255,255,0.1)'
+    border: 'var(--ui-bw) solid var(--game-border-color)'
 };
-const btnStyle = (bg, width = 'auto') => ({
-    padding: '14px', background: bg, color: 'white', border: 'none', 
+const btnStyle = (hue, width = 'auto') => ({
+    padding: '14px', background: `var(--ui-${hue})`, color: `var(--ui-on-${hue})`, border: 'none', 
     borderRadius: '12px', fontWeight: 'bold', fontSize: '15px', 
     flex: 1, width: width, cursor: 'pointer', transition: '0.2s'
 });
 const rendezvousBoxStyle = {
-    background: '#1e272e', padding: '12px', borderRadius: '10px', 
+    background: 'var(--st-surface-muted)', padding: '12px', borderRadius: '10px', 
     fontSize: '14px', margin: '15px 0', textAlign: 'left',
-    borderLeft: '4px solid #3498db', color: '#81ecec'
+    borderLeft: '4px solid var(--ui-info)', color: 'var(--ui-info-ink)'
 };
 
 export default SocialQuestOverlay;

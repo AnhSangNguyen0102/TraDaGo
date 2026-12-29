@@ -114,7 +114,7 @@ const VouchersList = ({ locationId, onVoucherClaimed }) => {
                 <div className="quest-modal-overlay">
                     <div className="quest-modal-content" style={{maxWidth: '380px'}}>
                         <div className="quest-modal-header" style={{borderBottom: 'none', paddingBottom: '10px'}}>
-                            <h3 style={{display: 'flex', alignItems: 'center', gap: '8px', fontSize: '20px', fontWeight: '900', textTransform: 'uppercase', color: '#ffffff'}}>
+                            <h3 style={{display: 'flex', alignItems: 'center', gap: '8px', fontSize: '20px', fontWeight: '900', color: 'var(--ui-title)'}}>
                                 <Ticket size={24} /> Chi tiết ưu đãi
                             </h3>
                             <button className="quest-close-btn" onClick={() => setSelectedVoucher(null)}>✕</button>
@@ -132,7 +132,7 @@ const VouchersList = ({ locationId, onVoucherClaimed }) => {
                                             -{selectedVoucher.discount_value}{selectedVoucher.discount_type === 'PERCENT' ? '%' : 'đ'}
                                         </div>
                                     ) : (
-                                        <div className="voucher-detail-discount" style={{ color: '#e67e22' }}>
+                                        <div className="voucher-detail-discount" style={{ color: 'var(--ui-warm-ink)' }}>
                                             {selectedVoucher.discount_type === 'BOGO' ? 'MUA 1 TẶNG 1' : 'ƯU ĐÃI ĐẶC BIỆT'}
                                         </div>
                                     )}

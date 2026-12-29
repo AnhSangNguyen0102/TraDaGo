@@ -64,7 +64,7 @@ const CampaignModal = ({ campaign, userLocation, onClose, onSuccess }) => {
             <div className="quest-modal-content">
                 <div className="quest-modal-header">
                     <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <Sparkles size={20} style={{ color: '#e67e22' }} /> {campaign.title || 'Chiến dịch Doanh nghiệp'}
+                        <Sparkles size={20} style={{ color: 'var(--ui-warm-ink)' }} /> {campaign.title || 'Chiến dịch Doanh nghiệp'}
                     </h3>
                     <button className="quest-close-btn" onClick={onClose}>✕</button>
                 </div>
@@ -76,7 +76,7 @@ const CampaignModal = ({ campaign, userLocation, onClose, onSuccess }) => {
                             
                             <div className="quest-meta-info" style={{ display: 'flex', gap: '15px' }}>
                                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><MapPin size={14} /> Bán kính: {campaign.radius_meters}m</span>
-                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Award size={14} style={{ color: '#f1c40f' }} /> Thưởng: {campaign.reward_exp} EXP | <Coins size={14} style={{ color: '#f1c40f', marginLeft: '4px' }} /> {campaign.reward_coin} Coin</span>
+                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Award size={14} style={{ color: 'var(--ui-accent-ink)' }} /> Thưởng: {campaign.reward_exp} EXP | <Coins size={14} style={{ color: 'var(--ui-accent-ink)', marginLeft: '4px' }} /> {campaign.reward_coin} Coin</span>
                             </div>
 
                             {isMultiStepEvent(campaign) && (
@@ -235,17 +235,17 @@ const CampaignModal = ({ campaign, userLocation, onClose, onSuccess }) => {
                         </>
                     ) : (
                         <div className="quest-success-screen">
-                            <div className="success-icon" style={{ display: 'flex', justifyContent: 'center', color: '#2ecc71', marginBottom: '10px' }}><CheckCircle2 size={48} /></div>
+                            <div className="success-icon" style={{ display: 'flex', justifyContent: 'center', color: 'var(--ui-good-ink)', marginBottom: '10px' }}><CheckCircle2 size={48} /></div>
                             <h4>Chiến dịch hoàn thành!</h4>
                             <p>Chúc mừng bạn đã hoàn thành thử thách và nhận được phần thưởng:</p>
                             
                             <div className="success-reward-card">
                                 <div className="success-reward-item">
-                                    <span className="success-reward-icon" style={{ display: 'inline-flex', alignItems: 'center' }}><Sparkles size={16} style={{ color: '#e67e22' }} /></span>
+                                    <span className="success-reward-icon" style={{ display: 'inline-flex', alignItems: 'center' }}><Sparkles size={16} style={{ color: 'var(--ui-warm-ink)' }} /></span>
                                     <span><strong>+{questSuccess.reward_exp}</strong> EXP</span>
                                 </div>
                                 <div className="success-reward-item">
-                                    <span className="success-reward-icon" style={{ display: 'inline-flex', alignItems: 'center' }}><Coins size={16} style={{ color: '#f1c40f' }} /></span>
+                                    <span className="success-reward-icon" style={{ display: 'inline-flex', alignItems: 'center' }}><Coins size={16} style={{ color: 'var(--ui-accent-ink)' }} /></span>
                                     <span><strong>+{questSuccess.reward_coin}</strong> Coin</span>
                                 </div>
                             </div>

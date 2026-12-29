@@ -159,10 +159,10 @@ export const LocationTasks = ({ locationId, locationName, itineraryId, userId, o
               <p className="location-description">{locationMeta.description}</p>
               <div className="location-rating-row" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                 <span className="location-rating" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <Star size={14} fill="#f1c40f" color="#f1c40f" /> {locationMeta.rating}
+                  <Star size={14} fill="var(--ui-accent-ink)" color="var(--ui-accent-ink)" /> {locationMeta.rating}
                 </span>
                 <span className="location-open-status" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#2ed573', display: 'inline-block' }}></span>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--ui-good)', display: 'inline-block' }}></span>
                   Đang hoạt động
                 </span>
               </div>
@@ -171,7 +171,7 @@ export const LocationTasks = ({ locationId, locationName, itineraryId, userId, o
 
           <div className="divider-line" />
           <h4 className="tasks-section-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Target size={18} style={{ color: '#ff4757' }} /> THỬ THÁCH ĐA DẠNG TRẢI NGHIỆM
+            <Target size={18} style={{ color: 'var(--ui-bad-ink)' }} /> THỬ THÁCH ĐA DẠNG TRẢI NGHIỆM
           </h4>
           <p className="drawer-intro">Hoàn thành chuỗi nhiệm vụ ảnh chụp, kiến thức và quét mã để nhận thưởng cực lớn!</p>
 
@@ -182,7 +182,7 @@ export const LocationTasks = ({ locationId, locationName, itineraryId, userId, o
             </div>
           )}
 
-          {error && <div className="drawer-error" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#ff4757' }}><AlertCircle size={16} /><p>{error}</p></div>}
+          {error && <div className="drawer-error" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--ui-bad-ink)' }}><AlertCircle size={16} /><p>{error}</p></div>}
 
           {!loading && !error && tasks.map((task) => (
             <div 
@@ -194,9 +194,9 @@ export const LocationTasks = ({ locationId, locationName, itineraryId, userId, o
               <div className="task-card-main-row">
                 <div className="task-checkbox-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {task.status === 'COMPLETED' ? (
-                    <CheckCircle size={20} style={{ color: '#2ed573' }} />
+                    <CheckCircle size={20} style={{ color: 'var(--ui-good-ink)' }} />
                   ) : (
-                    <Circle size={20} style={{ color: '#a4b0be' }} />
+                    <Circle size={20} style={{ color: 'var(--st-text-muted)' }} />
                   )}
                 </div>
                 
@@ -208,8 +208,8 @@ export const LocationTasks = ({ locationId, locationName, itineraryId, userId, o
                     </div>
                     <span style={{
                       fontSize: '10px', fontWeight: 'bold', padding: '2px 8px', borderRadius: '6px',
-                      background: task.task_type === 'PHOTO' ? '#3b82f633' : task.task_type === 'QA' ? '#10b98133' : '#f59e0b33',
-                      color: task.task_type === 'PHOTO' ? '#60a5fa' : task.task_type === 'QA' ? '#34d399' : '#fbbf24',
+                      background: task.task_type === 'PHOTO' ? 'var(--ui-info)' : task.task_type === 'QA' ? 'var(--ui-good)' : 'var(--ui-warm)',
+                      color: task.task_type === 'PHOTO' ? 'var(--ui-on-info)' : task.task_type === 'QA' ? 'var(--ui-on-good)' : 'var(--ui-on-warm)',
                       display: 'flex', alignItems: 'center', gap: '4px'
                     }}>
                       {task.task_type === 'PHOTO' ? (

@@ -143,9 +143,9 @@ const FavoritesScreen = ({ onOpenLocationDetail }) => {
                 </div>
             ) : savedList.length === 0 ? (
                 <div className="cartoon-card" style={{ padding: '32px', textAlign: 'center', color: 'var(--st-text-muted)', fontWeight: 'bold' }}>
-                    <Heart size={36} style={{ color: '#ff4757', marginBottom: '12px', opacity: 0.6 }} />
+                    <Heart size={36} style={{ color: 'var(--ui-bad-ink)', marginBottom: '12px', opacity: 0.6 }} />
                     <p style={{ fontSize: '14px', margin: '0' }}>Không có bài viết nào!</p>
-                    <p style={{ fontSize: '11px', fontWeight: 'normal', marginTop: '4px', color: '#94a3b8' }}>
+                    <p style={{ fontSize: '11px', fontWeight: 'normal', marginTop: '4px', color: 'var(--st-text-muted)' }}>
                         {postFilter === 'saved' && 'Hãy lưu các bài đăng thú vị của cộng đồng để xem lại.'}
                         {postFilter === 'liked' && 'Những bài viết bạn thả tim sẽ xuất hiện ở đây.'}
                         {postFilter === 'commented' && 'Những bài viết bạn đã viết bình luận sẽ xuất hiện ở đây.'}
@@ -175,7 +175,7 @@ const FavoritesScreen = ({ onOpenLocationDetail }) => {
                                 <img 
                                     src={post.image_url.includes('|') ? post.image_url.split('|')[0] : (post.image_url.startsWith('data:image') ? post.image_url : post.image_url.split(',')[0])} 
                                     alt="preview" 
-                                    style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '12px', border: '2px solid var(--game-border-color)', marginTop: '10px' }} 
+                                    style={{ width: '100%', height: '140px', objectFit: 'cover', borderRadius: '12px', border: 'var(--ui-bw) solid var(--game-border-color)', marginTop: '10px' }} 
                                 />
                             )}
                         </div>

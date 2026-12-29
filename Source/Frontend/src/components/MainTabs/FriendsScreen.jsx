@@ -15,7 +15,7 @@ const FriendsScreen = ({
     return (
         <div className="friends-screen-wrapper" style={{ height: '100%', minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             {/* Internal sub-navigation tabs */}
-            <div className="friends-sub-tabs" style={{ display: 'flex', flexShrink: 0, borderBottom: '2.5px solid var(--game-border-color)', backgroundColor: 'var(--st-surface)', padding: '8px 16px', gap: '8px', zIndex: 10 }}>
+            <div className="friends-sub-tabs" style={{ display: 'flex', flexShrink: 0, borderBottom: 'var(--ui-bw) solid var(--game-border-color)', background: 'var(--st-surface)', padding: '8px 16px', gap: '8px', zIndex: 10 }}>
                 <button 
                     onClick={() => setFriendsTab('feed')}
                     style={{
@@ -23,12 +23,12 @@ const FriendsScreen = ({
                         padding: '8px',
                         fontWeight: 'bold',
                         fontSize: '12px',
-                        border: '2.5px solid var(--game-border-color)',
+                        border: 'var(--ui-bw) solid var(--game-border-color)',
                         borderRadius: '12px',
-                        backgroundColor: friendsTab === 'feed' ? 'var(--game-yellow)' : 'var(--st-surface)',
-                        color: friendsTab === 'feed' ? '#2c3e50' : 'var(--st-text)',
+                        background: friendsTab === 'feed' ? 'var(--game-yellow)' : 'var(--st-surface)',
+                        color: friendsTab === 'feed' ? 'var(--ui-on-accent)' : 'var(--st-text)',
                         cursor: 'pointer',
-                        boxShadow: friendsTab === 'feed' ? 'none' : '0 3px 0 var(--game-border-color)',
+                        boxShadow: friendsTab === 'feed' ? 'none' : 'var(--ui-lip)',
                         transform: friendsTab === 'feed' ? 'translateY(3px)' : 'none'
                     }}
                 >
@@ -41,12 +41,12 @@ const FriendsScreen = ({
                         padding: '8px',
                         fontWeight: 'bold',
                         fontSize: '12px',
-                        border: '2.5px solid var(--game-border-color)',
+                        border: 'var(--ui-bw) solid var(--game-border-color)',
                         borderRadius: '12px',
-                        backgroundColor: friendsTab === 'matching' ? 'var(--game-yellow)' : 'var(--st-surface)',
-                        color: friendsTab === 'matching' ? '#2c3e50' : 'var(--st-text)',
+                        background: friendsTab === 'matching' ? 'var(--game-yellow)' : 'var(--st-surface)',
+                        color: friendsTab === 'matching' ? 'var(--ui-on-accent)' : 'var(--st-text)',
                         cursor: 'pointer',
-                        boxShadow: friendsTab === 'matching' ? 'none' : '0 3px 0 var(--game-border-color)',
+                        boxShadow: friendsTab === 'matching' ? 'none' : 'var(--ui-lip)',
                         transform: friendsTab === 'matching' ? 'translateY(3px)' : 'none'
                     }}
                 >
@@ -59,12 +59,12 @@ const FriendsScreen = ({
                         padding: '8px',
                         fontWeight: 'bold',
                         fontSize: '12px',
-                        border: '2.5px solid var(--game-border-color)',
+                        border: 'var(--ui-bw) solid var(--game-border-color)',
                         borderRadius: '12px',
-                        backgroundColor: friendsTab === 'chat' ? 'var(--game-yellow)' : 'var(--st-surface)',
-                        color: friendsTab === 'chat' ? '#2c3e50' : 'var(--st-text)',
+                        background: friendsTab === 'chat' ? 'var(--game-yellow)' : 'var(--st-surface)',
+                        color: friendsTab === 'chat' ? 'var(--ui-on-accent)' : 'var(--st-text)',
                         cursor: 'pointer',
-                        boxShadow: friendsTab === 'chat' ? 'none' : '0 3px 0 var(--game-border-color)',
+                        boxShadow: friendsTab === 'chat' ? 'none' : 'var(--ui-lip)',
                         transform: friendsTab === 'chat' ? 'translateY(3px)' : 'none'
                     }}
                 >

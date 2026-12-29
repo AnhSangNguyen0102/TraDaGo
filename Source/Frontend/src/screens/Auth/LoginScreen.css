@@ -10,42 +10,39 @@
     z-index: 1;
     background: transparent;
     box-sizing: border-box;
-    font-family: 'Be Vietnam Pro', sans-serif;
+    font-family: var(--ui-font);
 }
 
 .login-container form {
-    background: var(--st-surface, #ffffff);
-    border: 3px solid #2c3e50;
-    border-radius: 22px;
-    box-shadow: 0 6px 0 #2c3e50, 0 20px 28px rgba(10, 40, 30, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -8px 14px rgba(90, 60, 20, 0.12);
+    background: var(--st-surface);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
+    box-shadow: var(--ui-lip-lg);
     padding: 18px 14px;
 }
 
 /* Text sitting directly on the scenery */
 .login-container > .login-title {
-    text-shadow: 0 0 6px var(--st-surface, #ffffff), 0 0 12px var(--st-surface, #ffffff), 0 0 18px var(--st-surface, #ffffff);
+    text-shadow: 0 0 6px var(--st-surface), 0 0 12px var(--st-surface), 0 0 18px var(--st-surface);
 }
 .login-container > .auth-center-link-row {
     width: fit-content;
     margin: 18px auto 0;
     padding: 8px 16px;
-    border: 2px solid #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 999px;
-    background: var(--st-surface, #ffffff);
-    box-shadow: 0 3px 0 #2c3e50;
+    background: var(--st-surface);
+    box-shadow: var(--ui-lip);
 }
 
 /* The senior theme has no scenery */
 body[data-age-theme='senior'] .login-container {
-    background: var(--st-bg, #fffaf0);
-}
-body.dark-theme .auth-backdrop {
-    filter: brightness(0.45) saturate(0.8);
+    background: var(--st-bg);
 }
 
 .login-title {
     text-align: center;
-    color: var(--st-text, #243447);
+    color: var(--st-text);
     margin-bottom: 18px;
     font-size: 34px;
 }
@@ -54,43 +51,43 @@ body.dark-theme .auth-backdrop {
     width: 100%;
     padding: 12px 14px;
     margin-bottom: 12px;
-    border: 2px solid #2c3e50;
-    border-radius: 12px;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     box-sizing: border-box;
     font-size: 16px;
     min-height: 46px;
-    background: #fffde8;
-    box-shadow: inset 0 3px 5px rgba(60, 40, 10, 0.16);
-    color: var(--st-text, #243447);
+    background: var(--st-surface-muted);
+    box-shadow: inset 0 2px 4px rgba(20, 20, 30, 0.1);
+    color: var(--st-text);
 }
 
 .login-input:focus {
     outline: none;
-    border-color: #1e90ff;
-    box-shadow: inset 0 3px 5px rgba(60, 40, 10, 0.16), 0 0 0 3px rgba(30, 144, 255, 0.2);
+    border-color: var(--ui-info);
+    box-shadow: inset 0 2px 4px rgba(20, 20, 30, 0.1), 0 0 0 3px color-mix(in srgb, var(--ui-primary) 28%, transparent);
 }
 
 .login-button {
     width: 100%;
     padding: 12px;
-    background: linear-gradient(#58b4ff, #1e90ff 55%, #1273d6);
-    color: #ffffff;
-    border: 3px solid #2c3e50;
-    border-radius: 12px;
+    background: linear-gradient(var(--ui-primary), var(--ui-primary-deep));
+    color: var(--ui-on-primary);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
     min-height: 46px;
-    box-shadow: 0 4px 0 #2c3e50, 0 8px 12px rgba(20, 40, 60, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--ui-lip);
 }
 
 .login-button:active {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .error-msg {
-    color: #ef4444;
+    color: var(--ui-bad-ink);
     text-align: center;
     margin-top: 10px;
     font-size: 13px;
@@ -100,17 +97,17 @@ body.dark-theme .auth-backdrop {
 .auth-back {
     cursor: pointer;
     margin-bottom: 14px;
-    color: var(--st-text, #243447);
+    color: var(--st-text);
     font-weight: 700;
     font-size: 18px;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    background: #ffffff;
-    border: 2px solid #2c3e50;
-    border-radius: 10px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 0 10px;
-    box-shadow: 0 3px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
 }
 
 .auth-google-row {
@@ -128,7 +125,7 @@ body.dark-theme .auth-backdrop {
 }
 
 .auth-link {
-    color: #0ea5e9;
+    color: var(--ui-info-ink);
     cursor: pointer;
     font-weight: 700;
 }
@@ -147,7 +144,7 @@ body.dark-theme .auth-backdrop {
 
 .auth-helper-text {
     font-size: 14px;
-    color: #747d8c;
+    color: var(--st-text-muted);
     text-align: center;
 }
 
@@ -185,17 +182,17 @@ body.dark-theme .auth-backdrop {
 .auth-success-dialog {
     position: relative;
     width: min(100%, 340px);
-    border: 3px solid #2c3e50;
-    border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 8px 0 #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
+    background: var(--ui-card);
+    box-shadow: var(--ui-lip-lg);
     padding: 24px 18px 18px;
     text-align: center;
-    color: var(--st-text, #243447);
+    color: var(--st-text);
 }
 
 .auth-success-dialog.enterprise {
-    background: #fff7df;
+    background: var(--st-surface-muted);
 }
 
 .auth-success-close {
@@ -204,39 +201,39 @@ body.dark-theme .auth-backdrop {
     right: 10px;
     width: 34px;
     height: 34px;
-    border: 2px solid #2c3e50;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-card);
+    color: var(--st-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 2px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .auth-success-close:active,
 .auth-success-primary:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .auth-success-icon {
     width: 68px;
     height: 68px;
     margin: 0 auto 12px;
-    border: 3px solid #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 50%;
-    background: #34d399;
-    color: #ffffff;
+    background: var(--ui-good);
+    color: var(--ui-on-good);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
 }
 
 .auth-success-dialog.enterprise .auth-success-icon {
-    background: #f59e0b;
+    background: var(--ui-warm);
 }
 
 .auth-success-dialog h3 {
@@ -247,7 +244,7 @@ body.dark-theme .auth-backdrop {
 
 .auth-success-dialog p {
     margin: 0;
-    color: #475569;
+    color: var(--st-text-muted);
     font-size: 14px;
     font-weight: 700;
     line-height: 1.45;
@@ -260,14 +257,14 @@ body.dark-theme .auth-backdrop {
 .auth-success-primary {
     width: 100%;
     min-height: 46px;
-    border: 3px solid #2c3e50;
-    border-radius: 12px;
-    background: #1e90ff;
-    color: #ffffff;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
+    background: linear-gradient(var(--ui-primary), var(--ui-primary-deep));
+    color: var(--ui-on-primary);
     font-size: 15px;
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 4px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -275,7 +272,7 @@ body.dark-theme .auth-backdrop {
 }
 
 .auth-success-primary.enterprise {
-    background: #f59e0b;
+    background: var(--ui-warm);
 }
 
 .role-toggle-row {
@@ -287,46 +284,46 @@ body.dark-theme .auth-backdrop {
 .role-toggle-btn {
     flex: 1;
     padding: 10px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius-sm);
     cursor: pointer;
-    border: 2px solid #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
     font-weight: bold;
     transition: 0.3s;
     min-height: 44px;
-    box-shadow: 0 3px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
 }
 
 .role-toggle-btn.inactive {
-    background-color: #ffffff;
-    color: #2c3e50;
+    background: var(--ui-card);
+    color: var(--st-text);
 }
 
 .role-toggle-btn.user-active {
-    background-color: #34d399;
-    color: white;
+    background: var(--ui-good);
+    color: var(--ui-on-good);
 }
 
 .role-toggle-btn.enterprise-active {
-    background-color: #f59e0b;
-    color: white;
+    background: var(--ui-warm);
+    color: var(--ui-on-warm);
 }
 
 .role-toggle-btn:active {
     transform: translateY(2px);
-    box-shadow: 0 1px 0 #2c3e50;
+    box-shadow: var(--ui-lip-sm);
 }
 
 .enterprise-profile-fields {
     margin: 4px 0 12px;
     padding: 12px;
-    border: 2px solid #2c3e50;
-    border-radius: 12px;
-    background: #f8fafc;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
+    background: var(--st-surface-muted);
 }
 
 .enterprise-profile-fields h3 {
     margin: 0 0 10px;
-    color: var(--st-text, #243447);
+    color: var(--st-text);
     font-size: 16px;
 }
 
@@ -335,38 +332,38 @@ body.dark-theme .auth-backdrop {
 }
 
 .register-submit-btn {
-    background-color: #2ed573;
+    background: var(--ui-good);
 }
 
 .forgot-submit-btn {
-    background-color: #1e90ff;
+    background: linear-gradient(var(--ui-primary), var(--ui-primary-deep));
 }
 
 .reset-submit-btn {
-    background-color: #22c55e;
+    background: var(--ui-good);
 }
 
 /* Error Dialog variant */
 .auth-success-dialog.error {
-    background: #fff5f5;
-    border-color: #e53e3e;
-    box-shadow: 0 8px 0 #e53e3e;
-    color: #9b2c2c;
+    background: var(--st-surface-muted);
+    border-color: var(--ui-bad);
+    box-shadow: 0 8px 0 var(--ui-bad-deep);
+    color: var(--ui-bad-ink);
 }
 
 .auth-success-dialog.error .auth-success-close {
-    border-color: #e53e3e;
-    color: #e53e3e;
-    box-shadow: 0 2px 0 #e53e3e;
+    border-color: var(--ui-bad);
+    color: var(--ui-bad-ink);
+    box-shadow: 0 2px 0 var(--ui-bad-deep);
 }
 
 .auth-success-dialog.error .auth-success-icon {
-    border-color: #e53e3e;
-    box-shadow: 0 4px 0 #e53e3e;
+    border-color: var(--ui-bad);
+    box-shadow: 0 4px 0 var(--ui-bad-deep);
 }
 
 .auth-success-dialog.error p {
-    color: #c53030;
+    color: var(--ui-bad-ink);
 }
 
 /* Auth Spinner */
@@ -390,12 +387,12 @@ body.dark-theme .auth-backdrop {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
-    border: 2.5px solid #2c3e50;
-    border-radius: 12px;
+    background: linear-gradient(135deg, var(--st-surface-muted) 0%, var(--ui-bad-soft) 100%);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 10px 12px;
     margin-bottom: 14px;
-    box-shadow: 0 3px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
     animation: errorSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -408,14 +405,14 @@ body.dark-theme .auth-backdrop {
 }
 
 .login-error-alert .alert-icon {
-    color: #e74c3c;
+    color: var(--ui-bad-ink);
     flex-shrink: 0;
 }
 
 .login-error-alert .alert-text {
     font-size: 12px;
     font-weight: 700;
-    color: #c0392b;
+    color: var(--ui-bad-ink);
     line-height: 1.4;
     overflow-wrap: break-word;
     word-break: break-word;
@@ -425,7 +422,7 @@ body.dark-theme .auth-backdrop {
 .login-error-alert .alert-close-btn {
     background: transparent;
     border: none;
-    color: #7f8c8d;
+    color: var(--st-text-muted);
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
@@ -437,7 +434,7 @@ body.dark-theme .auth-backdrop {
 }
 
 .login-error-alert .alert-close-btn:hover {
-    color: #2c3e50;
+    color: var(--st-text);
     transform: scale(1.15);
 }
 
@@ -488,7 +485,7 @@ body.dark-theme .auth-backdrop {
     background: transparent;
     border: none;
     cursor: pointer;
-    color: #2c3e50;
+    color: var(--st-text);
     padding: 4px;
     display: flex;
     align-items: center;
@@ -498,7 +495,7 @@ body.dark-theme .auth-backdrop {
 }
 
 .password-toggle-btn:hover {
-    color: #1e90ff;
+    color: var(--ui-info-ink);
     transform: translateY(-50%) scale(1.1);
 }
 
@@ -509,57 +506,4 @@ body.dark-theme .auth-backdrop {
 /* ============================================================
    DARK THEME OVERRIDES FOR LoginScreen & Auth forms
    ============================================================ */
-body.dark-theme .login-container form {
-    border-color: var(--game-border-color);
-    box-shadow: 0 6px 0 var(--game-border-color);
-}
-body.dark-theme .login-input {
-    background: var(--st-surface-muted);
-    border-color: var(--game-border-color);
-}
-body.dark-theme .login-button {
-    border-color: var(--game-border-color);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .auth-back {
-    background-color: var(--st-surface);
-    border-color: var(--game-border-color);
-    box-shadow: 0 3px 0 var(--game-border-color);
-}
-body.dark-theme .password-toggle-btn {
-    color: var(--st-text-muted);
-}
-body.dark-theme .auth-success-dialog {
-    background-color: var(--st-surface);
-    border-color: var(--game-border-color);
-    box-shadow: 0 8px 0 var(--game-border-color);
-}
-body.dark-theme .auth-success-close {
-    background-color: var(--st-surface);
-    border-color: var(--game-border-color);
-    color: var(--st-text);
-    box-shadow: 0 2px 0 var(--game-border-color);
-}
-body.dark-theme .auth-success-primary {
-    border-color: var(--game-border-color);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .role-toggle-btn.inactive {
-    background-color: var(--st-surface);
-    border-color: var(--game-border-color);
-    color: var(--st-text);
-    box-shadow: 0 3px 0 var(--game-border-color);
-}
-body.dark-theme .role-toggle-btn:not(.inactive) {
-    border-color: var(--game-border-color);
-    box-shadow: 0 3px 0 var(--game-border-color);
-}
-body.dark-theme .enterprise-profile-fields {
-    background-color: var(--st-surface-muted);
-    border-color: var(--game-border-color);
-}
-body.dark-theme .login-error-alert {
-    background: linear-gradient(135deg, #2a1b1b 0%, #3d1c1c 100%);
-    border-color: var(--game-border-color);
-    box-shadow: 0 3px 0 var(--game-border-color);
-}
+

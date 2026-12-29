@@ -29,37 +29,37 @@ const MerchantShop = ({ user, onBack }) => {
     };
 
     return (
-        <div style={{ padding: '20px', backgroundColor: '#2f3542', minHeight: '100vh', color: '#f1f2f6' }}>
+        <div style={{ padding: '20px', minHeight: '100vh', color: 'var(--st-text)' }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: '20px' }}>
                 <button 
                     onClick={onBack}
-                    style={{ background: 'none', border: 'none', color: '#fbc531', fontSize: '24px', cursor: 'pointer', marginRight: '15px', display: 'flex', alignItems: 'center' }}
+                    style={{ background: 'none', border: 'none', color: 'var(--ui-accent-ink)', fontSize: '24px', cursor: 'pointer', marginRight: '15px', display: 'flex', alignItems: 'center' }}
                 >
                     <ArrowLeft size={24} />
                 </button>
-                <h2 style={{ margin: 0, color: '#fbc531' }}>Quầy Thương Nhân (NPC)</h2>
+                <h2 style={{ margin: 0, color: 'var(--ui-accent-ink)' }}>Quầy Thương Nhân (NPC)</h2>
             </div>
             
             <div style={{ 
-                backgroundColor: '#1e272e', 
+                background: 'var(--ui-card)', 
                 padding: '15px', 
                 borderRadius: '12px', 
                 display: 'flex', 
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 marginBottom: '25px',
-                border: '1px solid #57606f'
+                border: '1px solid var(--st-border)'
             }}>
                 <div>
-                    <h3 style={{ margin: 0, fontSize: '16px', color: '#a4b0be' }}>Túi đồ của bạn</h3>
+                    <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--st-text-muted)' }}>Túi đồ của bạn</h3>
                     <p style={{ margin: '5px 0 0', fontSize: '14px' }}>Số dư hiện tại:</p>
                 </div>
-                <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f39c12', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Coins size={24} style={{ color: '#fbc531' }} /> {user?.points_balance || 0}
+                <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--ui-warm-ink)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Coins size={24} style={{ color: 'var(--ui-accent-ink)' }} /> {user?.points_balance || 0}
                 </div>
             </div>
             
-            <h3 style={{ borderBottom: '2px solid #57606f', paddingBottom: '10px', marginBottom: '20px' }}>Vật phẩm có sẵn</h3>
+            <h3 style={{ borderBottom: '2px solid var(--st-border)', paddingBottom: '10px', marginBottom: '20px' }}>Vật phẩm có sẵn</h3>
             
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '15px' }}>
                 {vouchers.map(item => {
@@ -67,7 +67,7 @@ const MerchantShop = ({ user, onBack }) => {
                     const Icon = item.IconComponent;
                     return (
                         <div key={item.id} style={{ 
-                            backgroundColor: '#57606f', 
+                            background: 'var(--ui-card)', 
                             padding: '15px', 
                             borderRadius: '12px',
                             display: 'flex',
@@ -75,13 +75,13 @@ const MerchantShop = ({ user, onBack }) => {
                             justifyContent: 'space-between'
                         }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                                <div style={{ background: '#2f3542', padding: '10px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fbc531' }}>
+                                <div style={{ background: 'var(--ui-accent-soft)', padding: '10px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ui-accent-ink)' }}>
                                     <Icon size={32} />
                                 </div>
                                 <div>
-                                    <h4 style={{ margin: 0, fontSize: '15px', color: '#ffffff' }}>{item.title}</h4>
-                                    <p style={{ margin: '5px 0 0', color: '#ffa502', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                        {item.cost} <Coins size={16} style={{ color: '#fbc531' }} />
+                                    <h4 style={{ margin: 0, fontSize: '15px', color: 'var(--st-text)' }}>{item.title}</h4>
+                                    <p style={{ margin: '5px 0 0', color: 'var(--ui-accent-ink)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                        {item.cost} <Coins size={16} style={{ color: 'var(--ui-accent-ink)' }} />
                                     </p>
                                 </div>
                             </div>
@@ -89,8 +89,8 @@ const MerchantShop = ({ user, onBack }) => {
                                 onClick={() => handleBuy(item)}
                                 disabled={isPurchased}
                                 style={{ 
-                                    background: isPurchased ? '#2f3542' : '#2ed573', 
-                                    color: 'white', 
+                                    background: isPurchased ? 'var(--st-surface-muted)' : 'var(--ui-good)', 
+                                    color: isPurchased ? 'var(--st-text-muted)' : 'var(--ui-on-good)', 
                                     border: 'none', 
                                     padding: '8px 16px', 
                                     borderRadius: '8px',

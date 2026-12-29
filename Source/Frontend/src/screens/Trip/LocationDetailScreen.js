@@ -23,7 +23,7 @@ const timeAgo = (isoStr) => {
 };
 
 const StarBar = ({ value, max = 5, size = 16 }) => (
-    <span style={{ color: '#f39c12', fontSize: size, letterSpacing: 1 }}>
+    <span style={{ color: 'var(--ui-warm-ink)', fontSize: size, letterSpacing: 1 }}>
         {Array.from({ length: max }, (_, i) => (
             <span key={i} style={{ opacity: i < Math.round(value) ? 1 : 0.25 }}>★</span>
         ))}
@@ -360,7 +360,7 @@ const LocationDetailScreen = ({ location, onBack }) => {
                     <h2 className="loc-title">{location.location_name}</h2>
                     <div className="loc-meta">
                         <span className="loc-address">
-                            <i className="fas fa-map-marker-alt" style={{ color: '#0abde3', marginRight: 5 }}></i>
+                            <i className="fas fa-map-marker-alt" style={{ color: 'var(--ui-info-ink)', marginRight: 5 }}></i>
                             {displayLocation}
                         </span>
                         {avgRating != null && (
@@ -522,9 +522,9 @@ const LocationDetailScreen = ({ location, onBack }) => {
                     {submitMsg && (
                         <p className={`submit-msg ${submitStatus === 'success' ? 'submit-msg--success' : 'submit-msg--error'}`}>
                             {submitStatus === 'success' ? (
-                                <i className="fa-solid fa-circle-check" style={{ color: '#2ecc71', marginRight: 6 }}></i>
+                                <i className="fa-solid fa-circle-check" style={{ color: 'var(--ui-good-ink)', marginRight: 6 }}></i>
                             ) : (
-                                <i className="fa-solid fa-circle-xmark" style={{ color: '#e17055', marginRight: 6 }}></i>
+                                <i className="fa-solid fa-circle-xmark" style={{ color: 'var(--ui-bad-ink)', marginRight: 6 }}></i>
                             )}
                             {submitMsg}
                         </p>
@@ -598,7 +598,7 @@ const LocationDetailScreen = ({ location, onBack }) => {
                             {/* Header */}
                             <div className="map-overlay-header">
                                 <div className="map-overlay-title">
-                                    <i className="fas fa-map-marker-alt" style={{ color: '#0abde3' }}></i>
+                                    <i className="fas fa-map-marker-alt" style={{ color: 'var(--ui-info-ink)' }}></i>
                                     {location.location_name}
                                 </div>
                                 <button className="map-overlay-close" onClick={() => setShowMap(false)}>✕</button>

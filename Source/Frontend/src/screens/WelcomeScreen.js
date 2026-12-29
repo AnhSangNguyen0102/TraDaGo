@@ -6,13 +6,11 @@ import { CornerVine } from '../components/Jungle/JungleArt';
 import ThemeBackdrop from '../components/ThemeBackdrop/ThemeBackdrop';
 import ThemeSettingsButton from '../components/ThemeSettings/ThemeSettingsButton';
 import { useAgeTheme } from '../theme/ageThemes';
-import { BrassCorners, HangingRope, InkScene, PaperFrame, WaxSeal } from './WelcomeInkArt';
-import { GoldCoin, KidsScene } from './WelcomeKidsArt';
-import { EmbossedDish, JungleScene, KnotRope } from './WelcomeJungleArt';
-import { GoldMedal, TeenScene } from './WelcomeTeenArt';
+import { BrassCorners, HangingRope, PaperFrame, WaxSeal } from './WelcomeInkArt';
+import { GoldCoin } from './WelcomeKidsArt';
+import { EmbossedDish, KnotRope } from './WelcomeJungleArt';
+import { GoldMedal } from './WelcomeTeenArt';
 
-// Themes with their own welcome landscape; the others use the shared backdrop.
-const SCENES = { adult: InkScene, kids: KidsScene, jungle: JungleScene, teen: TeenScene };
 const ROPES = { adult: HangingRope, jungle: KnotRope };
 const MEDALLIONS = { kids: GoldCoin, jungle: EmbossedDish, teen: GoldMedal };
 
@@ -24,7 +22,6 @@ const Sparkle = () => (
 
 const WelcomeScreen = ({ onStart, onCreateAccount, onSignIn }) => {
     const [theme] = useAgeTheme();
-    const Scene = SCENES[theme];
     const Rope = ROPES[theme];
     const Medallion = MEDALLIONS[theme];
     const jungle = theme === 'jungle';
@@ -33,7 +30,7 @@ const WelcomeScreen = ({ onStart, onCreateAccount, onSignIn }) => {
 
     return (
         <div className="welcome-container">
-            {Scene ? <Scene /> : <ThemeBackdrop className="welcome-backdrop" idPrefix="wl" />}
+            <ThemeBackdrop className="welcome-backdrop" />
 
             <div className="welcome-top-actions">
                 <ThemeSettingsButton className="welcome-theme-btn" />

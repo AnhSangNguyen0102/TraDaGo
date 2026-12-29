@@ -2,10 +2,9 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    background-color: #f8f9fb;
     position: relative;
     overflow-y: auto;
-    font-family: 'Inter', sans-serif; /* Giả định dùng font Inter hoặc tương tự */
+    font-family: var(--ui-font); /* Giả định dùng font Inter hoặc tương tự */
 }
 
 /* --- Image Banner --- */
@@ -19,7 +18,7 @@
 }
 
 .detail-banner--empty {
-    background: linear-gradient(145deg, #dbeafe, #ecfeff);
+    background: linear-gradient(145deg, var(--ui-info-soft), var(--ui-info-soft));
 }
 
 .detail-banner-image {
@@ -38,7 +37,7 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    color: #52708f;
+    color: var(--ui-info-ink);
     text-align: center;
     padding: 64px 40px 30px;
     pointer-events: none;
@@ -46,7 +45,7 @@
 
 .detail-banner-placeholder i {
     font-size: 32px;
-    color: #0abde3;
+    color: var(--ui-info-ink);
 }
 
 .detail-banner-placeholder strong {
@@ -73,15 +72,15 @@
     min-width: 44px;
     min-height: 44px;
     border-radius: 50%;
-    border: 2.5px solid var(--game-border-color);
-    background-color: #ffffff;
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-card);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     font-size: 16px;
-    color: var(--game-border-color);
+    color: var(--st-text);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
@@ -113,8 +112,8 @@
 }
 
 .fav-btn.active {
-    color: #e74c3c;
-    background: #fff1f2;
+    color: var(--ui-bad-ink);
+    background: var(--st-surface-muted);
 }
 
 .banner-btn:disabled {
@@ -124,11 +123,11 @@
 
 /* --- Content Area --- */
 .detail-content {
-    background-color: #ffffff;
-    border: var(--game-border-width) solid var(--game-border-color);
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-bottom: none;
-    border-top-left-radius: 28px;
-    border-top-right-radius: 28px;
+    border-top-left-radius: var(--ui-radius-lg);
+    border-top-right-radius: var(--ui-radius-lg);
     padding: 24px 20px;
     margin-top: -24px;
     flex: 1;
@@ -144,7 +143,7 @@
 .loc-title {
     margin: 0 0 10px 0;
     font-size: 26px;
-    color: #2c2c2c;
+    color: var(--st-text);
     font-weight: 800;
 }
 
@@ -156,7 +155,7 @@
 }
 
 .loc-address {
-    color: #6a6a6a;
+    color: var(--st-text-muted);
     font-size: 15px;
     font-weight: 600;
     display: flex;
@@ -166,20 +165,20 @@
 
 .loc-rating {
     font-weight: bold;
-    color: #333;
+    color: var(--st-text);
     display: flex;
     align-items: center;
     font-size: 15px;
 }
 
 .loc-rating-star {
-    color: #f39c12;
+    color: var(--ui-warm-ink);
     margin-right: 4px;
 }
 
 .loc-rating-count {
     font-size: 12px;
-    color: #888;
+    color: var(--st-text-muted);
     margin-left: 4px;
 }
 
@@ -190,8 +189,8 @@
     gap: 5px;
     padding: 4px 8px;
     border-radius: 999px;
-    background: #e8f7ff;
-    color: #087ba5;
+    background: var(--ui-info-soft);
+    color: var(--ui-info-ink);
     font-size: 11px;
     font-weight: 800;
 }
@@ -202,7 +201,7 @@
 }
 
 .loc-desc {
-    color: #4a4a4a;
+    color: var(--st-text);
     font-size: 14px;
     line-height: 1.5;
     margin: 0;
@@ -210,16 +209,16 @@
 
 .read-more {
     font-weight: bold;
-    color: #2c2c2c;
+    color: var(--st-text);
     cursor: pointer;
 }
 
 /* --- Directions Button --- */
 .btn-directions {
-    background-color: var(--game-blue);
-    color: white;
-    border: var(--game-border-width) solid var(--game-border-color);
-    border-radius: 16px;
+    background: var(--game-blue);
+    color: var(--ui-on-info);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
     padding: 8px 16px;
     font-size: 13px;
     text-transform: uppercase;
@@ -229,7 +228,7 @@
     align-items: center;
     margin-bottom: 25px;
     min-height: 44px;
-    box-shadow: 0 4px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
@@ -246,7 +245,7 @@
 .section-title {
     font-size: 18px;
     margin: 0 0 15px 0;
-    color: #1a1a1a;
+    color: var(--st-text);
     font-weight: 800;
 }
 
@@ -259,19 +258,19 @@
 .luxury-item {
     display: flex;
     align-items: center;
-    background-color: #f7f8fa;
-    border-radius: 20px;
+    background: var(--st-surface-muted);
+    border-radius: var(--ui-radius-lg);
     padding: 10px 15px;
     gap: 8px;
     font-size: 14px;
-    color: #333;
+    color: var(--st-text);
     font-weight: 600;
     box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
 .luxury-item.active {
-    background-color: #e8f0fe;
-    color: #333;
+    background: var(--ui-info-soft);
+    color: var(--st-text);
 }
 
 .lux-icon {
@@ -280,11 +279,11 @@
 
 /* --- Rating & Reviews --- */
 .review-card {
-    background-color: #f5f5f5;
-    border: 2px solid var(--game-border-color);
-    border-radius: 16px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
     padding: 12px 14px;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     margin-bottom: 10px;
 }
 
@@ -309,7 +308,7 @@
 .reviewer-name {
     margin: 0 0 3px 0;
     font-size: 15px;
-    color: #333;
+    color: var(--st-text);
 }
 
 .review-meta {
@@ -320,18 +319,18 @@
 }
 
 .stars {
-    color: #f39c12;
+    color: var(--ui-warm-ink);
     letter-spacing: 2px;
 }
 
 .review-time {
-    color: #888;
+    color: var(--st-text-muted);
 }
 
 .btn-options {
     background: none;
     border: none;
-    color: #333;
+    color: var(--st-text);
     cursor: pointer;
     padding: 5px;
 }
@@ -339,7 +338,7 @@
 .review-text {
     margin: 0;
     font-size: 13px;
-    color: #666;
+    color: var(--st-text-muted);
     line-height: 1.5;
 }
 
@@ -349,7 +348,7 @@
     width: 100%;
     padding: 12px 16px;
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    background: var(--st-surface);
+    background: var(--ui-card);
     box-sizing: border-box;
     display: flex;
     justify-content: center;
@@ -358,16 +357,16 @@
 
 .btn-write-review {
     width: 100%;
-    background-color: var(--game-orange);
-    color: white;
-    border: var(--game-border-width) solid var(--game-border-color);
-    border-radius: 16px;
+    background: var(--game-orange);
+    color: var(--ui-on-warm);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
     padding: 12px;
     font-size: 15px;
     text-transform: uppercase;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 4px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     transition: transform 0.1s ease, box-shadow 0.1s ease;
     min-height: 44px;
 }
@@ -399,11 +398,11 @@
 .map-overlay-sheet {
     width: 100%;
     max-width: 480px;
-    background: #fff;
-    border: var(--game-border-width) solid var(--game-border-color);
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-bottom: none;
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
+    border-top-left-radius: var(--ui-radius-lg);
+    border-top-right-radius: var(--ui-radius-lg);
     overflow: hidden;
     box-shadow: 0 -4px 30px rgba(0,0,0,0.25);
     animation: slideUpSheet 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -419,13 +418,13 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px 12px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--st-border);
 }
 
 .map-overlay-title {
     font-size: 16px;
     font-weight: 700;
-    color: #2c3e50;
+    color: var(--st-text);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -436,17 +435,17 @@
     height: 32px;
     border-radius: 50%;
     border: none;
-    background: #f0f0f0;
+    background: var(--st-surface-muted);
     font-size: 16px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #555;
+    color: var(--st-text-muted);
 }
 
 .map-overlay-close:hover {
-    background: #e0e0e0;
+    background: var(--st-surface-muted);
 }
 
 .map-overlay-footer {
@@ -458,10 +457,10 @@
 .map-open-btn {
     flex: 1;
     padding: 12px;
-    border-radius: 12px;
-    border: 2.5px solid var(--game-border-color);
-    background: linear-gradient(135deg, var(--game-blue), var(--game-blue-dark));
-    color: #fff;
+    border-radius: var(--ui-radius-sm);
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: linear-gradient(135deg, var(--game-blue), var(--ui-info-deep));
+    color: var(--ui-on-info);
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
@@ -469,7 +468,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
 }
 
 .map-open-btn:active {
@@ -479,11 +478,11 @@
 
 /* --- Ambassador Section & Items --- */
 .ambassador-section {
-    border: 2.5px solid var(--game-border-color) !important;
-    border-radius: 16px !important;
+    border: var(--ui-bw) solid var(--game-border-color) !important;
+    border-radius: var(--ui-radius) !important;
     padding: 12px !important;
-    background-color: var(--st-surface-muted) !important;
-    box-shadow: 0 4px 0 var(--game-border-color) !important;
+    background: var(--ui-card) !important;
+    box-shadow: var(--ui-lip) !important;
     margin-bottom: 20px !important;
 }
 
@@ -502,10 +501,10 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 10px;
-    background-color: var(--st-surface);
-    border: 2px solid var(--game-border-color);
-    border-radius: 12px;
-    box-shadow: 0 2px 0 var(--game-border-color);
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
+    box-shadow: var(--ui-lip-sm);
 }
 
 .ambassador-avatar {
@@ -525,9 +524,9 @@
     font-size: 11px;
     font-weight: bold;
     color: var(--st-primary);
-    background-color: var(--st-surface-muted);
+    background: var(--st-surface-muted);
     padding: 3px 8px;
-    border-radius: 8px;
+    border-radius: var(--ui-radius-sm);
     border: 1px solid var(--st-border);
 }
 
@@ -537,12 +536,12 @@
     align-items: center;
     gap: 16px;
     background: linear-gradient(135deg, rgba(255, 249, 240, 0.1), rgba(255, 243, 224, 0.15));
-    background-color: var(--st-surface-muted);
-    border-radius: 16px;
+    background: var(--ui-card);
+    border-radius: var(--ui-radius);
     padding: 14px 18px;
     margin-bottom: 16px;
-    border: 2px solid var(--game-border-color);
-    box-shadow: 0 3px 0 var(--game-border-color);
+    border: var(--ui-bw) solid var(--game-border-color);
+    box-shadow: var(--ui-lip);
 }
 
 /* --- Write Review Modal --- */
@@ -559,12 +558,12 @@
 }
 
 .review-modal-sheet {
-    background-color: var(--st-surface);
+    background: var(--ui-card);
     color: var(--st-text);
     width: 100%;
-    border-top-left-radius: 24px;
-    border-top-right-radius: 24px;
-    border: var(--game-border-width) solid var(--game-border-color);
+    border-top-left-radius: var(--ui-radius-lg);
+    border-top-right-radius: var(--ui-radius-lg);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-bottom: none;
     padding: 24px 20px calc(20px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
@@ -583,9 +582,9 @@
 
 .review-textarea {
     width: 100%;
-    border-radius: 12px;
-    border: 2px solid var(--game-border-color);
-    background-color: var(--st-surface-muted);
+    border-radius: var(--ui-radius-sm);
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--st-surface-muted);
     color: var(--st-text);
     padding: 10px 12px;
     font-size: 14px;
@@ -599,14 +598,14 @@
 .btn-modal-cancel {
     flex: 1;
     padding: 12px 0;
-    border-radius: 14px;
-    border: 2.5px solid var(--game-border-color);
-    background-color: var(--st-surface-muted);
+    border-radius: var(--ui-radius);
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-card);
     color: var(--st-text);
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
@@ -618,14 +617,14 @@
 .btn-modal-submit {
     flex: 2;
     padding: 12px 0;
-    border-radius: 14px;
-    border: 2.5px solid var(--game-border-color);
-    background-color: var(--game-green);
-    color: #ffffff;
+    border-radius: var(--ui-radius);
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--game-green);
+    color: var(--ui-on-good);
     font-size: 14px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
@@ -635,7 +634,7 @@
 }
 
 .btn-modal-submit:disabled {
-    background-color: var(--st-border);
+    background: var(--st-border);
     cursor: not-allowed;
     box-shadow: none;
     transform: none;
@@ -658,7 +657,7 @@
 .thumbnail-item {
     width: 42px;
     height: 42px;
-    border-radius: 8px;
+    border-radius: var(--ui-radius-sm);
     background-size: cover;
     background-position: center;
     border: 1px solid rgba(255, 255, 255, 0.5);
@@ -678,7 +677,7 @@
     gap: 4px;
     margin-bottom: 12px;
     font-size: 13px;
-    color: #636e72;
+    color: var(--st-text-muted);
 }
 
 .loc-info-icon {
@@ -686,17 +685,17 @@
 }
 
 .loc-info-icon--blue {
-    color: #0abde3;
+    color: var(--ui-info-ink);
 }
 
 .loc-info-icon--green {
-    color: #00b894;
+    color: var(--ui-good-ink);
 }
 
 /* --- Section Loading / Empty Text --- */
 .section-loading-text {
     font-size: 12px;
-    color: #7f8c8d;
+    color: var(--st-text-muted);
     text-align: center;
     padding: 10px;
 }
@@ -704,14 +703,14 @@
 .section-empty-text {
     text-align: center;
     padding: 12px 0;
-    color: #747d8c;
+    color: var(--st-text-muted);
     font-size: 12px;
     font-weight: bold;
 }
 
 .section-empty-sub {
     font-size: 10px;
-    color: #95a5a6;
+    color: var(--st-text-muted);
     font-weight: normal;
     margin-top: 4px;
 }
@@ -753,13 +752,13 @@
 .rating-big-number {
     font-size: 36px;
     font-weight: 900;
-    color: #f39c12;
+    color: var(--ui-warm-ink);
     line-height: 1;
 }
 
 .rating-count-label {
     font-size: 11px;
-    color: #888;
+    color: var(--st-text-muted);
     margin-top: 2px;
 }
 
@@ -777,31 +776,31 @@
 .rating-bar-label {
     font-size: 11px;
     width: 8px;
-    color: #888;
+    color: var(--st-text-muted);
 }
 
 .rating-bar-star {
     font-size: 11px;
-    color: #f39c12;
+    color: var(--ui-warm-ink);
 }
 
 .rating-bar-track {
     flex: 1;
     height: 6px;
     border-radius: 3px;
-    background: #f0f0f0;
+    background: var(--st-surface-muted);
     overflow: hidden;
 }
 
 .rating-bar-fill {
     height: 100%;
-    background: #f39c12;
+    background: var(--ui-warm);
     border-radius: 3px;
 }
 
 .rating-bar-count {
     font-size: 10px;
-    color: #888;
+    color: var(--st-text-muted);
     width: 16px;
 }
 
@@ -813,11 +812,11 @@
 }
 
 .submit-msg--success {
-    color: #00b894;
+    color: var(--ui-good-ink);
 }
 
 .submit-msg--error {
-    color: #e17055;
+    color: var(--ui-bad-ink);
 }
 
 /* --- Star Picker (Review Modal) --- */
@@ -834,7 +833,7 @@
     border: none;
     cursor: pointer;
     padding: 4px;
-    color: #f39c12;
+    color: var(--ui-warm-ink);
     opacity: 0.3;
     transition: opacity 0.15s;
 }
@@ -849,134 +848,7 @@
     gap: 10px;
 }
 
-
 /* ============================================================
    DARK THEME OVERRIDES FOR LocationDetailScreen
    ============================================================ */
-body.dark-theme .location-detail-container {
-    background-color: var(--st-bg);
-    color: var(--st-text);
-}
 
-body.dark-theme .detail-content {
-    background-color: var(--st-surface);
-    border-color: var(--game-border-color);
-}
-
-body.dark-theme .loc-title {
-    color: var(--st-text);
-}
-
-body.dark-theme .loc-address {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .loc-rating {
-    color: var(--st-text);
-}
-
-body.dark-theme .loc-rating-count {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .detail-banner--empty {
-    background: linear-gradient(145deg, #17243a, #193c48);
-}
-
-body.dark-theme .detail-banner-placeholder {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .loc-match-score {
-    background: #173c4c;
-    color: #72d7f7;
-}
-
-body.dark-theme .loc-desc {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .loc-info-row {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .section-title {
-    color: var(--st-text);
-}
-
-body.dark-theme .section-loading-text {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .section-empty-text {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .section-empty-sub {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .reviewer-name {
-    color: var(--st-text);
-}
-
-body.dark-theme .review-text {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .review-time {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .review-card {
-    background-color: var(--st-surface-muted);
-    border-color: var(--game-border-color);
-}
-
-body.dark-theme .rating-big-number {
-    color: #f39c12;
-}
-
-body.dark-theme .rating-count-label {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .rating-bar-label {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .rating-bar-track {
-    background: var(--st-border);
-}
-
-body.dark-theme .rating-bar-count {
-    color: var(--st-text-muted);
-}
-
-body.dark-theme .banner-btn {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-}
-
-body.dark-theme .bottom-fixed-bar {
-    background: var(--st-surface);
-}
-
-body.dark-theme .map-overlay-sheet {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-    border-color: var(--game-border-color);
-}
-
-body.dark-theme .map-overlay-header {
-    border-bottom-color: var(--st-border);
-}
-
-body.dark-theme .map-overlay-title {
-    color: var(--st-text);
-}
-
-body.dark-theme .map-overlay-close {
-    background: var(--st-surface-muted);
-    color: var(--st-text);
-}

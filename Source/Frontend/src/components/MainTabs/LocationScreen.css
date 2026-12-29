@@ -9,7 +9,7 @@
     padding: 0;
     margin: 0;
     overflow: hidden;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--ui-font);
     border-radius: 0;
 }
 
@@ -36,9 +36,8 @@
     color: var(--st-text);
     line-height: 1.1;
     letter-spacing: -1px;
-    -webkit-text-stroke: 0.5px var(--st-surface);
-    text-shadow: 1.5px 1.5px 0 var(--st-surface);
-    font-family: 'Fredoka', sans-serif;
+    text-shadow: 0 0 3px var(--st-surface), 0 0 3px var(--st-surface), 0 0 10px var(--st-surface), 0 0 14px var(--st-surface);
+    font-family: var(--ui-font-head);
 }
 
 .map-title-sub {
@@ -50,9 +49,9 @@
     color: var(--st-text);
     margin-top: 4px;
     letter-spacing: 1px;
-    background-color: var(--st-surface);
+    background: var(--ui-card);
     padding: 2px 8px;
-    border-radius: 8px;
+    border-radius: var(--ui-radius-sm);
     border: 1.5px solid var(--game-border-color);
     width: fit-content;
 }
@@ -60,7 +59,7 @@
 .dot-blue {
     width: 6px;
     height: 6px;
-    background-color: #3b82f6;
+    background: var(--ui-info);
     border-radius: 50%;
     display: inline-block;
 }
@@ -74,13 +73,13 @@
 .map-circle-btn {
     width: 44px;
     height: 44px;
-    background: var(--st-surface);
-    border: 2.5px solid var(--game-border-color);
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     color: var(--st-text);
     cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
@@ -101,13 +100,13 @@
     right: 20px;
     width: 50px;
     height: 50px;
-    background: var(--st-surface);
-    border: 2.5px solid var(--game-border-color);
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     cursor: pointer;
     z-index: 10;
     transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
@@ -124,23 +123,23 @@
 
 .placeholder-screen {
     padding: 20px;
-    background-color: var(--st-bg);
+    background: var(--st-bg);
     min-height: 100%;
 }
 
 .map-search-result-item {
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: var(--ui-radius-sm);
     border: 1.5px solid var(--st-border);
     cursor: pointer;
     fontSize: 13px;
     font-weight: 600;
     color: var(--st-text);
-    background-color: var(--st-surface-muted);
+    background: var(--st-surface-muted);
     transition: background-color 0.2s, color 0.2s;
 }
 
 .map-search-result-item:hover {
-    background-color: var(--game-yellow) !important;
-    color: #2c3e50 !important;
+    background: var(--game-yellow) !important;
+    color: var(--ui-on-accent) !important;
 }

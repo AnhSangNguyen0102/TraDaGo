@@ -1,6 +1,7 @@
 // Age-group UI themes.
-// The active theme is written to <body data-age-theme="..."> and all visual
-// differences live in theme/age-themes.css, so components stay theme-agnostic.
+// The active theme is written to <body data-age-theme="...">. Colours, shapes and fonts
+// are tokens in theme/tokens.css, extra touches live in theme/age-themes.css, so
+// components stay theme-agnostic.
 
 import { useEffect, useState } from 'react';
 import { storageGet, storageSet } from '../platform/storage';
@@ -10,29 +11,29 @@ export const AGE_THEMES = [
         id: 'kids',
         name: 'Hoạt hình dễ thương',
         ageLabel: 'Trẻ em · Học sinh (6–12)',
-        description: 'Trời xanh, đồi cỏ, thẻ đám mây, màu tươi sáng.',
-        swatches: ['#4fc3f7', '#ffd54f', '#7cb342', '#ff9f1a'],
+        description: 'Trời xanh, hồ núi, viền đậm và màu tươi sáng.',
+        swatches: ['#3fb2f3', '#ffd23f', '#6fb944', '#ff9f1c'],
     },
     {
         id: 'teen',
         name: 'Hiện đại & Pop',
         ageLabel: 'Thanh thiếu niên (13–17)',
-        description: 'Neon rực rỡ, viền đen kiểu truyện tranh, sticker vui.',
-        swatches: ['#141a3a', '#00e5ff', '#ff2d95', '#ffe600'],
+        description: 'Bản đồ đêm, thẻ kính tối và viền neon phát sáng.',
+        swatches: ['#211d4d', '#38bdf8', '#ff4d94', '#fbbf3a'],
     },
     {
         id: 'jungle',
         name: 'Rừng xanh phiêu lưu',
         ageLabel: 'Mọi lứa tuổi',
         description: 'Khung gỗ, giấy da, dây leo – đậm chất game phiêu lưu.',
-        swatches: ['#2e7d32', '#8d5a32', '#f3dfb4', '#ff8c1a'],
+        swatches: ['#4d7c2d', '#6b4423', '#f6e6c1', '#fb8500'],
     },
     {
         id: 'adult',
         name: 'Lịch sử & Thiên nhiên',
         ageLabel: 'Người lớn (18–54)',
         description: 'Tranh thủy mặc, tre trúc, gỗ và giấy dó – trang nhã.',
-        swatches: ['#4f5d43', '#efe9dc', '#6b4a2f', '#c8a96a'],
+        swatches: ['#345e45', '#f6ecd4', '#5c3d28', '#c5a059'],
     },
     {
         id: 'senior',
@@ -68,8 +69,11 @@ export const setAgeTheme = async (id) => {
 
 export const initAgeTheme = async () => {
     // Apply the default synchronously-ish to avoid a flash of the wrong theme.
+    // (localStorage answers at once on the web; native storage only later)
     if (!document.body.hasAttribute('data-age-theme')) {
-        document.body.setAttribute('data-age-theme', DEFAULT_AGE_THEME);
+        let early = null;
+        try { early = window.localStorage.getItem(STORAGE_KEY); } catch { /* storage blocked */ }
+        document.body.setAttribute('data-age-theme', isValid(early) ? early : DEFAULT_AGE_THEME);
     }
     const saved = await storageGet(STORAGE_KEY);
     return applyAgeTheme(saved || DEFAULT_AGE_THEME);

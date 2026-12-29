@@ -7,10 +7,10 @@
     max-width: 48rem; /* ~768px */
     margin: 0 auto;
     padding: calc(2rem + env(safe-area-inset-top, 0px)) 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
-    background-color: #ffffff;
+    background: var(--ui-card);
     border-radius: 0.5rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--st-border);
     box-sizing: border-box;
     overflow-y: auto;
     overflow-x: hidden;
@@ -24,7 +24,7 @@
     margin-bottom: 1rem;
     background: transparent;
     border: none;
-    color: #2563eb;
+    color: var(--ui-info-ink);
     cursor: pointer;
     font-weight: 700;
 }
@@ -33,7 +33,7 @@
     font-size: 1.5rem;
     font-weight: bold;
     text-align: center;
-    color: #2563eb; /* Màu xanh blue-600 */
+    color: var(--ui-info-ink); /* Màu xanh blue-600 */
     margin-bottom: 1.5rem;
 }
 
@@ -44,19 +44,19 @@
 }
 
 .alert-success {
-    background-color: #d1fae5;
-    color: #047857;
+    background: var(--ui-good-soft);
+    color: var(--ui-good-ink);
 }
 
 .alert-error {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background: var(--ui-bad-soft);
+    color: var(--ui-bad-ink);
 }
 
 .form-section-title {
     font-size: 1.125rem;
     font-weight: 600;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--st-border);
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
     display: flex;
@@ -72,14 +72,14 @@
     display: block;
     font-size: 0.875rem;
     font-weight: 500;
-    color: #374151;
+    color: var(--st-text);
     margin-bottom: 0.25rem;
 }
 
 .form-control {
     width: 100%;
     padding: 0.5rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--st-border);
     border-radius: 0.375rem;
     box-sizing: border-box; /* Đảm bảo input không bị tràn viền */
 }
@@ -91,8 +91,8 @@ textarea.form-control {
 
 .form-control:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 1px #3b82f6;
+    border-color: var(--ui-info);
+    box-shadow: 0 0 0 1px var(--ui-info);
 }
 
 /* Chia 2 cột cho phần thời gian/giá */
@@ -113,31 +113,31 @@ textarea.form-control {
     align-items: center;
     gap: 0.45rem;
     padding: 0.6rem 0.7rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--st-border);
     border-radius: 0.5rem;
-    background: #f9fafb;
+    background: var(--st-surface-muted);
     font-size: 0.875rem;
-    color: #374151;
+    color: var(--st-text);
     cursor: pointer;
 }
 
 .choice-pill input {
-    accent-color: #2563eb;
+    accent-color: var(--ui-primary);
 }
 
 .form-help {
     display: block;
     margin-top: 0.35rem;
-    color: #6b7280;
+    color: var(--st-text-muted);
     font-size: 0.8rem;
 }
 
 .gps-panel {
     margin-bottom: 1rem;
     padding: 1rem;
-    border: 1px solid #bfdbfe;
+    border: 1px solid color-mix(in srgb, var(--ui-info) 45%, transparent);
     border-radius: 0.5rem;
-    background: #eff6ff;
+    background: var(--st-surface-muted);
 }
 
 .gps-panel-header {
@@ -155,12 +155,12 @@ textarea.form-control {
 }
 
 .gps-panel-header strong {
-    color: #1d4ed8;
+    color: var(--ui-info-ink);
     font-size: 0.95rem;
 }
 
 .gps-panel-header span {
-    color: #475569;
+    color: var(--st-text-muted);
     font-size: 0.8rem;
     line-height: 1.35;
 }
@@ -168,11 +168,11 @@ textarea.form-control {
 .gps-btn {
     flex-shrink: 0;
     min-height: 38px;
-    border: 1px solid #2563eb;
+    border: 1px solid var(--ui-info);
     border-radius: 0.45rem;
     padding: 0 0.75rem;
-    background: #2563eb;
-    color: #ffffff;
+    background: var(--ui-info);
+    color: var(--ui-on-info);
     font-weight: 700;
     cursor: pointer;
 }
@@ -185,22 +185,22 @@ textarea.form-control {
 .submit-btn {
     width: 100%;
     padding: 0.75rem 1rem;
-    color: white;
+    color: var(--ui-on-info);
     font-weight: bold;
     border-radius: 0.375rem;
     border: none;
     cursor: pointer;
-    background-color: #2563eb;
+    background: var(--ui-info);
     transition: background-color 0.2s;
     margin-top: 1.5rem;
 }
 
 .submit-btn:hover {
-    background-color: #1d4ed8;
+    background: var(--ui-info);
 }
 
 .submit-btn:disabled {
-    background-color: #9ca3af;
+    background: var(--st-text-muted);
     cursor: not-allowed;
 }
 
@@ -233,10 +233,10 @@ textarea.form-control {
     min-width: 0;
     height: 40px; /* matches .form-control height */
     padding: 0.5rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--st-border);
     border-radius: 0.375rem;
-    background-color: #ffffff;
-    color: #374151;
+    background: var(--ui-card);
+    color: var(--st-text);
     font-size: 0.875rem;
     display: flex;
     align-items: center;
@@ -267,7 +267,7 @@ textarea.form-control {
 }
 
 .register-compact-time:focus-within {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 1px #3b82f6;
+    border-color: var(--ui-info);
+    box-shadow: 0 0 0 1px var(--ui-info);
 }
 

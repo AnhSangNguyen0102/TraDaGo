@@ -178,7 +178,6 @@ const BIOMES = {
         decor: { tent: [7.4, 1.0], telescope: [8.4, 3.0], balloon: [-5.8, 6.2, -2.8] },
         traffic: { cars: 10, boats: 0, lakeBoats: 2 },
         clouds: 5,
-        lowClouds: true,
     },
 
     delta: {

@@ -21,23 +21,23 @@ const showCustomDialog = (title, message, isConfirm, options = {}) => {
         overlay.style.left = '0';
         overlay.style.width = '100vw';
         overlay.style.height = '100vh';
-        overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.6)';
+        overlay.style.backgroundColor = 'var(--ui-scrim)';
         overlay.style.backdropFilter = 'blur(4px)';
         overlay.style.display = 'flex';
         overlay.style.alignItems = 'center';
         overlay.style.justifyContent = 'center';
         overlay.style.zIndex = '999999';
-        overlay.style.fontFamily = "'Be Vietnam Pro', 'Inter', -apple-system, sans-serif";
+        overlay.style.fontFamily = 'var(--ui-font)';
 
         // Modal container
         const container = document.createElement('div');
-        container.style.backgroundColor = '#ffffff';
-        container.style.border = '4px solid #000000';
-        container.style.boxShadow = '8px 8px 0px #000000';
+        container.style.background = 'var(--ui-card)';
+        container.style.border = 'var(--ui-bw) solid var(--game-border-color)';
+        container.style.boxShadow = 'var(--ui-lip-lg)';
         container.style.padding = '24px';
         container.style.width = '90%';
         container.style.maxWidth = '420px';
-        container.style.borderRadius = '0px';
+        container.style.borderRadius = 'var(--ui-radius-lg)';
         container.style.transform = 'translateY(10px)';
         container.style.transition = 'transform 0.15s ease-out';
         
@@ -47,10 +47,10 @@ const showCustomDialog = (title, message, isConfirm, options = {}) => {
         titleEl.style.margin = '0 0 16px 0';
         titleEl.style.fontSize = '20px';
         titleEl.style.fontWeight = '800';
-        titleEl.style.color = '#000000';
-        titleEl.style.borderBottom = '3px solid #000000';
+        titleEl.style.color = 'var(--ui-title)';
+        titleEl.style.borderBottom = '1px solid var(--st-border)';
         titleEl.style.paddingBottom = '8px';
-        titleEl.style.textTransform = 'uppercase';
+        titleEl.style.fontFamily = 'var(--ui-font-head)';
         container.appendChild(titleEl);
 
         // Message
@@ -59,7 +59,7 @@ const showCustomDialog = (title, message, isConfirm, options = {}) => {
         messageEl.style.margin = '0 0 24px 0';
         messageEl.style.fontSize = '15px';
         messageEl.style.lineHeight = '1.6';
-        messageEl.style.color = '#1a1a1a';
+        messageEl.style.color = 'var(--st-text)';
         messageEl.style.fontWeight = '500';
         container.appendChild(messageEl);
 
@@ -75,33 +75,27 @@ const showCustomDialog = (title, message, isConfirm, options = {}) => {
             btn.style.padding = '10px 20px';
             btn.style.fontSize = '14px';
             btn.style.fontWeight = '800';
-            btn.style.textTransform = 'uppercase';
-            btn.style.border = '3px solid #000000';
-            btn.style.borderRadius = '0px';
-            btn.style.boxShadow = '4px 4px 0px #000000';
+            btn.style.border = 'var(--ui-bw) solid var(--game-border-color)';
+            btn.style.borderRadius = 'var(--ui-radius-sm)';
+            btn.style.boxShadow = 'var(--ui-lip)';
             btn.style.cursor = 'pointer';
             btn.style.transition = 'all 0.1s ease';
-            btn.style.fontFamily = "'Be Vietnam Pro', 'Inter', -apple-system, sans-serif";
+            btn.style.fontFamily = 'var(--ui-font)';
             
-            if (isPrimary) {
-                btn.style.backgroundColor = '#FFD200';
-                btn.style.color = '#000000';
-            } else {
-                btn.style.backgroundColor = '#ffffff';
-                btn.style.color = '#000000';
-            }
+            btn.style.background = isPrimary ? 'linear-gradient(180deg, var(--ui-accent), var(--ui-accent-deep))' : 'var(--ui-card)';
+            btn.style.color = isPrimary ? 'var(--ui-on-accent)' : 'var(--st-text)';
 
             btn.addEventListener('mousedown', () => {
-                btn.style.transform = 'translate(2px, 2px)';
-                btn.style.boxShadow = '2px 2px 0px #000000';
+                btn.style.transform = 'translateY(2px)';
+                btn.style.boxShadow = 'var(--ui-lip-sm)';
             });
             btn.addEventListener('mouseup', () => {
-                btn.style.transform = 'translate(0px, 0px)';
-                btn.style.boxShadow = '4px 4px 0px #000000';
+                btn.style.transform = '';
+                btn.style.boxShadow = 'var(--ui-lip)';
             });
             btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0px, 0px)';
-                btn.style.boxShadow = '4px 4px 0px #000000';
+                btn.style.transform = '';
+                btn.style.boxShadow = 'var(--ui-lip)';
             });
             btn.addEventListener('click', onClick);
             return btn;
@@ -209,23 +203,23 @@ export const showToast = (message, type = 'info', duration = 3000) => {
     if (!message || typeof document === 'undefined') return;
 
     const colors = {
-        info:    { bg: '#1e3a5f', border: '#3498db', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' },
-        success: { bg: '#1a472a', border: '#2ecc71', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ecc71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>' },
-        error:   { bg: '#4a1020', border: '#e74c3c', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>' },
-        warning: { bg: '#4a3000', border: '#f39c12', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f39c12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' },
+        info:    { border: 'var(--ui-info)', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ui-info-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>' },
+        success: { border: 'var(--ui-good)', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ui-good-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>' },
+        error:   { border: 'var(--ui-bad)', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ui-bad-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>' },
+        warning: { border: 'var(--ui-warm)', icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ui-warm-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; display: block;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' },
     };
-    const { bg, border, icon } = colors[type] || colors.info;
+    const { border, icon } = colors[type] || colors.info;
 
     const toast = document.createElement('div');
     toast.style.cssText = `
-        background: ${bg};
+        background: var(--ui-card);
         border: 2px solid ${border};
-        border-radius: 12px;
+        border-radius: var(--ui-radius-sm);
         padding: 12px 16px;
-        color: #fff;
+        color: var(--st-text);
         font-size: 14px;
         font-weight: 600;
-        font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+        font-family: var(--ui-font);
         line-height: 1.4;
         box-shadow: 0 4px 20px rgba(0,0,0,0.35);
         pointer-events: auto;

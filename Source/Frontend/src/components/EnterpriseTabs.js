@@ -769,7 +769,7 @@ const EnterpriseTabs = ({ user, onLogout, onOpenLocationRegister, initialTab = '
                             Địa điểm áp dụng (Chọn 1 hoặc nhiều) *
                             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '6px' }}>
                                 {locations.filter(loc => true).map(loc => ( // Lọc các địa điểm ACTIVE nếu cần
-                                    <label key={loc.location_id} style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '6px', cursor: 'pointer', background: '#f8fafc', padding: '6px 12px', borderRadius: '20px', border: '1px solid #cbd5e1', fontWeight: 'normal' }}>
+                                    <label key={loc.location_id} style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '6px', cursor: 'pointer', background: 'var(--st-surface-muted)', padding: '6px 12px', borderRadius: '20px', border: '1px solid var(--st-border)', fontWeight: 'normal' }}>
                                         <input 
                                             type="checkbox" 
                                             style={{ minWidth: 'auto', minHeight: 'auto', width: 'auto' }}
@@ -881,7 +881,7 @@ const EnterpriseTabs = ({ user, onLogout, onOpenLocationRegister, initialTab = '
                 <div className="enterprise-card-list">
                     {vouchers.map((voucher) => (
                         <article className="enterprise-campaign-card" key={voucher.voucher_id} style={{flexDirection: 'row', alignItems: 'center'}}>
-                            <div style={{width: '70px', height: '70px', flexShrink: 0, borderRadius: '12px', overflow: 'hidden', border: '1px solid #e2e8f0'}}>
+                            <div style={{width: '70px', height: '70px', flexShrink: 0, borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--st-border)'}}>
                                 <img src={voucher.image_url || 'https://via.placeholder.com/100?text=Voucher'} alt={voucher.title} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
                             </div>
                             <div style={{flex: 1, minWidth: 0}}>

@@ -558,7 +558,7 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
           <ArrowLeft size={16} /> Rời Thử Thách
         </button>
         <span className="header-title-gami" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <Gamepad2 size={18} style={{ color: '#0abde3' }} /> CHINH PHỤC CỘT MỐC
+          <Gamepad2 size={18} style={{ color: 'var(--ui-info-ink)' }} /> CHINH PHỤC CỘT MỐC
         </span>
       </div>
 
@@ -590,7 +590,7 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
             <div className="gps-status-box">
               <div className="gps-status-header">
                 <h4 style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Radio size={16} style={{ color: '#0abde3' }} /> SÓNG ĐỊNH VỊ GPS THỜI GIAN THỰC
+                  <Radio size={16} style={{ color: 'var(--ui-info-ink)' }} /> SÓNG ĐỊNH VỊ GPS THỜI GIAN THỰC
                 </h4>
                 <span className={`gps-pill ${loading ? 'loading' : isWithinRadius ? 'valid' : 'invalid'}`}>
                   {loading ? 'Đang tìm GPS' : isWithinRadius ? 'Đã vào phạm vi' : 'Chưa đến điểm'}
@@ -682,7 +682,7 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
 
         {task.task_type === 'QA' && (
           <div className="camera-interact-box" style={{ gap: '15px' }}>
-            <h4 style={{ color: '#34d399', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <h4 style={{ color: 'var(--ui-good-ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <HelpCircle size={18} /> TRẢ LỜI CÂU HỎI TRẮC NGHIỆM KHÁM PHÁ
             </h4>
             <p style={{ fontSize: '15px', fontWeight: 'bold', lineHeight: '1.4' }}>{task.question}</p>
@@ -712,10 +712,10 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
 
         {task.task_type === 'QR' && (
           <div className="camera-interact-box">
-            <h4 style={{ color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <h4 style={{ color: 'var(--ui-accent-ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <QrCode size={18} /> QUÉT MÃ QR XÁC THỰC HIỆN DIỆN
             </h4>
-            <p style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '10px' }}>
+            <p style={{ fontSize: '12px', color: 'var(--st-text-muted)', marginBottom: '10px' }}>
               Hướng camera vào QR code hoặc nhập mã định danh:
             </p>
 
@@ -730,7 +730,7 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
               </div>
             )}
 
-            <div style={{ textAlign: 'center', margin: '15px 0', color: '#94a3b8', fontSize: '12px' }}>
+            <div style={{ textAlign: 'center', margin: '15px 0', color: 'var(--st-text-muted)', fontSize: '12px' }}>
               Hoặc nhập tay:
             </div>
 
@@ -740,8 +740,8 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
               value={qrTokenInput}
               onChange={(e) => setQrTokenInput(e.target.value)}
               style={{
-                width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)',
-                backgroundColor: 'rgba(0,0,0,0.3)', color: '#fff', fontSize: '14px', boxSizing: 'border-box'
+                width: '100%', padding: '12px', borderRadius: '12px', border: '1px solid var(--st-border)',
+                backgroundColor: 'var(--st-surface-muted)', color: 'var(--st-text)', fontSize: '14px', boxSizing: 'border-box'
               }}
             />
             {submitError && <div className="submit-error-banner" style={{ width: '100%', marginTop: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}><AlertTriangle size={14} /> {submitError}</div>}
@@ -762,7 +762,7 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
         <div className="success-gami-modal">
           <div className="modal-card">
             <div className="badge-3d-hexagon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Trophy size={40} style={{ color: '#fbc531' }} />
+              <Trophy size={40} style={{ color: 'var(--ui-accent-ink)' }} />
             </div>
             <h2>THỬ THÁCH HOÀN THÀNH!</h2>
             <p className="success-congrats-msg">{successData?.message}</p>
@@ -774,13 +774,13 @@ export const TaskDetail = ({ task, userId, itineraryId, onBack, onCompleteSucces
               {successData?.coin_rewarded > 0 && (
                 <div className="reward-score-pill">
                   <span className="score-label">THƯỞNG XU</span>
-                  <span className="score-val" style={{ color: '#fbc531' }}>+{successData.coin_rewarded} Xu</span>
+                  <span className="score-val" style={{ color: 'var(--ui-accent-ink)' }}>+{successData.coin_rewarded} Xu</span>
                 </div>
               )}
               <div className="reward-score-pill">
                 <span className="score-label">ĐỘ CHÍNH XÁC</span>
                 <span className="score-val" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  {successData?.confidence_score}% <Flame size={14} style={{ color: '#ff7f50' }} />
+                  {successData?.confidence_score}% <Flame size={14} style={{ color: 'var(--ui-warm-ink)' }} />
                 </span>
               </div>
             </div>

@@ -167,7 +167,7 @@ const HistoryScreen = ({ onBack }) => {
                 </div>
             ) : filteredHistory.length === 0 ? (
                 <div className="empty-state">
-                    <Search size={32} style={{ marginBottom: '10px', color: '#a4b0be' }} />
+                    <Search size={32} style={{ marginBottom: '10px', color: 'var(--st-text-muted)' }} />
                     <p>Không tìm thấy hành trình nào khớp với bộ lọc.</p>
                     {(filterStatus !== 'ALL' || filterDate !== '') && (
                         <button className="reset-filter-btn" onClick={() => { setFilterStatus('ALL'); setFilterDate(''); }}>

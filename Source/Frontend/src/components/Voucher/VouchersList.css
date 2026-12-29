@@ -5,10 +5,10 @@
 
 .voucher-item-card {
   position: relative;
-  border: 2px solid var(--st-border, #dbe3ee);
-  border-radius: 18px;
+  border: 2px solid var(--st-border, color-mix(in srgb, var(--ui-info) 45%, transparent));
+  border-radius: var(--ui-radius);
   padding: 10px;
-  background-color: var(--st-surface);
+  background: var(--ui-card);
   box-shadow: 0 8px 22px rgba(36, 52, 71, 0.08);
   color: var(--st-text);
   display: flex;
@@ -25,7 +25,7 @@
   top: 12px;
   bottom: 12px;
   left: 102px;
-  border-left: 1px dashed var(--st-border, #dbe3ee);
+  border-left: 1px dashed var(--st-border, color-mix(in srgb, var(--ui-info) 45%, transparent));
 }
 
 .voucher-item-card:active {
@@ -35,7 +35,7 @@
 
 .voucher-item-card.disabled {
   opacity: 0.6;
-  background-color: var(--st-surface-muted);
+  background: var(--st-surface-muted);
   box-shadow: none;
   border-color: var(--st-border);
   cursor: not-allowed;
@@ -44,11 +44,11 @@
 .voucher-item-img-container {
   width: 80px;
   height: 88px;
-  border-radius: 14px;
+  border-radius: var(--ui-radius);
   border: 0;
   overflow: hidden;
   flex-shrink: 0;
-  background: linear-gradient(145deg, #fff4d6, #ffd979);
+  background: linear-gradient(145deg, var(--ui-accent-soft), var(--ui-accent));
   color: #c77700;
   display: flex;
   align-items: center;
@@ -96,7 +96,7 @@
 }
 
 .voucher-cost b {
-  color: #e67e22;
+  color: var(--ui-warm-ink);
 }
 
 .voucher-stock {
@@ -126,17 +126,17 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  border-radius: 22px;
+  border-radius: var(--ui-radius-lg);
   padding: 18px;
-  color: #fff;
-  background: linear-gradient(135deg, #1455d9, #2094f3);
+  color: var(--ui-on-info);
+  background: linear-gradient(135deg, var(--ui-info), var(--ui-info-deep));
   box-shadow: 0 12px 30px rgba(30, 144, 255, 0.25);
 }
 
 .voucher-wallet-hero-icon {
   width: 54px;
   height: 54px;
-  border-radius: 18px;
+  border-radius: var(--ui-radius);
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.18);
@@ -177,10 +177,10 @@
 .voucher-empty-state,
 .voucher-state-card {
   min-height: 120px;
-  border: 1.5px dashed var(--st-border, #cbd5e1);
-  background: var(--st-surface-muted, #f8fafc);
-  border-radius: 18px;
-  color: var(--st-text-muted, #64748b);
+  border: 1.5px dashed var(--st-border);
+  background: var(--st-surface-muted);
+  border-radius: var(--ui-radius);
+  color: var(--st-text-muted);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -196,15 +196,15 @@
 }
 
 .voucher-state-card--error {
-  color: #c0392b;
-  background: #fff3f2;
+  color: var(--ui-bad-ink);
+  background: var(--st-surface-muted);
 }
 
 .voucher-detail-box {
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--ui-radius-lg);
   padding: 20px;
-  background-color: var(--st-surface);
+  background: var(--ui-card);
   text-align: left;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
 }
@@ -227,7 +227,7 @@
 .voucher-detail-discount {
   font-size: 24px;
   font-weight: 900;
-  color: #e67e22;
+  color: var(--ui-warm-ink);
   margin-bottom: 12px;
 }
 
@@ -247,8 +247,4 @@
   font-weight: 700;
   color: var(--st-text);
   margin-bottom: 6px;
-}
-
-body.dark-theme .voucher-wallet-hero {
-  background: linear-gradient(135deg, #17428d, #1769aa);
 }

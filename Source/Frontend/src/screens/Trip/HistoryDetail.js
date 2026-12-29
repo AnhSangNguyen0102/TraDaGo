@@ -104,9 +104,9 @@ const HistoryDetail = ({ itineraryId, onBack }) => {
                                             </div>
                                             <p style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', margin: '5px 0 0' }}>
                                                 {stop.status === 'COMPLETED' ? (
-                                                    <><CheckCircle2 size={14} style={{ color: '#2ed573' }} /> Đã ghé thăm</>
+                                                    <><CheckCircle2 size={14} style={{ color: 'var(--ui-good-ink)' }} /> Đã ghé thăm</>
                                                 ) : (
-                                                    <><Circle size={14} style={{ color: '#a4b0be' }} /> Chưa ghé thăm</>
+                                                    <><Circle size={14} style={{ color: 'var(--st-text-muted)' }} /> Chưa ghé thăm</>
                                                 )}
                                             </p>
                                         </div>

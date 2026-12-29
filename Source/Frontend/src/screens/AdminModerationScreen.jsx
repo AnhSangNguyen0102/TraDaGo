@@ -268,18 +268,18 @@ export default function AdminModerationScreen({ onBack }) {
                     <div className="admin-list approved-locations-list">
                         {filteredApprovedLocations.map((loc) => (
                             <div className="admin-list-item approved-location-item" key={loc.location_id} style={{ pointerEvents: 'none', cursor: 'default' }}>
-                                <span className="admin-item-icon approved-icon" style={{ background: '#dbeafe', color: '#2563eb' }}><MapPin size={18} /></span>
+                                <span className="admin-item-icon approved-icon" style={{ background: 'var(--ui-info-soft)', color: 'var(--ui-info-ink)' }}><MapPin size={18} /></span>
                                 <span className="admin-list-copy">
-                                    <strong style={{ fontSize: '1rem', color: '#1e293b' }}>{loc.location_name}</strong>
-                                    <small style={{ marginTop: '4px', color: '#64748b', display: 'block' }}>
-                                        <span className="location-coord-badge" style={{ background: '#f1f5f9', padding: '2px 6px', borderRadius: '4px', display: 'inline-block', fontSize: '0.8rem', fontWeight: '500', color: '#475569' }}>
+                                    <strong style={{ fontSize: '1rem', color: 'var(--st-text)' }}>{loc.location_name}</strong>
+                                    <small style={{ marginTop: '4px', color: 'var(--st-text-muted)', display: 'block' }}>
+                                        <span className="location-coord-badge" style={{ background: 'var(--st-surface-muted)', padding: '2px 6px', borderRadius: '4px', display: 'inline-block', fontSize: '0.8rem', fontWeight: '500', color: 'var(--st-text-muted)' }}>
                                             GPS: {loc.latitude?.toFixed(6)}, {loc.longitude?.toFixed(6)}
                                         </span>
                                     </small>
-                                    <small style={{ marginTop: '4px', color: '#475569', display: 'block', fontSize: '0.85rem' }}>
+                                    <small style={{ marginTop: '4px', color: 'var(--st-text-muted)', display: 'block', fontSize: '0.85rem' }}>
                                         <strong>Địa chỉ:</strong> {loc.address}
                                     </small>
-                                    <small style={{ marginTop: '2px', color: '#64748b', display: 'block', fontSize: '0.8rem' }}>
+                                    <small style={{ marginTop: '2px', color: 'var(--st-text-muted)', display: 'block', fontSize: '0.8rem' }}>
                                         <strong>Giờ mở cửa:</strong> {loc.open_time} - {loc.close_time}
                                     </small>
                                 </span>
@@ -1047,7 +1047,7 @@ export default function AdminModerationScreen({ onBack }) {
                             <button type="button" onClick={() => setReportedPostModal(null)}><X size={18} /></button>
                         </div>
                         <div style={{ marginBottom: '16px' }}>
-                            <p style={{ color: '#ef4444', fontWeight: '500', marginBottom: '8px' }}>
+                            <p style={{ color: 'var(--ui-bad-ink)', fontWeight: '500', marginBottom: '8px' }}>
                                 Lý do báo cáo: {reportedPostModal.report.content.split('Reason: ')[1] || 'Không rõ'}
                             </p>
                             <div className="post-card cartoon-card" style={{ pointerEvents: 'none', transform: 'scale(0.95)', transformOrigin: 'top center' }}>
@@ -1059,11 +1059,11 @@ export default function AdminModerationScreen({ onBack }) {
                                     />
                                     <div>
                                         <h4 style={{ margin: 0, fontSize: '0.9rem' }}>{reportedPostModal.postDetails.author_name}</h4>
-                                        <small style={{ color: '#64748b', fontSize: '0.75rem' }}>{new Date(reportedPostModal.postDetails.created_at).toLocaleDateString('vi-VN')}</small>
+                                        <small style={{ color: 'var(--st-text-muted)', fontSize: '0.75rem' }}>{new Date(reportedPostModal.postDetails.created_at).toLocaleDateString('vi-VN')}</small>
                                     </div>
                                 </div>
                                 <div className="post-card-body" style={{ marginTop: '12px' }}>
-                                    <p style={{ fontSize: '0.9rem', marginBottom: '8px', color: '#334155' }}>{reportedPostModal.postDetails.caption}</p>
+                                    <p style={{ fontSize: '0.9rem', marginBottom: '8px', color: 'var(--st-text)' }}>{reportedPostModal.postDetails.caption}</p>
                                     {reportedPostModal.postDetails.image_url && (
                                         <img 
                                             src={reportedPostModal.postDetails.image_url.split('|')[0]} 

@@ -5,14 +5,13 @@
     height: 100%;
     min-height: 100%;
     width: 100%;
-    background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
     padding: 20px;
     box-sizing: border-box;
 }
 
 .tutorial-card {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
+    background: color-mix(in srgb, var(--st-surface) 95%, transparent);
+    border-radius: var(--ui-radius-lg);
     padding: 40px 30px;
     width: 100%;
     max-width: 400px;
@@ -32,7 +31,7 @@
 .tutorial-icon-wrapper {
     width: 100px;
     height: 100px;
-    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    background: linear-gradient(135deg, var(--st-surface) 0%, var(--st-surface-muted) 100%);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -46,7 +45,7 @@
 }
 
 .tutorial-title {
-    color: #1a2980;
+    color: var(--ui-info-ink);
     font-size: 22px;
     font-weight: 700;
     margin-bottom: 15px;
@@ -54,7 +53,7 @@
 }
 
 .tutorial-desc {
-    color: #555;
+    color: var(--st-text-muted);
     font-size: 15px;
     line-height: 1.6;
     margin-bottom: 30px;
@@ -71,13 +70,13 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background-color: #ddd;
+    background: var(--st-surface-muted);
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .tutorial-dot.active {
-    background-color: #26d0ce;
+    background: var(--ui-info);
     width: 25px;
     border-radius: 5px;
 }
@@ -86,9 +85,9 @@
     width: 100%;
     padding: 14px;
     border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
-    color: white;
+    border-radius: var(--ui-radius-sm);
+    background: linear-gradient(135deg, var(--ui-info) 0%, var(--ui-info-deep) 100%);
+    color: var(--ui-on-info);
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;

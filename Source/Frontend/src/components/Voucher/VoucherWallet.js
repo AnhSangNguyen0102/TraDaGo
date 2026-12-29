@@ -94,7 +94,7 @@ const VoucherWallet = () => {
                                     
                                     {/* Gom Mã (Code) và Hạn sử dụng xuống chung 1 dòng */}
                                     <div className="voucher-cost">
-                                        Mã: <b style={{color: '#e67e22'}}>{item.voucher.code}</b> | HSD: <b>{new Date(item.voucher.end_date).toLocaleDateString('vi-VN')}</b>
+                                        Mã: <b style={{color: 'var(--ui-warm-ink)'}}>{item.voucher.code}</b> | HSD: <b>{new Date(item.voucher.end_date).toLocaleDateString('vi-VN')}</b>
                                     </div>
                                     
                                     {/* So sánh chuỗi ngày YYYY-MM-DD để xác định đã tới hạn chưa */}
@@ -133,7 +133,7 @@ const VoucherWallet = () => {
                             <div key={item.user_voucher_id} className="voucher-item-card disabled">
                                 
                                 {/* 1. Phần Ảnh: Lấy ảnh từ DB, làm mờ đen trắng để thể hiện đã sử dụng */}
-                                <div className="voucher-item-img-container" style={{backgroundColor: '#dfe4ea', borderColor: '#a4b0be'}}>
+                                <div className="voucher-item-img-container" style={{background: 'var(--st-surface-muted)', borderColor: 'var(--st-border)'}}>
                                     {item.voucher.image_url ? (
                                         <img 
                                             src={item.voucher.image_url} 
@@ -156,7 +156,7 @@ const VoucherWallet = () => {
                                     </div>
                                     
                                     {/* Chuyển Mã (Code) xuống dưới cùng với ngày đã dùng */}
-                                    <div className="voucher-cost" style={{color: '#a4b0be'}}>
+                                    <div className="voucher-cost" style={{color: 'var(--st-text-muted)'}}>
                                         Mã: <b style={{textDecoration: 'line-through'}}>{item.voucher.code}</b> | Đã dùng: {item.used_at ? new Date(item.used_at).toLocaleDateString('vi-VN') : ''}
                                     </div>
                                 </div>
@@ -172,7 +172,7 @@ const VoucherWallet = () => {
                 <div className="quest-modal-overlay">
                     <div className="quest-modal-content" style={{maxWidth: '380px'}}>
                         <div className="quest-modal-header" style={{borderBottom: 'none', paddingBottom: '10px'}}>
-                            <h3 style={{display: 'flex', alignItems: 'center', gap: '8px', fontSize: '20px', fontWeight: '900', textTransform: 'uppercase', color: '#000'}}>
+                            <h3 style={{display: 'flex', alignItems: 'center', gap: '8px', fontSize: '20px', fontWeight: '900', textTransform: 'uppercase', color: 'var(--st-text)'}}>
                                 <Ticket size={24} /> Voucher của bạn
                             </h3>
                             <button className="quest-close-btn" onClick={() => setSelectedMyVoucher(null)}>✕</button>
@@ -183,17 +183,17 @@ const VoucherWallet = () => {
                                 <div className="voucher-detail-title">{selectedMyVoucher.voucher.title}</div>
                                 <div className="voucher-detail-desc">{selectedMyVoucher.voucher.description || 'Vui lòng đưa mã này cho nhân viên tại quầy để được áp dụng ưu đãi.'}</div>
                                 
-                                <div className="voucher-detail-discount" style={{color: '#e67e22'}}>
+                                <div className="voucher-detail-discount" style={{color: 'var(--ui-warm-ink)'}}>
                                     <span className="voucher-code-label">Mã ưu đãi</span>
                                     {selectedMyVoucher.voucher.code}
                                 </div>
                                 
                                 <div className="voucher-detail-meta">
-                                    <Clock size={20} style={{ color: '#000' }} /> Hạn sử dụng: {new Date(selectedMyVoucher.voucher.end_date).toLocaleDateString('vi-VN')}
+                                    <Clock size={20} style={{ color: 'var(--st-text)' }} /> Hạn sử dụng: {new Date(selectedMyVoucher.voucher.end_date).toLocaleDateString('vi-VN')}
                                 </div>
 
                                 <div style={{textAlign: 'center', margin: '20px 0'}}>
-                                    <QrCode size={120} style={{display: 'inline-block', color: '#2c3e50'}} />
+                                    <QrCode size={120} style={{display: 'inline-block', color: 'var(--st-text)'}} />
                                 </div>
 
                                 <button 

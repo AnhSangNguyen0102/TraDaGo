@@ -268,7 +268,7 @@ export const EnterpriseEventForm = ({ onClose }) => {
             <div className="enterprise-event-header">
                 <div>
                     <h2 className="enterprise-event-title" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        Sự kiện Động ẩn <Sparkles size={24} style={{ color: '#a29bfe' }} />
+                        Sự kiện Động ẩn <Sparkles size={24} style={{ color: 'var(--ui-violet-ink)' }} />
                     </h2>
                     <p className="enterprise-event-subtitle">
                         Tạo rương báu hoặc sự kiện để thu hút khách ghé thăm cửa hàng của bạn.
@@ -292,15 +292,15 @@ export const EnterpriseEventForm = ({ onClose }) => {
             </h3>
 
             {eventsLoading ? (
-                <div style={{ textAlign: 'center', padding: '30px 0', color: '#a4b0be' }}>
-                    <div style={{ display: 'inline-block', width: '24px', height: '24px', border: '3px solid rgba(255,255,255,0.1)', borderTopColor: '#a29bfe', borderRadius: '50%', animation: 'spin 1s infinite linear' }} />
+                <div style={{ textAlign: 'center', padding: '30px 0', color: 'var(--st-text-muted)' }}>
+                    <div style={{ display: 'inline-block', width: '24px', height: '24px', border: '3px solid rgba(255,255,255,0.1)', borderTopColor: 'var(--ui-violet)', borderRadius: '50%', animation: 'spin 1s infinite linear' }} />
                     <p style={{ fontSize: '13px', marginTop: '10px' }}>Đang tải danh sách sự kiện...</p>
                 </div>
             ) : events.length === 0 ? (
                 <div style={{ textAlign: 'center', padding: '40px 20px', background: 'rgba(255,255,255,0.02)', borderRadius: '16px', border: '1px dashed rgba(255,255,255,0.1)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                    <Sparkles size={40} style={{ color: '#a29bfe', marginBottom: '10px' }} />
-                    <h4 style={{ margin: '0 0 5px', color: '#ffffff' }}>Chưa có sự kiện nào</h4>
-                    <p style={{ margin: 0, fontSize: '13px', color: '#a4b0be' }}>Hãy nhấn nút phía trên để tạo sự kiện quảng bá đầu tiên của bạn!</p>
+                    <Sparkles size={40} style={{ color: 'var(--ui-violet-ink)', marginBottom: '10px' }} />
+                    <h4 style={{ margin: '0 0 5px', color: 'var(--st-text)' }}>Chưa có sự kiện nào</h4>
+                    <p style={{ margin: 0, fontSize: '13px', color: 'var(--st-text-muted)' }}>Hãy nhấn nút phía trên để tạo sự kiện quảng bá đầu tiên của bạn!</p>
                 </div>
             ) : (
                 <div className="enterprise-event-list">
@@ -311,19 +311,19 @@ export const EnterpriseEventForm = ({ onClose }) => {
                                     Hủy sự kiện
                                 </button>
                             ) : (
-                                <span style={{ position: 'absolute', top: '10px', right: '10px', fontSize: '11px', color: '#a4b0be', background: 'rgba(255,255,255,0.08)', padding: '4px 8px', borderRadius: '6px', fontWeight: 'bold' }}>
+                                <span style={{ position: 'absolute', top: '10px', right: '10px', fontSize: '11px', color: 'var(--st-text-muted)', background: 'rgba(255,255,255,0.08)', padding: '4px 8px', borderRadius: '6px', fontWeight: 'bold' }}>
                                     ĐÃ ĐÓNG
                                 </span>
                             )}
 
                             <h4 className="event-card-title">{ev.title}</h4>
-                            <p style={{ fontSize: '13px', color: '#dcdde1', margin: '6px 0 12px', lineHeight: '1.4' }}>{ev.description}</p>
+                            <p style={{ fontSize: '13px', color: 'var(--st-text-muted)', margin: '6px 0 12px', lineHeight: '1.4' }}>{ev.description}</p>
                             
                             <div className="event-card-meta">
                                 <span className={`event-card-badge ${ev.is_active ? 'badge-active' : 'badge-inactive'}`}>
                                     {ev.is_active ? 'Đang hoạt động' : 'Hết hiệu lực'}
                                 </span>
-                                <span style={{ background: 'rgba(162,155,254,0.15)', color: '#a29bfe', display: 'inline-flex', alignItems: 'center', gap: '4px' }} className="event-card-badge">
+                                <span style={{ background: 'rgba(162,155,254,0.15)', color: 'var(--ui-violet-ink)', display: 'inline-flex', alignItems: 'center', gap: '4px' }} className="event-card-badge">
                                     {ev.quest_type === 'CHECKIN' ? (
                                         <><MapPin size={12} /> Check-in</>
                                     ) : ev.quest_type === 'QR' ? (
@@ -336,30 +336,30 @@ export const EnterpriseEventForm = ({ onClose }) => {
                                 </span>
                                 <span style={{ 
                                     background: ev.rarity === 'LEGENDARY' ? 'rgba(241,196,15,0.15)' : ev.rarity === 'EPIC' ? 'rgba(142,68,173,0.15)' : ev.rarity === 'RARE' ? 'rgba(41,128,185,0.15)' : 'rgba(255,255,255,0.08)',
-                                    color: ev.rarity === 'LEGENDARY' ? '#f1c40f' : ev.rarity === 'EPIC' ? '#bb8fce' : ev.rarity === 'RARE' ? '#5dade2' : '#bdc3c7',
+                                    color: ev.rarity === 'LEGENDARY' ? 'var(--ui-accent-ink)' : ev.rarity === 'EPIC' ? 'var(--ui-violet-ink)' : ev.rarity === 'RARE' ? 'var(--ui-info-ink)' : 'var(--st-text-muted)',
                                     display: 'inline-flex', alignItems: 'center', gap: '4px'
                                 }} className="event-card-badge">
                                     <Gem size={12} /> Rarity: {ev.rarity}
                                 </span>
-                                <span style={{ background: 'rgba(255,255,255,0.05)', color: '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '4px' }} className="event-card-badge">
+                                <span style={{ background: 'var(--st-surface-muted)', color: 'var(--st-text)', display: 'inline-flex', alignItems: 'center', gap: '4px' }} className="event-card-badge">
                                     <Award size={12} /> +{ev.reward_exp * ev.multiplier} EXP | <Coins size={12} /> +{ev.reward_coin * ev.multiplier} xu
                                 </span>
                             </div>
 
-                            <div style={{ marginTop: '12px', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '10px', fontSize: '11px', color: '#a4b0be', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                            <div style={{ marginTop: '12px', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '10px', fontSize: '11px', color: 'var(--st-text-muted)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Globe size={12} /> Vị trí: <strong>{ev.latitude.toFixed(5)}, {ev.longitude.toFixed(5)}</strong> (Bán kính {ev.radius_meters}m)</div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><Calendar size={12} /> Diễn ra: <strong>{new Date(ev.start_time).toLocaleString()}</strong> đến <strong>{new Date(ev.end_time).toLocaleString()}</strong></div>
                                 
                                 {ev.quest_type === 'QR' && ev.qr_token && (
                                     <div style={{ marginTop: '8px', background: 'rgba(253, 203, 110, 0.1)', border: '1px solid rgba(253, 203, 110, 0.2)', padding: '8px 12px', borderRadius: '8px' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><QrCode size={12} /> Mã Token quét QR: <strong style={{ color: '#fdcb6e', fontFamily: 'monospace', fontSize: '13px' }}>{ev.qr_token}</strong></span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><QrCode size={12} /> Mã Token quét QR: <strong style={{ color: 'var(--ui-accent-ink)', fontFamily: 'monospace', fontSize: '13px' }}>{ev.qr_token}</strong></span>
                                             <button 
                                                 onClick={() => {
                                                     navigator.clipboard.writeText(ev.qr_token);
                                                     void showAlert('Đã sao chép mã QR token vào Clipboard!');
                                                 }}
-                                                style={{ background: '#fdcb6e', color: '#000', border: 'none', borderRadius: '4px', fontSize: '9px', fontWeight: 'bold', padding: '3px 6px', cursor: 'pointer' }}
+                                                style={{ background: 'var(--ui-accent)', color: 'var(--ui-on-accent)', border: 'none', borderRadius: '4px', fontSize: '9px', fontWeight: 'bold', padding: '3px 6px', cursor: 'pointer' }}
                                             >
                                                 Sao chép
                                             </button>
@@ -464,10 +464,10 @@ export const EnterpriseEventForm = ({ onClose }) => {
                                             onClick={() => setRarity(r)}
                                             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                                         >
-                                            {r === 'COMMON' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#2ed573', display: 'inline-block' }}></span> Thường</>}
-                                            {r === 'RARE' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#5dade2', display: 'inline-block' }}></span> Hiếm</>}
-                                            {r === 'EPIC' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#bb8fce', display: 'inline-block' }}></span> Sử thi</>}
-                                            {r === 'LEGENDARY' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#f1c40f', display: 'inline-block' }}></span> Gold</>}
+                                            {r === 'COMMON' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--ui-good)', display: 'inline-block' }}></span> Thường</>}
+                                            {r === 'RARE' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--ui-info)', display: 'inline-block' }}></span> Hiếm</>}
+                                            {r === 'EPIC' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--ui-violet)', display: 'inline-block' }}></span> Sử thi</>}
+                                            {r === 'LEGENDARY' && <><span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--ui-accent)', display: 'inline-block' }}></span> Gold</>}
                                         </div>
                                     ))}
                                 </div>
@@ -538,7 +538,7 @@ export const EnterpriseEventForm = ({ onClose }) => {
                                 <div className="qr-result">
                                     <div style={{ fontSize: '13px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '6px' }}><QrCode size={14} /> TOKEN QUÉT QR CHO SỰ KIỆN:</div>
                                     <div className="qr-token-text">{createdQrData.qr_token}</div>
-                                    <div style={{ fontSize: '11px', color: '#a4b0be', marginBottom: '8px' }}>
+                                    <div style={{ fontSize: '11px', color: 'var(--st-text-muted)', marginBottom: '8px' }}>
                                         Hãy dán mã token này vào máy sinh QR hoặc in cho khách hàng quét.
                                     </div>
                                     <button 
@@ -547,7 +547,7 @@ export const EnterpriseEventForm = ({ onClose }) => {
                                             navigator.clipboard.writeText(createdQrData.qr_token);
                                             void showAlert('Đã sao chép mã QR token vào Clipboard!');
                                         }}
-                                        style={{ background: '#6c5ce7', color: '#fff', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer' }}
+                                        style={{ background: 'var(--ui-violet)', color: 'var(--ui-on-violet)', border: 'none', borderRadius: '8px', padding: '6px 12px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer' }}
                                     >
                                         Sao chép mã QR token
                                     </button>

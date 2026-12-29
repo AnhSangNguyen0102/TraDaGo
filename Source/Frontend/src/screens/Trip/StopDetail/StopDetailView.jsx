@@ -4,6 +4,7 @@
 // (body[data-age-theme]); see StopDetailView.css.
 import React from 'react';
 import { ArrowLeft, MapPin, CheckCircle2, Star } from 'lucide-react';
+import ThemeBackdrop from '../../../components/ThemeBackdrop/ThemeBackdrop';
 import PlaceDiorama from '../../../components/PlaceDiorama/PlaceDiorama';
 import { STOP_KINDS, stopKind } from '../../../components/CityDiorama/stopKinds';
 import { useAgeTheme } from '../../../theme/ageThemes';
@@ -13,7 +14,7 @@ import './StopDetailView.css';
 const COPY = {
     jungle: { journal: 'Sổ tay khám phá', map: 'Bản đồ thám hiểm' },
     kids: { journal: 'Thẻ khám phá', map: 'Bản đồ tí hon' },
-    teen: { journal: 'Spot info', map: 'Bản đồ 3D' },
+    teen: { journal: 'Hồ sơ địa điểm', map: 'Bản đồ 3D' },
     adult: { journal: 'Ghi chép hành trình', map: 'Bản đồ khu vực' },
     senior: { journal: 'Thông tin địa điểm', map: 'Bản đồ' },
 };
@@ -51,6 +52,7 @@ const StopDetailView = ({
 
     return (
         <div className="sdv" data-state={checkinState}>
+            <ThemeBackdrop className="page-backdrop" />
             <div className="sdv-scroll">
                 {/* ---------- hero ---------- */}
                 <header className="sdv-hero">
