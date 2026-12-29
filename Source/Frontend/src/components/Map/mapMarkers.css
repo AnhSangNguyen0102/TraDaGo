@@ -1,0 +1,132 @@
+/* Street map markers (mapMarkers.js). The colours tell what a marker is, so they are the
+   same in every age theme; labels and badges take the theme's paper, ink and font. */
+
+/* ---------- pins ---------- */
+.map-pin {
+    --pin-light: #ffd873;
+    --pin: #f0a32c;
+    --pin-dark: #c06a12;
+    --pin-well: #fff0c9; /* the round plate behind the drawing */
+    --pin-ink: #7c3f0d;
+    cursor: pointer;
+}
+.map-pin--explore {
+    --pin-light: #55cfd3;
+    --pin: #1a96a3;
+    --pin-dark: #0b5f70;
+    --pin-well: #bfe9e6;
+    --pin-ink: #0b5f70;
+}
+.map-pin--campaign {
+    --pin-light: #ff9d72;
+    --pin: #dd5b35;
+    --pin-dark: #9c3318;
+    --pin-well: #a83c1d;
+    --pin-ink: #fff8e6;
+}
+.map-pin__body {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 3px 3px rgba(29, 43, 51, 0.28));
+    /* grows from the tip, which never leaves its spot */
+    transform-origin: 50% 93.5%;
+    transition: transform 0.16s ease-out;
+}
+.map-pin:hover .map-pin__body,
+.map-pin:focus-visible .map-pin__body { transform: scale(1.08); }
+.map-pin:active .map-pin__body { transform: scale(0.95); }
+.map-pin:focus-visible { outline: 3px solid var(--ui-info); outline-offset: 2px; border-radius: 16px; }
+.map-pin__far {
+    position: absolute;
+    left: 27px;
+    top: 34px;
+    padding: 1px 8px;
+    border: 1.5px solid var(--pin);
+    border-radius: 999px;
+    background: var(--st-surface);
+    color: var(--st-text);
+    font: 800 12px/1.45 var(--ui-font);
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(29, 43, 51, 0.24);
+}
+.map-pin__far[hidden] { display: none; }
+
+/* ---------- the player ---------- */
+.map-me {
+    --radar: #22c1b0;
+    --radar-deep: #0b8f88;
+}
+/* only the face can be tapped: pins under the radar stay within reach */
+.leaflet-marker-icon.map-me.leaflet-interactive { pointer-events: none; }
+.map-me > * { position: absolute; }
+.map-me__radar {
+    inset: 12px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, transparent 42%, rgba(11, 143, 136, 0.5) 43%, transparent 45%, transparent 66%, rgba(11, 143, 136, 0.42) 67%, transparent 69%),
+        radial-gradient(circle, rgba(34, 193, 176, 0.42) 0%, rgba(34, 193, 176, 0.2) 70%);
+    box-shadow: 0 0 0 1.5px rgba(11, 143, 136, 0.45);
+}
+.map-me__wave {
+    inset: 12px;
+    border: 2px solid var(--radar);
+    border-radius: 50%;
+    opacity: 0;
+    animation: map-me-wave 3.2s ease-out infinite;
+}
+.map-me__wave + .map-me__wave { animation-delay: 1.6s; }
+.map-me__cone {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: transform 0.18s linear, opacity 0.3s;
+}
+.map-me__cone.is-known { opacity: 1; }
+.map-me__face {
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #e8f7f5;
+    box-shadow: 0 0 0 2px var(--radar-deep), 0 4px 10px rgba(11, 80, 76, 0.4);
+    cursor: pointer;
+    pointer-events: auto;
+}
+.map-me__face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.map-me__name {
+    z-index: 1;
+    left: 50%;
+    top: 92px;
+    padding: 1px 11px;
+    transform: translateX(-50%);
+    border: 1.5px solid var(--radar-deep);
+    border-radius: 999px;
+    background: var(--st-surface);
+    color: var(--st-text);
+    font: 800 12.5px/1.45 var(--ui-font);
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(29, 43, 51, 0.22);
+}
+
+@keyframes map-me-wave {
+    0% { transform: scale(0.4); opacity: 0; }
+    25% { opacity: 0.75; }
+    100% { transform: scale(1.12); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .map-me__wave { animation: none; }
+    .map-me__cone,
+    .map-pin__body { transition: none; }
+}
