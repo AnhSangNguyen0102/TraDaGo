@@ -280,7 +280,9 @@ const MainTabs = ({ user, isGuest, onLogout, onRequireLogin, onOpenPlan, onOpenL
             onSuccess: (position) => {
                 const loc = {
                     lat: position.latitude,
-                    lng: position.longitude
+                    lng: position.longitude,
+                    // standing still, the GPS has no direction to speak of
+                    heading: position.speed > 0.6 ? position.heading : null
                 };
                 setUserLocation(loc);
                 sendLocation(loc.lat, loc.lng);

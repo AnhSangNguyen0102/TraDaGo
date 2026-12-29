@@ -119,8 +119,7 @@
     filter: saturate(1.55) contrast(1.28) brightness(1.12) hue-rotate(14deg) var(--ui-map-filter);
 }
 
-.custom-div-icon.game-stop-icon,
-.hidden-task-icon.game-hidden-task-icon {
+.custom-div-icon.game-stop-icon {
     background: transparent;
     border: 0;
 }
@@ -168,39 +167,6 @@
 
 .game-stop-marker.status-completed {
     opacity: 0.9;
-}
-
-.game-hidden-task-marker {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--st-surface) 92%, transparent) 0 13%, transparent 14%),
-        linear-gradient(145deg, var(--ui-accent) 0%, var(--task-color, #7f8c8d) 58%, #202a44 100%);
-    border: 3px solid #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ui-on-accent);
-    box-shadow:
-        0 0 0 2px rgba(44, 62, 80, 0.9),
-        0 7px 0 rgba(44, 62, 80, 0.55),
-        0 0 24px var(--task-color, var(--st-border));
-    cursor: pointer;
-    position: relative;
-    animation: map-float 2s infinite ease-in-out;
-}
-
-.game-hidden-task-orbit {
-    position: absolute;
-    top: -8px;
-    left: -8px;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    border: 2px dashed var(--task-color, var(--st-border));
-    animation: map-spin 8s infinite linear;
-    opacity: 0.85;
 }
 
 .game-map-popup .leaflet-popup-content-wrapper {
@@ -270,27 +236,6 @@
 
 .game-map-shell .leaflet-control-attribution a {
     color: var(--ui-accent-ink);
-}
-
-@keyframes map-float {
-    0%,
-    100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-4px) scale(1.05);
-    }
-}
-
-@keyframes map-spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
 }
 
 @keyframes pulse-next-stop {
