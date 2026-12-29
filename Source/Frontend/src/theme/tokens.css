@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Design tokens of the age themes. Every screen is painted with these, so a
+   theme is one block here; only the trip island and the welcome art draw
+   their own colours.
+
+   Surfaces   --st-bg page · --st-surface card · --st-surface-muted inset · --ui-card card fill
+   Ink        --st-text · --st-text-muted · --ui-title + --ui-title-shadow (page titles)
+   Lines      --game-border-color outline, --ui-bw its width · --st-border hairline
+   Depth      --ui-lip-lg / --ui-lip / --ui-lip-sm  (cards / buttons / small or pressed)
+   Shape      --ui-radius-lg / --ui-radius / --ui-radius-sm
+   Type       --ui-font · --ui-font-head
+   Hues       accent (main action) · warm · good · bad · info · violet, each with
+              -deep (second gradient stop), on- (text on it), -soft (tint), -ink (as text)
+   primary    the one big button of a page (same hue as on the welcome screen)
+   ========================================================================== */
+
+/* tints for light surfaces; the dark set is at the end */
+body {
+    --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 22%, var(--st-surface));   --ui-accent-ink: #9a6200;
+    --ui-warm-soft: color-mix(in srgb, var(--ui-warm) 20%, var(--st-surface));       --ui-warm-ink: #b4500a;
+    --ui-good-soft: color-mix(in srgb, var(--ui-good) 18%, var(--st-surface));       --ui-good-ink: #1c7a3c;
+    --ui-bad-soft: color-mix(in srgb, var(--ui-bad) 17%, var(--st-surface));         --ui-bad-ink: #b93226;
+    --ui-info-soft: color-mix(in srgb, var(--ui-info) 16%, var(--st-surface));       --ui-info-ink: #17629f;
+    --ui-violet-soft: color-mix(in srgb, var(--ui-violet) 17%, var(--st-surface));   --ui-violet-ink: #6a45b0;
+    --ui-primary: var(--ui-accent);  --ui-primary-deep: var(--ui-accent-deep);  --ui-on-primary: var(--ui-on-accent);
+    --ui-map-filter: saturate(1);
+    --ui-veil: transparent;
+    --ui-scrim: rgba(20, 24, 32, 0.55);
+
+    /* names used by older component styles */
+    --game-yellow: var(--ui-accent);
+    --game-orange: var(--ui-warm);
+    --game-green: var(--ui-good);
+    --game-blue: var(--ui-info);
+    --game-sky: var(--ui-info);
+    --game-red: var(--ui-bad);
+    --game-purple: var(--ui-violet);
+    --podium-1-bg: var(--ui-accent-soft);
+    --podium-2-bg: var(--st-surface-muted);
+    --podium-3-bg: var(--ui-warm-soft);
+    --st-primary: var(--ui-info);
+
+    /* theme picker, settings button and dialogs */
+    --at-ink: var(--game-border-color);
+    --at-text: var(--st-text);
+    --at-heading: var(--ui-title);
+    --at-muted: var(--st-text-muted);
+    --at-panel-bg: var(--ui-card);
+    --at-option-bg: var(--st-surface-muted);
+    --at-border: var(--st-border);
+    --at-accent: var(--ui-accent);
+    --at-accent-soft: var(--ui-accent-soft);
+    --at-primary-bg: var(--ui-accent);
+    --at-primary-text: var(--ui-on-accent);
+    --at-btn-bg: var(--st-surface);
+    --at-btn-text: var(--st-text);
+    --at-radius: var(--ui-radius-lg);
+    --at-font: var(--ui-font);
+    font-family: var(--ui-font);
+}
+
+/* ---------- Kids: cream cards, hard navy outline, solid lip ---------- */
+body[data-age-theme='kids'] {
+    --st-bg: #d5effc;
+    --st-surface: #fffdf7;
+    --st-surface-muted: #eef7fd;
+    --st-text: #1e354d;
+    --st-text-muted: #5a6f84;
+    --st-border: #bcd3e4;
+    --st-shadow: 0 5px 0 #1e354d;
+    --game-border-color: #1e354d;
+
+    --ui-card: #fffdf7;
+    --ui-bw: 2.5px;
+    --ui-lip-lg: 0 5px 0 #1e354d;
+    --ui-lip: 0 4px 0 #1e354d;
+    --ui-lip-sm: 0 2px 0 #1e354d;
+    --ui-radius-lg: 20px;
+    --ui-radius: 16px;
+    --ui-radius-sm: 12px;
+    --ui-font: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+    --ui-font-head: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+    --ui-title: #1e354d;
+    --ui-title-shadow: 0 0 8px #fffdf7, 0 0 3px #fffdf7;
+    --ui-veil: linear-gradient(180deg, rgba(213, 239, 252, 0.5), rgba(218, 241, 236, 0.7));
+
+    --ui-primary: var(--ui-warm);  --ui-primary-deep: var(--ui-warm-deep);  --ui-on-primary: var(--ui-on-warm);
+    --ui-accent: #ffd23f;  --ui-accent-deep: #ffb31a;  --ui-on-accent: #1e354d;
+    --ui-warm: #ff9f1c;    --ui-warm-deep: #f46b0a;    --ui-on-warm: #ffffff;
+    --ui-good: #3fc46b;    --ui-good-deep: #27a552;    --ui-on-good: #ffffff;
+    --ui-bad: #ff6b6b;     --ui-bad-deep: #e53935;     --ui-on-bad: #ffffff;
+    --ui-info: #3aa9ee;    --ui-info-deep: #0284c7;    --ui-on-info: #ffffff;
+    --ui-violet: #9b7bea;  --ui-violet-deep: #7a56d6;  --ui-on-violet: #ffffff;
+}
+
+/* ---------- Teen: night glass, thin glowing outlines ---------- */
+body[data-age-theme='teen'] {
+    --st-bg: #17153a;
+    --st-surface: #211d4d;
+    --st-surface-muted: #181539;
+    --st-text: #f1f5f9;
+    --st-text-muted: #b3bbe0;
+    --st-border: rgba(148, 163, 255, 0.28);
+    --st-shadow: 0 5px 0 #0d0a22, 0 0 18px rgba(123, 92, 255, 0.22);
+    --game-border-color: #7c6cf0;
+
+    --ui-card: linear-gradient(180deg, #2a2561 0%, #1b1743 100%);
+    --ui-bw: 1.5px;
+    --ui-lip-lg: 0 5px 0 #0d0a22, 0 0 18px rgba(123, 92, 255, 0.24);
+    --ui-lip: 0 4px 0 #0d0a22;
+    --ui-lip-sm: 0 2px 0 #0d0a22;
+    --ui-radius-lg: 18px;
+    --ui-radius: 14px;
+    --ui-radius-sm: 10px;
+    --ui-font: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+    --ui-font-head: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+    --ui-title: #ffe08a;
+    --ui-title-shadow: 0 2px 0 #0b122e;
+    --ui-veil: linear-gradient(180deg, rgba(18, 14, 41, 0.35), rgba(18, 14, 41, 0.55));
+
+    --ui-map-filter: invert(0.92) hue-rotate(190deg) saturate(0.75) brightness(0.95);
+    --ui-accent: #ff4d94;  --ui-accent-deep: #e11d74;  --ui-on-accent: #ffffff;
+    --ui-warm: #fbbf3a;    --ui-warm-deep: #f2992a;    --ui-on-warm: #1b1436;
+    --ui-good: #34d399;    --ui-good-deep: #10a874;    --ui-on-good: #06231a;
+    --ui-bad: #f4566c;     --ui-bad-deep: #cf2f49;     --ui-on-bad: #ffffff;
+    --ui-info: #38bdf8;    --ui-info-deep: #1d86d8;    --ui-on-info: #06132b;
+    --ui-violet: #a07cf5;  --ui-violet-deep: #7b4fe0;  --ui-on-violet: #ffffff;
+}
+
+/* ---------- Jungle: parchment on brown timber, amber actions ---------- */
+body[data-age-theme='jungle'] {
+    --st-bg: #dfe9c4;
+    --st-surface: #fbf1d8;
+    --st-surface-muted: #f3e3bd;
+    --st-text: #422a16;
+    --st-text-muted: #7a5c3a;
+    --st-border: #d9bf8c;
+    --st-shadow: 0 5px 14px rgba(42, 28, 12, 0.22);
+    --game-border-color: #6b4423;
+
+    --ui-card: linear-gradient(180deg, #fdf5e0 0%, #f6e6c1 100%);
+    --ui-bw: 2px;
+    --ui-lip-lg: 0 5px 0 #8a5a2e, 0 11px 18px rgba(42, 28, 12, 0.24);
+    --ui-lip: 0 4px 0 #8a5a2e;
+    --ui-lip-sm: 0 2px 0 #8a5a2e;
+    --ui-radius-lg: 16px;
+    --ui-radius: 14px;
+    --ui-radius-sm: 10px;
+    --ui-font: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+    --ui-font-head: 'Baloo 2', 'Be Vietnam Pro', sans-serif;
+    --ui-title: #5b2f0c;
+    --ui-title-shadow: 0 0 8px #fbf1d8, 0 0 3px #fbf1d8;
+    --ui-veil: linear-gradient(180deg, rgba(233, 240, 208, 0.45), rgba(223, 233, 196, 0.66));
+
+    --ui-primary: var(--ui-warm);  --ui-primary-deep: var(--ui-warm-deep);  --ui-on-primary: var(--ui-on-warm);
+    --ui-map-filter: sepia(0.28) saturate(1.1);
+    --ui-accent: #ffb703;  --ui-accent-deep: #fb8500;  --ui-on-accent: #422a16;
+    --ui-warm: #ff8811;    --ui-warm-deep: #e05300;    --ui-on-warm: #ffffff;
+    --ui-good: #6fa03c;    --ui-good-deep: #4d7c2d;    --ui-on-good: #ffffff;
+    --ui-bad: #d4553d;     --ui-bad-deep: #ae3522;     --ui-on-bad: #ffffff;
+    --ui-info: #2f9db5;    --ui-info-deep: #1c7488;    --ui-on-info: #ffffff;
+    --ui-info-ink: #17606f;  --ui-good-ink: #3f6a22;  --ui-violet-ink: #6b4579;
+    --ui-violet: #9a6fa8;  --ui-violet-deep: #764f84;  --ui-on-violet: #ffffff;
+}
+
+/* ---------- Adult: rice paper, hairline gold, serif titles ---------- */
+body[data-age-theme='adult'] {
+    --st-bg: #ece4d1;
+    --st-surface: #fbf5e6;
+    --st-surface-muted: #f2e8d0;
+    --st-text: #3d2b1f;
+    --st-text-muted: #74624f;
+    --st-border: #dccba4;
+    --st-shadow: 0 6px 16px rgba(61, 43, 31, 0.12);
+    --game-border-color: #c5a059;
+
+    --ui-card: linear-gradient(180deg, #fdf8ec 0%, #f6ecd4 100%);
+    --ui-bw: 1px;
+    --ui-lip-lg: 0 7px 18px rgba(61, 43, 31, 0.15);
+    --ui-lip: 0 3px 10px rgba(61, 43, 31, 0.13);
+    --ui-lip-sm: 0 1px 4px rgba(61, 43, 31, 0.12);
+    --ui-radius-lg: 12px;
+    --ui-radius: 10px;
+    --ui-radius-sm: 8px;
+    --ui-font: 'Be Vietnam Pro', sans-serif;
+    --ui-font-head: 'Lora', 'Noto Serif', Georgia, serif;
+    --ui-title: #345e45;
+    --ui-title-shadow: none;
+    --ui-veil: linear-gradient(180deg, rgba(241, 233, 213, 0.5), rgba(236, 228, 209, 0.72));
+
+    --ui-map-filter: sepia(0.42) saturate(0.8);
+    --ui-accent: #41745a;  --ui-accent-deep: #345e45;  --ui-on-accent: #fbf5e6;
+    --ui-warm: #c08a4a;    --ui-warm-deep: #a06d31;    --ui-on-warm: #fffaf0;
+    --ui-good: #5d8a5c;    --ui-good-deep: #456f47;    --ui-on-good: #fbf5e6;
+    --ui-bad: #bf5341;     --ui-bad-deep: #a33b2b;     --ui-on-bad: #fffaf0;
+    --ui-info: #55808f;    --ui-info-deep: #3d6572;    --ui-on-info: #fbf5e6;
+    --ui-accent-ink: #8a6420;  --ui-warm-ink: #8f5a22;  --ui-info-ink: #3a606d;  --ui-good-ink: #3f6641;  --ui-bad-ink: #9c3728;  --ui-violet-ink: #5f4c72;
+    --ui-violet: #857099;  --ui-violet-deep: #6a567d;  --ui-on-violet: #fbf5e6;
+}
+
+/* ---------- Senior: white, thick lines, no depth tricks ---------- */
+body[data-age-theme='senior'] {
+    --st-bg: #fffaf0;
+    --st-surface: #ffffff;
+    --st-surface-muted: #fdf6e3;
+    --st-text: #111827;
+    --st-text-muted: #374151;
+    --st-border: #8a97a8;
+    --st-shadow: none;
+    --game-border-color: #1d3557;
+
+    --ui-card: #ffffff;
+    --ui-bw: 2px;
+    --ui-lip-lg: none;
+    --ui-lip: none;
+    --ui-lip-sm: none;
+    --ui-radius-lg: 16px;
+    --ui-radius: 14px;
+    --ui-radius-sm: 10px;
+    --ui-font: 'Be Vietnam Pro', sans-serif;
+    --ui-font-head: 'Be Vietnam Pro', sans-serif;
+    --ui-title: #1d3557;
+    --ui-title-shadow: none;
+
+    --ui-accent: #1d3557;  --ui-accent-deep: #1d3557;  --ui-on-accent: #ffffff;
+    --ui-warm: #c2410c;    --ui-warm-deep: #c2410c;    --ui-on-warm: #ffffff;
+    --ui-good: #15803d;    --ui-good-deep: #15803d;    --ui-on-good: #ffffff;
+    --ui-bad: #b91c1c;     --ui-bad-deep: #b91c1c;     --ui-on-bad: #ffffff;
+    --ui-info: #1d4ed8;    --ui-info-deep: #1d4ed8;    --ui-on-info: #ffffff;
+    --ui-accent-soft: #fdf0c8;  --ui-accent-ink: #7c4a03;
+    --ui-violet: #6d28d9;  --ui-violet-deep: #6d28d9;  --ui-on-violet: #ffffff;
+}
+
+/* ---------- dark mode: the same themes after sunset ---------- */
+body.dark-theme[data-age-theme] {
+    --st-surface-muted: color-mix(in srgb, var(--st-surface) 70%, #000000);
+    --st-border: color-mix(in srgb, var(--st-text) 22%, transparent);
+    --ui-card: var(--st-surface);
+    --ui-title-shadow: none;
+    --ui-veil: color-mix(in srgb, var(--st-bg) 82%, transparent);
+    --ui-scrim: rgba(0, 0, 0, 0.66);
+    --ui-map-filter: invert(0.92) hue-rotate(190deg) saturate(0.6) brightness(0.9);
+}
+body.dark-theme[data-age-theme='kids'] {
+    --st-bg: #12283d; --st-surface: #1d3a56; --st-text: #f3f9ff; --st-text-muted: #a9c3da; --ui-title: #ffe08a;
+    --game-border-color: #0a1826; --ui-lip-lg: 0 5px 0 #0a1826; --ui-lip: 0 4px 0 #0a1826; --ui-lip-sm: 0 2px 0 #0a1826;
+}
+body.dark-theme[data-age-theme='teen'] { --st-bg: #0d0b22; --st-surface: #191538; }
+body.dark-theme[data-age-theme='jungle'] {
+    --st-bg: #17231a; --st-surface: #33251a; --st-text: #fbf1d8; --st-text-muted: #cbb48c; --ui-title: #ffd27a;
+    --game-border-color: #8a6238; --ui-lip-lg: 0 5px 0 #1c130b; --ui-lip: 0 4px 0 #1c130b; --ui-lip-sm: 0 2px 0 #1c130b;
+}
+body.dark-theme[data-age-theme='adult'] {
+    --st-bg: #1d1f1a; --st-surface: #2c2a23; --st-text: #f3ead6; --st-text-muted: #bcae93; --ui-title: #d9c08a;
+    --game-border-color: #7d6a3f;
+}
+body.dark-theme[data-age-theme='senior'] {
+    --st-bg: #0f172a; --st-surface: #1b2740; --st-text: #ffffff; --st-text-muted: #d5dbe6; --ui-title: #ffffff;
+    --game-border-color: #cbd5e1; --ui-accent: #fde68a; --ui-accent-deep: #fde68a; --ui-on-accent: #111827;
+}
+
+/* tints for dark surfaces */
+body[data-age-theme='teen'],
+body.dark-theme[data-age-theme] {
+    --ui-accent-soft: rgba(255, 196, 90, 0.18);   --ui-accent-ink: #ffd27a;
+    --ui-warm-soft: rgba(251, 170, 60, 0.18);     --ui-warm-ink: #ffc078;
+    --ui-good-soft: rgba(52, 211, 153, 0.18);     --ui-good-ink: #7fe3bb;
+    --ui-bad-soft: rgba(248, 100, 120, 0.2);      --ui-bad-ink: #ff9fae;
+    --ui-info-soft: rgba(56, 189, 248, 0.18);     --ui-info-ink: #8fd6fb;
+    --ui-violet-soft: rgba(160, 124, 245, 0.22);  --ui-violet-ink: #c9b4ff;
+}
+
+/* street maps follow the theme's light; markers and controls are not filtered */
+.leaflet-tile-pane { filter: var(--ui-map-filter); }
+
+/* text fields without a colour of their own */
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), textarea, select) {
+    background-color: var(--st-surface-muted);
+    color: var(--st-text);
+}
+
+/* native pickers, scrollbars and drop-down lists follow the light or dark side */
+body[data-age-theme='teen'],
+body.dark-theme {
+    color-scheme: dark;
+}

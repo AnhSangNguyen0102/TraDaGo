@@ -434,7 +434,7 @@ const HomeTravel = ({ isGuest, onRequireLogin, user, onOpenPlan, onOpenHistory, 
                             }}>
                                 Không có lịch trình đang diễn ra.
                                 {tripSummary.total > 0 && (
-                                    <span style={{ fontSize: '11px', fontWeight: 'normal', color: '#95a5a6', marginTop: '4px', display: 'block' }}>
+                                    <span style={{ fontSize: '11px', fontWeight: 'normal', color: 'var(--st-text-muted)', marginTop: '4px', display: 'block' }}>
                                         Lịch sử: {tripSummary.total} lộ trình
                                     </span>
                                 )}
@@ -522,7 +522,7 @@ const HomeTravel = ({ isGuest, onRequireLogin, user, onOpenPlan, onOpenHistory, 
                         <div className="inline-loading">Không có nhiệm vụ nào được phân bổ hôm nay.</div>
                     ) : (
                         <div className="quests-list">
-                            <p style={{ fontSize: '10px', color: '#7f8c8d', margin: '-4px 0 8px 4px', fontStyle: 'italic', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                            <p style={{ fontSize: '10px', color: 'var(--st-text-muted)', margin: '-4px 0 8px 4px', fontStyle: 'italic', display: 'flex', alignItems: 'center', gap: '3px' }}>
                                 💡 Nhấn vào nhiệm vụ chưa hoàn thành để xem hướng dẫn thực hiện.
                             </p>
                             {dailyQuests.map((quest) => {

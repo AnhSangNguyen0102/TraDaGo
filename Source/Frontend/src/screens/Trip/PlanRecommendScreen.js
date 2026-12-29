@@ -283,16 +283,16 @@ const PlanRecommendScreen = ({ planPayload, onBack, onTripCreated, onOpenLocatio
                 <div className="plan-recommend-error-state">
                     {isTokenExpired ? (
                         <>
-                            <h2 style={{ fontSize: '20px', color: '#de350b', marginBottom: '10px' }}>
+                            <h2 style={{ fontSize: '20px', color: 'var(--ui-bad-ink)', marginBottom: '10px' }}>
                                 Phiên đăng nhập đã hết hạn
                             </h2>
-                            <p style={{ color: '#636e72', marginBottom: '20px' }}>
+                            <p style={{ color: 'var(--st-text-muted)', marginBottom: '20px' }}>
                                 Vui lòng đăng nhập lại để tiếp tục.
                             </p>
                             <button
                                 onClick={onSessionExpired || onBack}
                                 className="btn-back"
-                                style={{ background: '#0abde3', color: '#fff', padding: '10px 20px', borderRadius: '20px', border: 'none', fontWeight: 'bold' }}
+                                style={{ background: 'var(--ui-info)', color: 'var(--ui-on-info)', padding: '10px 20px', borderRadius: '20px', border: 'none', fontWeight: 'bold' }}
                             >
                                 Đăng nhập lại
                             </button>
@@ -340,15 +340,15 @@ const PlanRecommendScreen = ({ planPayload, onBack, onTripCreated, onOpenLocatio
 
                     {showNightsInput && (
                         <div className="loc-nights-control" style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '10px' }} onClick={e => e.stopPropagation()}>
-                            <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#2d3436' }}>Số đêm:</span>
+                            <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--st-text)' }}>Số đêm:</span>
                             <button
                                 onClick={(e) => updateNights(loc.location_id, -1, e)}
-                                style={{ width: '24px', height: '24px', borderRadius: '50%', border: '1px solid #ccc', background: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                style={{ width: '24px', height: '24px', borderRadius: '50%', border: '1px solid var(--st-border)', background: 'var(--ui-card)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                             >-</button>
                             <span style={{ fontWeight: 'bold' }}>{accommodationNights[loc.location_id] || 0}</span>
                             <button
                                 onClick={(e) => updateNights(loc.location_id, 1, e)}
-                                style={{ width: '24px', height: '24px', borderRadius: '50%', border: '1px solid #ccc', background: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                style={{ width: '24px', height: '24px', borderRadius: '50%', border: '1px solid var(--st-border)', background: 'var(--ui-card)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                             >+</button>
                         </div>
                     )}
@@ -366,9 +366,9 @@ const PlanRecommendScreen = ({ planPayload, onBack, onTripCreated, onOpenLocatio
                 </div>
                 <div className="loc-checkbox" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {isSelected ? (
-                        <CheckCircle size={20} style={{ color: '#2ed573' }} />
+                        <CheckCircle size={20} style={{ color: 'var(--ui-good-ink)' }} />
                     ) : (
-                        <Circle size={20} style={{ color: '#a4b0be' }} />
+                        <Circle size={20} style={{ color: 'var(--st-text-muted)' }} />
                     )}
                 </div>
             </div>

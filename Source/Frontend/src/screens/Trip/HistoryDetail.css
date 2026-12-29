@@ -5,7 +5,6 @@
     height: 100%;
     min-height: 100dvh;
     overflow-y: auto;
-    background: var(--st-bg);
     color: var(--st-text);
     box-sizing: border-box;
     display: flex;
@@ -43,11 +42,11 @@
 }
 
 .history-detail-header {
-    background: var(--st-surface);
-    border: 3px solid var(--game-border-color);
-    border-radius: 18px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
     padding: 12px;
-    box-shadow: 0 4px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 12px;
@@ -76,11 +75,11 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 2.5px solid var(--game-border-color);
-    border-radius: 12px;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     background: var(--game-yellow);
-    color: #2c3e50;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    color: var(--ui-on-accent);
+    box-shadow: var(--ui-lip);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -89,17 +88,17 @@
 }
 
 .history-detail-back-btn:hover {
-    background: #ffdf55;
+    background: var(--ui-accent);
 }
 
 .history-detail-back-btn:active {
     transform: translateY(3px);
-    box-shadow: 0 0 0 var(--game-border-color);
+    box-shadow: none;
 }
 
 .status-badge-history {
-    border: 2px solid var(--game-border-color);
-    border-radius: 10px;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 4px 9px;
     font-size: 11px;
     font-weight: 800;
@@ -109,18 +108,18 @@
 }
 
 .status-badge-history[data-status='COMPLETED'] {
-    background: #dcfce7;
-    color: #166534;
+    background: var(--ui-good-soft);
+    color: var(--ui-good-ink);
 }
 
 .status-badge-history[data-status='CANCELLED'] {
-    background: #fee2e2;
-    color: #991b1b;
+    background: var(--ui-bad-soft);
+    color: var(--ui-bad-ink);
 }
 
 .status-badge-history:not([data-status='COMPLETED']):not([data-status='CANCELLED']) {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: var(--ui-info-soft);
+    color: var(--ui-info-ink);
 }
 
 .history-detail-screen .trip-itinerary {
@@ -147,13 +146,13 @@
 .history-detail-screen .day-header {
     align-self: flex-start;
     background: var(--game-orange);
-    color: #ffffff;
-    border: 2.5px solid var(--game-border-color);
-    border-radius: 12px;
+    color: var(--ui-on-warm);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 5px 12px;
     font-size: 11px;
     font-weight: 900;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    box-shadow: var(--ui-lip);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -189,9 +188,9 @@
 .history-detail-screen .time {
     padding: 3px 6px;
     color: var(--st-text);
-    background: var(--st-surface);
-    border: 2px solid var(--game-border-color);
-    border-radius: 8px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     font-size: 11px;
     font-weight: 800;
     text-align: center;
@@ -223,15 +222,15 @@
 
 .history-detail-screen .stop-card {
     padding: 12px;
-    background: var(--st-surface);
-    border: 2.5px solid var(--game-border-color);
-    border-radius: 16px;
-    box-shadow: 0 3px 0 var(--game-border-color);
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-lip);
 }
 
 .history-detail-screen .stop-card.stop-completed {
     background: linear-gradient(rgba(46, 213, 115, 0.08), rgba(46, 213, 115, 0.08)), var(--st-surface);
-    border-color: var(--game-green-dark);
+    border-color: var(--ui-good-deep);
 }
 
 .history-detail-screen .stop-card.stop-skipped {
@@ -250,24 +249,6 @@
 .history-detail-screen .stop-card p {
     color: var(--st-text-muted);
     font-weight: 700;
-}
-
-body.dark-theme .history-detail-header {
-    border-color: var(--st-border);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-
-body.dark-theme .history-detail-title-group h2 {
-    color: #ffffff;
-}
-
-body.dark-theme .history-detail-screen .time,
-body.dark-theme .history-detail-screen .stop-card {
-    border-color: var(--st-border);
-}
-
-body.dark-theme .history-detail-screen .time-col .line {
-    background: var(--st-border);
 }
 
 @media (max-width: 360px) {

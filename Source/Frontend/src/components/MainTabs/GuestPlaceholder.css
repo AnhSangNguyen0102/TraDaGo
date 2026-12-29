@@ -1,8 +1,12 @@
 /* src/components/MainTabs/GuestPlaceholder.css */
 .guest-placeholder {
-    padding: 40px 20px;
+    padding: 32px 22px 30px;
     text-align: center;
-    margin-top: 10vh;
+    margin: 9vh 18px 0;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
+    box-shadow: var(--ui-lip-lg);
 }
 
 .guest-placeholder-icon {
@@ -11,28 +15,28 @@
 }
 
 .guest-placeholder h2 {
-    color: #2c3e50;
+    color: var(--st-text);
     margin-bottom: 10px;
     font-weight: 900;
 }
 
 .guest-placeholder p {
-    color: #747d8c;
+    color: var(--st-text-muted);
     margin-bottom: 30px;
     line-height: 1.6;
     font-weight: 700;
 }
 
 .guest-login-btn {
-    background: #ffd32d;
-    color: #2c3e50;
+    background: var(--ui-accent);
+    color: var(--ui-on-accent);
     padding: 14px 30px;
-    border-radius: 16px;
-    border: 2.5px solid #2c3e50;
+    border-radius: var(--ui-radius);
+    border: var(--ui-bw) solid var(--game-border-color);
     font-weight: 900;
     font-size: 15px;
     cursor: pointer;
-    box-shadow: 0 4px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
     min-height: 48px;
     transition: transform 0.1s ease, box-shadow 0.1s ease;
 }

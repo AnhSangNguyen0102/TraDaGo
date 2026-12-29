@@ -3,8 +3,7 @@
 .enterprise-event-root {
     padding: 20px;
     padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
-    background-color: #0d1225;
-    color: #fff;
+    color: var(--st-text);
     min-height: 100%;
 }
 
@@ -20,22 +19,20 @@
     margin: 0;
     font-size: 22px;
     font-weight: 800;
-    background: linear-gradient(to right, #a29bfe, #fd79a8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--ui-title);
 }
 
 .enterprise-event-subtitle {
     margin: 4px 0 0;
     font-size: 13px;
-    color: #a4b0be;
+    color: var(--st-text-muted);
 }
 
 .enterprise-event-back-btn {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--st-surface-muted);
     border: none;
-    color: #fff;
-    border-radius: 8px;
+    color: var(--st-text);
+    border-radius: var(--ui-radius-sm);
     padding: 8px 12px;
     cursor: pointer;
     font-size: 14px;
@@ -46,15 +43,15 @@
     width: 100%;
     min-height: 44px;
     padding: 16px;
-    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
-    color: #fff;
+    background: linear-gradient(135deg, var(--ui-violet), var(--ui-violet-deep));
+    color: var(--ui-on-violet);
     border: none;
-    border-radius: 16px;
+    border-radius: var(--ui-radius);
     font-weight: 800;
     font-size: 15px;
     cursor: pointer;
     margin-bottom: 25px;
-    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--ui-violet) 30%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -64,7 +61,7 @@
 .enterprise-event-section-title {
     font-size: 16px;
     font-weight: 700;
-    color: #a4b0be;
+    color: var(--st-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.8px;
     margin-bottom: 14px;
@@ -79,7 +76,7 @@
 .event-form-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(10, 12, 25, 0.85);
+    background: var(--ui-scrim);
     backdrop-filter: blur(12px);
     z-index: 9000;
     display: flex;
@@ -96,13 +93,13 @@
     width: 100%;
     max-width: 600px;
     max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 12px);
-    background: linear-gradient(160deg, #1a1f3a 0%, #0d1225 100%);
+    background: var(--ui-card);
     border-radius: 28px 28px 0 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--st-border);
     padding: 24px 24px calc(40px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
-    color: #ffffff;
-    font-family: 'Inter', sans-serif;
+    color: var(--st-text);
+    font-family: var(--ui-font);
     animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -115,7 +112,7 @@
     width: 40px;
     height: 4px;
     border-radius: 2px;
-    background: rgba(255,255,255,0.2);
+    background: var(--st-border);
     margin: 0 auto 20px;
 }
 
@@ -130,21 +127,19 @@
     margin: 0;
     font-size: 20px;
     font-weight: 800;
-    background: linear-gradient(to right, #a29bfe, #fd79a8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--ui-title);
 }
 
 .form-header p {
     margin: 4px 0 0;
     font-size: 13px;
-    color: #a4b0be;
+    color: var(--st-text-muted);
 }
 
 .form-close-btn {
-    background: rgba(255,255,255,0.08);
+    background: var(--st-surface-muted);
     border: none;
-    color: white;
+    color: var(--st-text);
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -164,7 +159,7 @@
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: #a4b0be;
+    color: var(--st-text-muted);
     margin-bottom: 8px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
@@ -174,10 +169,10 @@
 .form-select,
 .form-textarea {
     width: 100%;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    color: white;
+    background: var(--st-surface-muted);
+    border: 1px solid var(--st-border);
+    border-radius: var(--ui-radius-sm);
+    color: var(--st-text);
     padding: 12px 14px;
     font-size: 14px;
     outline: none;
@@ -188,8 +183,8 @@
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
-    border-color: #a29bfe;
-    background: rgba(162, 155, 254, 0.1);
+    border-color: var(--ui-violet);
+    background: color-mix(in srgb, var(--ui-violet) 10%, transparent);
 }
 
 .form-textarea {
@@ -198,8 +193,8 @@
 }
 
 .form-select option {
-    background: #1a1f3a;
-    color: white;
+    background: var(--st-surface);
+    color: var(--st-text);
 }
 
 .form-row {
@@ -211,10 +206,10 @@
 .map-picker {
     width: 100%;
     height: 180px;
-    border-radius: 14px;
+    border-radius: var(--ui-radius);
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: #1a2035;
+    border: 1px solid var(--st-border);
+    background: var(--st-surface-muted);
     cursor: crosshair;
     position: relative;
 }
@@ -228,7 +223,7 @@
     color: white;
     font-size: 11px;
     padding: 4px 10px;
-    border-radius: 10px;
+    border-radius: var(--ui-radius-sm);
     pointer-events: none;
     white-space: nowrap;
 }
@@ -241,12 +236,12 @@
 
 .coord-chip {
     flex: 1;
-    background: rgba(162, 155, 254, 0.12);
-    border: 1px solid rgba(162, 155, 254, 0.3);
-    border-radius: 8px;
+    background: color-mix(in srgb, var(--ui-violet) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ui-violet) 30%, transparent);
+    border-radius: var(--ui-radius-sm);
     padding: 8px 10px;
     font-size: 12px;
-    color: #a29bfe;
+    color: var(--ui-violet-ink);
     text-align: center;
 }
 
@@ -257,7 +252,7 @@
 }
 
 .rarity-option {
-    border-radius: 10px;
+    border-radius: var(--ui-radius-sm);
     padding: 10px 6px;
     border: 2px solid transparent;
     cursor: pointer;
@@ -268,39 +263,39 @@
 }
 
 .rarity-option.selected { transform: scale(1.05); }
-.rarity-COMMON { background: rgba(127,140,141,0.2); color: #bdc3c7; }
-.rarity-COMMON.selected { border-color: #95a5a6; background: rgba(127,140,141,0.35); }
-.rarity-RARE { background: rgba(41,128,185,0.2); color: #5dade2; }
-.rarity-RARE.selected { border-color: #0abde3; background: rgba(10,189,227,0.2); }
-.rarity-EPIC { background: rgba(142,68,173,0.2); color: #bb8fce; }
-.rarity-EPIC.selected { border-color: #a29bfe; background: rgba(162,155,254,0.2); }
-.rarity-LEGENDARY { background: rgba(241,196,15,0.15); color: #f1c40f; }
-.rarity-LEGENDARY.selected { border-color: #f1c40f; background: rgba(241,196,15,0.2); }
+.rarity-COMMON { background: var(--st-surface-muted); color: var(--st-text-muted); }
+.rarity-COMMON.selected { border-color: var(--st-border); background: var(--st-surface-muted); }
+.rarity-RARE { background: var(--ui-info-soft); color: var(--ui-info-ink); }
+.rarity-RARE.selected { border-color: var(--ui-info); background: var(--ui-info-soft); }
+.rarity-EPIC { background: var(--ui-violet-soft); color: var(--ui-violet-ink); }
+.rarity-EPIC.selected { border-color: var(--ui-violet); background: color-mix(in srgb, var(--ui-violet) 20%, transparent); }
+.rarity-LEGENDARY { background: var(--ui-accent-soft); color: var(--ui-accent-ink); }
+.rarity-LEGENDARY.selected { border-color: var(--ui-accent); background: var(--ui-accent-soft); }
 
 .submit-btn {
     width: 100%;
     padding: 16px;
-    border-radius: 16px;
+    border-radius: var(--ui-radius);
     border: none;
     font-weight: 800;
     font-size: 16px;
     cursor: pointer;
     margin-top: 10px;
-    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
-    color: white;
-    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+    background: linear-gradient(135deg, var(--ui-violet), var(--ui-violet-deep));
+    color: var(--ui-on-violet);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--ui-violet) 40%, transparent);
     transition: all 0.3s ease;
 }
 
-.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(108, 92, 231, 0.55); }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px color-mix(in srgb, var(--ui-violet) 55%, transparent); }
 .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 .form-error {
     background: rgba(255, 118, 117, 0.1);
     border: 1px solid rgba(255, 118, 117, 0.3);
-    border-radius: 10px;
+    border-radius: var(--ui-radius-sm);
     padding: 10px 14px;
-    color: #ff7675;
+    color: var(--ui-bad-ink);
     font-size: 13px;
     margin-top: 10px;
 }
@@ -308,9 +303,9 @@
 .form-success {
     background: rgba(85, 239, 196, 0.1);
     border: 1px solid rgba(85, 239, 196, 0.3);
-    border-radius: 10px;
+    border-radius: var(--ui-radius-sm);
     padding: 10px 14px;
-    color: #55efc4;
+    color: var(--ui-good-ink);
     font-size: 13px;
     margin-top: 10px;
 }
@@ -319,7 +314,7 @@
 .qr-result {
     background: rgba(253, 203, 110, 0.1);
     border: 1px solid rgba(253, 203, 110, 0.3);
-    border-radius: 12px;
+    border-radius: var(--ui-radius-sm);
     padding: 14px;
     margin-top: 14px;
     text-align: center;
@@ -329,16 +324,16 @@
     font-family: monospace;
     font-size: 18px;
     font-weight: bold;
-    color: #fdcb6e;
+    color: var(--ui-accent-ink);
     letter-spacing: 2px;
     margin: 8px 0;
 }
 
 /* Event list cards */
 .event-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 14px;
+    background: var(--st-surface-muted);
+    border: 1px solid var(--st-border);
+    border-radius: var(--ui-radius);
     padding: 14px;
     margin-bottom: 12px;
     position: relative;
@@ -352,7 +347,7 @@
 
 .event-card-meta {
     font-size: 12px;
-    color: #a4b0be;
+    color: var(--st-text-muted);
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -365,8 +360,8 @@
     font-weight: 700;
 }
 
-.badge-active { background: rgba(85,239,196,0.2); color: #55efc4; }
-.badge-inactive { background: rgba(255,118,117,0.2); color: #ff7675; }
+.badge-active { background: rgba(85,239,196,0.2); color: var(--ui-good-ink); }
+.badge-inactive { background: rgba(255,118,117,0.2); color: var(--ui-bad-ink); }
 
 .event-delete-btn {
     position: absolute;
@@ -374,8 +369,8 @@
     right: 10px;
     background: rgba(255,118,117,0.15);
     border: 1px solid rgba(255,118,117,0.3);
-    border-radius: 8px;
-    color: #ff7675;
+    border-radius: var(--ui-radius-sm);
+    color: var(--ui-bad-ink);
     font-size: 11px;
     font-weight: bold;
     padding: 4px 8px;

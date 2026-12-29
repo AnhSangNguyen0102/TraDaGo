@@ -778,7 +778,7 @@ export default function SocialFeedScreen({ user, onRequireLogin, onOpenProfile }
                                         className={`post-action-btn ${likedPosts.has(post.post_id) ? 'active-like' : ''}`}
                                         onClick={() => handleLike(post.post_id)}
                                     >
-                                        <Heart size={16} fill={likedPosts.has(post.post_id) ? '#ff4757' : 'none'} />
+                                        <Heart size={16} fill={likedPosts.has(post.post_id) ? 'var(--ui-bad)' : 'none'} />
                                         <span>{post.likes_count || 0}</span>
                                     </button>
                                     <button 
@@ -792,7 +792,7 @@ export default function SocialFeedScreen({ user, onRequireLogin, onOpenProfile }
                                         className={`post-action-btn ${savedPosts.has(post.post_id) ? 'active-save' : ''}`}
                                         onClick={() => handleSave(post.post_id)}
                                     >
-                                        <Bookmark size={16} fill={savedPosts.has(post.post_id) ? '#9b59b6' : 'none'} />
+                                        <Bookmark size={16} fill={savedPosts.has(post.post_id) ? 'var(--ui-violet)' : 'none'} />
                                         <span>{savedPosts.has(post.post_id) ? 'Đã lưu' : 'Lưu'}</span>
                                     </button>
                                 </div>

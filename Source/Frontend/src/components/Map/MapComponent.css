@@ -14,11 +14,11 @@
     height: 350px;
     width: 100%;
     margin-bottom: 25px;
-    border-radius: 24px;
+    border-radius: var(--ui-radius-lg);
     border: 3px solid var(--map-ink);
     background:
         radial-gradient(circle at 20% 14%, rgba(255, 255, 255, 0.46) 0 8%, transparent 9%),
-        linear-gradient(180deg, #f6df9d 0%, #a9df9b 48%, #8fcce7 100%);
+        linear-gradient(180deg, var(--ui-accent) 0%, var(--ui-good) 48%, var(--ui-info) 100%);
     box-shadow: 0 6px 0 var(--map-ink), 0 14px 26px rgba(34, 50, 72, 0.2);
 }
 
@@ -32,7 +32,7 @@
     border-radius: 0;
     background:
         radial-gradient(circle at 15% 14%, rgba(255, 245, 184, 0.42) 0 8%, transparent 9%),
-        linear-gradient(180deg, #f6df9d 0%, #a5df9b 50%, #8fcce7 100%);
+        linear-gradient(180deg, var(--ui-accent) 0%, var(--ui-good) 50%, var(--ui-info) 100%);
 }
 
 .game-map-shell::before {
@@ -83,8 +83,8 @@
 .game-map-canvas.leaflet-container {
     background:
         radial-gradient(circle at 20% 20%, rgba(255, 236, 140, 0.2), transparent 24%),
-        linear-gradient(180deg, #f6df9d 0%, #a9df9b 48%, #8fcce7 100%);
-    font-family: 'Be Vietnam Pro', sans-serif;
+        linear-gradient(180deg, var(--ui-accent) 0%, var(--ui-good) 48%, var(--ui-info) 100%);
+    font-family: var(--ui-font);
 }
 
 .game-map-shell .leaflet-tile-pane {
@@ -108,7 +108,7 @@
 }
 
 .game-map-shell.map-style-voyager .leaflet-tile-pane {
-    filter: saturate(1.18) contrast(1.02) brightness(1.04) hue-rotate(-5deg);
+    filter: saturate(1.18) contrast(1.02) brightness(1.04) hue-rotate(-5deg) var(--ui-map-filter);
 }
 
 .game-map-shell.map-style-satellite .leaflet-tile-pane {
@@ -116,7 +116,7 @@
 }
 
 .game-map-shell.map-style-traffic .leaflet-tile-pane {
-    filter: saturate(1.55) contrast(1.28) brightness(1.12) hue-rotate(14deg);
+    filter: saturate(1.55) contrast(1.28) brightness(1.12) hue-rotate(14deg) var(--ui-map-filter);
 }
 
 .custom-div-icon.game-stop-icon,
@@ -130,10 +130,10 @@
     height: 34px;
     border-radius: 11px 11px 16px 16px;
     background:
-        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.96) 0 12%, transparent 13%),
-        linear-gradient(180deg, #fff176 0%, var(--marker-color, #2196f3) 42%, #145ea8 100%);
+        radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--st-surface) 96%, transparent) 0 12%, transparent 13%),
+        linear-gradient(180deg, var(--ui-accent) 0%, var(--marker-color, var(--ui-info-deep)) 42%, var(--ui-info-deep) 100%);
     border: 3px solid #ffffff;
-    color: #1d2d44;
+    color: var(--ui-on-accent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -142,7 +142,7 @@
     box-shadow:
         0 0 0 2px rgba(44, 62, 80, 0.95),
         0 6px 0 rgba(44, 62, 80, 0.65),
-        0 0 18px var(--marker-color, #2196f3);
+        0 0 18px var(--marker-color, var(--ui-info));
     position: relative;
     transform: translateY(-8px) rotate(-4deg);
 }
@@ -175,17 +175,17 @@
     height: 42px;
     border-radius: 50%;
     background:
-        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.92) 0 13%, transparent 14%),
-        linear-gradient(145deg, #fff176 0%, var(--task-color, #7f8c8d) 58%, #202a44 100%);
+        radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--st-surface) 92%, transparent) 0 13%, transparent 14%),
+        linear-gradient(145deg, var(--ui-accent) 0%, var(--task-color, #7f8c8d) 58%, #202a44 100%);
     border: 3px solid #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff;
+    color: var(--ui-on-accent);
     box-shadow:
         0 0 0 2px rgba(44, 62, 80, 0.9),
         0 7px 0 rgba(44, 62, 80, 0.55),
-        0 0 24px var(--task-color, #7f8c8d);
+        0 0 24px var(--task-color, var(--st-border));
     cursor: pointer;
     position: relative;
     animation: map-float 2s infinite ease-in-out;
@@ -198,7 +198,7 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    border: 2px dashed var(--task-color, #7f8c8d);
+    border: 2px dashed var(--task-color, var(--st-border));
     animation: map-spin 8s infinite linear;
     opacity: 0.85;
 }
@@ -206,13 +206,13 @@
 .game-map-popup .leaflet-popup-content-wrapper {
     background: var(--map-cream);
     border: 2px solid var(--map-ink);
-    border-radius: 14px;
+    border-radius: var(--ui-radius);
     box-shadow: 0 6px 0 rgba(44, 62, 80, 0.5);
 }
 
 .game-map-popup .leaflet-popup-content {
     margin: 10px 12px;
-    font-family: 'Be Vietnam Pro', sans-serif;
+    font-family: var(--ui-font);
     font-size: 12px;
     line-height: 1.45;
     color: var(--map-ink);
@@ -228,7 +228,7 @@
 }
 
 .game-map-popup .leaflet-popup-close-button {
-    color: #576574;
+    color: var(--st-text-muted);
     font-size: 16px;
     right: 8px;
     top: 6px;
@@ -236,13 +236,13 @@
 
 .game-map-shell .leaflet-bar {
     border: 2px solid var(--map-ink);
-    border-radius: 14px;
+    border-radius: var(--ui-radius);
     overflow: hidden;
     box-shadow: 0 4px 0 rgba(44, 62, 80, 0.75);
 }
 
 .game-map-shell .leaflet-bar a {
-    background: #fffef5;
+    background: var(--st-surface-muted);
     color: var(--map-ink);
     border-bottom: 2px solid rgba(44, 62, 80, 0.12);
     width: 34px;
@@ -254,13 +254,13 @@
 
 .game-map-shell .leaflet-bar a:hover {
     background: var(--map-accent);
-    color: #243447;
+    color: var(--st-text);
 }
 
 .game-map-shell .leaflet-control-attribution {
     background: rgba(26, 38, 54, 0.78);
-    color: #dff2ff;
-    border-top-left-radius: 8px;
+    color: var(--ui-info-ink);
+    border-top-left-radius: var(--ui-radius-sm);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-bottom: 0;
     border-right: 0;
@@ -269,7 +269,7 @@
 }
 
 .game-map-shell .leaflet-control-attribution a {
-    color: #f8cb2e;
+    color: var(--ui-accent-ink);
 }
 
 @keyframes map-float {

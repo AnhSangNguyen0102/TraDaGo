@@ -2,11 +2,13 @@
 //
 // Draw-call budget: every static solid (island, roads, houses, trees, landmarks,
 // bridges) is merged into ONE vertex-coloured mesh; windows, water, waterfalls and
-// contact shadows are one mesh each; moving things (cars, boats, clouds, route
-// dashes) are InstancedMeshes.
+// contact shadows are one mesh each; moving things (cars, boats, route dashes) are
+// InstancedMeshes, and all clouds and mist share one mesh too (softClouds.js).
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createActors } from './dioramaActors';
 import { createZones } from './weatherZones';
+import { FRAME_RADIUS } from './compassFrame';
+import { createSoftClouds, createCloudShadows, CLOUD_SHAPES } from './softClouds';
 import { mulberry32, makePolylineSampler, polylineDistance, clipToRim, rimRadius } from './layout';
 import {
     clampToRim, turfGeometry, cliffGeometry, rectOnIsland, seaGeometry, waterfallGeometry, waterfallTexture, patchNoise, CLIFF_BOTTOM,
@@ -16,6 +18,13 @@ import { STOP_KINDS } from './stopKinds';
 
 const CAR_COLORS = [0xd9523f, 0xf2c14b, 0x4f8fc4, 0xffffff, 0x6aa86a, 0xe88a4a, 0xeef0f2, 0x3f5f7a];
 const HERO_SCALE = 1.22;
+const SUN = [-9, 16, 8]; // where the light comes from, as in CityDiorama.jsx
+const HEAP = CLOUD_SHAPES.indexOf('heap');
+const LONG = CLOUD_SHAPES.indexOf('long');
+const TOWER = CLOUD_SHAPES.indexOf('tower');
+const VEIL = CLOUD_SHAPES.indexOf('veil');
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const ease = (a, b, v) => { const k = clamp01((v - a) / (b - a)); return k * k * (3 - 2 * k); };
 
 // route colours by the state of the leg
 const LEG_STYLE = {
@@ -1351,72 +1360,55 @@ export function buildDiorama(THREE, opts) {
     cabinMesh.frustumCulled = false;
     if (boatCount) root.add(boatMesh, cabinMesh);
 
-    /* ---------- clouds + their soft shadows ---------- */
+    /* ---------- clouds in two layers: weather high above the roofs, mist around the compass ---------- */
     // the pool is sized for an overcast sky; the weather decides how many are out
-    const cloudCount = low ? 10 : 16;
-    const fairClouds = low ? Math.max(3, (cfg.clouds || 6) - 3) : cfg.clouds || 6;
-    const sky = { active: fairClouds, dark: 0, darkNow: 0 };
-    const puffsPer = 5;
-    const cloudGeo = track(new THREE.IcosahedronGeometry(0.5, low ? 1 : 2));
-    const cloudMat = track(new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xfff6e8, emissiveIntensity: 0.35, transparent: true, opacity: 0.88 }));
-    const cloudWhite = new THREE.Color(0xffffff);
-    const cloudGrey = new THREE.Color(0x6f7a89);
-    const emitWarm = new THREE.Color(0xfff6e8);
-    const emitCool = new THREE.Color(0x3a4452);
-    const lowCloudN = low ? 4 : 8;
-    const cloudMesh = new THREE.InstancedMesh(cloudGeo, cloudMat, cloudCount * puffsPer + lowCloudN * 3);
-    const cloudShadowMat = track(new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.3, color: 0x000000 }));
-    const cloudShadows = new THREE.InstancedMesh(track(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), cloudShadowMat, cloudCount);
-    cloudShadows.renderOrder = 1;
+    const cloudCount = low ? 9 : 14;
+    const fairClouds = Math.min(cloudCount, low ? 3 : cfg.clouds || 4);
+    const sky = { active: fairClouds, cover: 0.3, coverNow: 0.3, dark: 0, darkNow: 0 };
     const clouds = [];
     for (let i = 0; i < cloudCount; i += 1) {
-        const puffs = [];
-        const size = rand(0.7, 1.15);
-        const turn = rand(-0.7, 0.7);
-        for (let k = 0; k < puffsPer; k += 1) {
-            const along = (k - 2) * 0.55 * size;
-            puffs.push({ dx: along * Math.cos(turn) + rand(-0.12, 0.12), dy: (k === 2 ? 0.32 : k % 2 ? 0.15 : 0) * size, dz: along * Math.sin(turn) + rand(-0.35, 0.35) * size, s: (k === 2 ? 1.35 : rand(0.8, 1.1)) * size });
-        }
-        const y = cfg.lowClouds && i % 2 ? rand(3.6, 4.6) : rand(4.8, 6.6);
-        // under a heavy sky the clouds sink lower over the land and swell
-        clouds.push({ x: rand(-R - 3, R + 3), y, yLow: rand(3.3, 4.6), z: rand(-R, R * 0.7), speed: rand(0.18, 0.32), puffs, size, vis: i < fairClouds ? 1 : 0 });
+        const size = rand(1.15, 1.85);
+        clouds.push({
+            // x and z step by two unrelated fractions: spread out evenly, never in rows
+            x: ((0.2 + i * 0.7549) % 1) * (R * 2 + 8) - R - 4,
+            // clear of the tallest roofs in any weather
+            y: rand(6.2, 7.6),
+            z: ((0.05 + i * 0.5698) % 1) * R * 1.9 - R * 1.05 + rand(-0.5, 0.5),
+            speed: rand(0.16, 0.3), size, seed: rng() * 9, yaw: rand(-0.3, 0.3),
+            shape: pick([HEAP, LONG, TOWER]), flat: rand(0.68, 0.86), vis: i < fairClouds ? 1 : 0,
+        });
     }
-    // clouds the compass floats on
-    const floor = [];
-    for (let i = 0; i < lowCloudN; i += 1) {
-        const a = ((i + 0.35) / lowCloudN) * Math.PI * 2;
-        floor.push({ x: Math.cos(a) * R * rand(1.2, 1.3), y: CLIFF_BOTTOM - rand(0.3, 0.9), z: Math.sin(a) * R * rand(1.2, 1.3), s: rand(1.1, 1.9), ph: rng() * 6 });
+    // thin mist hugging the rim of the compass: the island floats on it
+    const rimMist = [];
+    const rimN = low ? 7 : 13;
+    for (let i = 0; i < rimN; i += 1) {
+        const wide = i % 3 === 0;
+        rimMist.push({
+            a: ((i + rand(0.2, 0.7)) / rimN) * Math.PI * 2, r: R * (wide ? rand(1.14, 1.2) : rand(1.19, 1.3)), y: CLIFF_BOTTOM - rand(0.2, 0.9),
+            size: wide ? rand(2.1, 2.6) : rand(1.25, 1.85), flat: wide ? 0.44 : 0.6, opacity: wide ? 0.5 : 0.72, seed: rng() * 9, ph: rng() * 6,
+        });
     }
-    cloudMesh.frustumCulled = false;
-    cloudShadows.frustumCulled = false;
-    root.add(cloudMesh, cloudShadows);
 
     /* ---------- fog of war: mist over the places still ahead ---------- */
     const mist = [];
     placed.forEach((p, i) => {
         if (!fogged[i] && !clearing[i]) return;
-        const n = low ? 6 : 9;
+        const n = low ? 2 : 3;
+        const start = rng() * 6;
         for (let k = 0; k < n; k += 1) {
-            const a = (k / n) * Math.PI * 2;
-            const d = k % 3 === 0 ? 0.35 : 0.95;
-            mist.push({ x: p.x + Math.cos(a) * d, z: p.z + Math.sin(a) * d, y: rand(0.35, 0.8), s: rand(0.95, 1.35), ph: rng() * 6, lift: !!clearing[i], out: a });
+            const a = start + (k / n) * Math.PI * 2;
+            mist.push({ x: p.x + Math.cos(a) * 0.55, z: p.z + Math.sin(a) * 0.55, y: rand(0.45, 0.8), s: rand(0.8, 0.98), yaw: rand(-0.4, 0.4), seed: rng() * 9, ph: rng() * 6, lift: !!clearing[i], out: a });
         }
     });
-    let mistMesh = null;
-    if (mist.length) {
-        mistMesh = new THREE.InstancedMesh(cloudGeo, track(new THREE.MeshLambertMaterial({ color: 0xf3f6f8, emissive: 0xffffff, emissiveIntensity: 0.28, transparent: true, opacity: 0.8, depthWrite: false })), mist.length);
-        mistMesh.frustumCulled = false;
-        mistMesh.renderOrder = 8;
-        root.add(mistMesh);
-    }
 
-    /* ---------- foam at the foot of the waterfalls ---------- */
-    let foamMesh = null;
-    if (foam.length) {
-        foamMesh = new THREE.InstancedMesh(track(new THREE.IcosahedronGeometry(0.5, 1)), track(new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xdff4f8, emissiveIntensity: 0.3, transparent: true, opacity: 0.85 })), foam.length);
-        foamMesh.frustumCulled = false;
-        root.add(foamMesh);
-    }
+    const softClouds = createSoftClouds(THREE, { track, low, sun: SUN, dial: [CLIFF_BOTTOM + 0.1, R * FRAME_RADIUS], capacity: cloudCount + rimN + mist.length + foam.length + 8 });
+    root.add(softClouds.mesh);
+    const cloudShade = createCloudShadows(THREE, { track, reach: R * 1.1, slant: [-SUN[0] / SUN[1], -SUN[2] / SUN[1]] });
+    const shades = [];
+    let shadeFrame = 0;
+    let nightNow = 0;
+    const cloudTop = new THREE.Color();
+    const cloudBottom = new THREE.Color();
 
     /* ---------- hot-air balloon ---------- */
     let balloon = null;
@@ -1439,7 +1431,7 @@ export function buildDiorama(THREE, opts) {
     });
 
     /* ---------- weather of single regions (long trips) ---------- */
-    const zones = createZones(THREE, { root, track, low, cloudGeo, haloTex });
+    const zones = createZones(THREE, { root, track, low, haloTex });
 
     /** Weather over the whole island, or per region when `regions` ([{ x, z, r, weather }]) is given. */
     let skyKnown = false;
@@ -1454,17 +1446,21 @@ export function buildDiorama(THREE, opts) {
         if (regions.length) {
             // the regions bring their own clouds and rain; the sky above stays quiet
             sky.active = Math.min(2, fairClouds);
+            sky.cover = 0.3;
             sky.dark = regions.reduce((sum, z) => sum + (z.weather.dark || 0), 0) / regions.length * 0.35;
             actors.setWeather({});
             return;
         }
         if (!w) {
             sky.active = fairClouds;
+            sky.cover = 0.3;
             sky.dark = 0;
             actors.setWeather({});
             return;
         }
-        sky.active = Math.round(cloudCount * Math.max(0, Math.min(1, w.cover ?? 0.4)));
+        sky.cover = clamp01(w.cover ?? 0.4);
+        // even a clear day keeps a small cloud or two at the edge of the view
+        sky.active = Math.max(2, Math.round(cloudCount * sky.cover));
         sky.dark = w.dark || 0;
         actors.setWeather(w);
     };
@@ -1591,80 +1587,70 @@ export function buildDiorama(THREE, opts) {
         }
         dummy.rotation.set(0, 0, 0);
 
-        let ci = 0;
+        /* clouds and mist */
         const span = R * 2 + 8;
-        sky.darkNow += (sky.dark - sky.darkNow) * (1 - Math.exp(-dt * 1.2));
-        cloudMat.color.copy(cloudWhite).lerp(cloudGrey, sky.darkNow);
-        cloudMat.emissive.copy(emitWarm).lerp(emitCool, sky.darkNow);
-        cloudMat.emissiveIntensity = 0.35 - sky.darkNow * 0.2;
-        cloudShadowMat.opacity = 0.3 + sky.darkNow * 0.15;
+        const skyK = 1 - Math.exp(-dt * 1.2);
+        sky.darkNow += (sky.dark - sky.darkNow) * skyK;
+        sky.coverNow += (sky.cover - sky.coverNow) * skyK;
+        const wet = clamp01(sky.darkNow * 1.7);
+        const eye = camera.position;
+        // zoomed in on a street, the camera looks out from under the clouds
+        const above = (y) => ease(0.42, 0.78, 1 - y / Math.max(eye.y, 0.1));
+        softClouds.begin();
+        shades.length = 0;
         clouds.forEach((c, k) => {
             c.vis += ((k < sky.active ? 1 : 0) - c.vis) * (1 - Math.exp(-dt * 0.8));
-            const swell = 1 + sky.darkNow * 0.55;
-            const vis = (c.vis < 0.01 ? 0.0001 : c.vis) * swell;
-            const cy = c.y + (c.yLow - c.y) * Math.min(1, sky.darkNow * 1.4);
-            let cx = c.x + t * c.speed * speedK;
-            cx = (((cx + R + 4) % span) + span) % span - R - 4;
-            const bob = Math.sin(t * 0.5 + k) * 0.15;
-            c.puffs.forEach((pf) => {
-                dummy.position.set(cx + pf.dx * swell, cy + pf.dy + bob, c.z + pf.dz);
-                dummy.scale.set(pf.s * vis, pf.s * 0.78 * vis, pf.s * vis);
-                dummy.updateMatrix();
-                cloudMesh.setMatrixAt(ci, dummy.matrix);
-                ci += 1;
+            if (c.vis < 0.01) return;
+            const x = ((((c.x + t * c.speed * speedK + R + 4) % span) + span) % span) - R - 4;
+            const y = c.y + Math.sin(t * 0.35 + k) * 0.12;
+            const size = c.size * (0.88 + sky.coverNow * 0.42) * (0.7 + 0.3 * c.vis);
+            // fade in and out at the two ends of the lane
+            const ends = Math.min(1, Math.min(x + R + 4, R + 4 - x) / 2.5);
+            // where it sits in front of the land, it thins out so that the map stays readable
+            const reach = eye.y / (eye.y - y);
+            const over = 1 - ease(0.5, 1, Math.hypot(eye.x + (x - eye.x) * reach, eye.z + (c.z - eye.z) * reach) / R);
+            const seen = c.vis * ends;
+            softClouds.add(x, y, c.z, {
+                size, flat: c.flat, yaw: c.yaw + Math.sin(t * 0.05 * speedK + k) * 0.25, shape: c.shape, seed: c.seed,
+                opacity: seen * above(y) * (0.85 - over * 0.3), rain: wet, cover: sky.coverNow,
             });
-            // shadow follows the sun direction (light from -x, +z, above)
-            const sx = cx + cy * 0.56;
-            const sz = c.z - cy * 0.5;
-            const inside = terrain.insideBase(sx, sz, -0.5) ? vis : 0.001;
-            dummy.position.set(sx, 0.07, sz);
-            dummy.scale.set(3.4 * c.size * inside, 1, 2.0 * c.size * inside);
-            dummy.updateMatrix();
-            cloudShadows.setMatrixAt(k, dummy.matrix);
+            shades.push({ x, y, z: c.z, rx: size * 1.5, rz: size * 0.95, k: seen, seed: c.seed });
         });
-        floor.forEach((f) => {
-            for (let k = 0; k < 3; k += 1) {
-                dummy.position.set(f.x + (k - 1) * f.s * 0.7, f.y + Math.sin(t * 0.4 + f.ph + k) * 0.12, f.z + (k % 2) * 0.4);
-                dummy.scale.set(f.s * (k === 1 ? 1.3 : 1), f.s * 0.6, f.s);
-                dummy.updateMatrix();
-                cloudMesh.setMatrixAt(ci, dummy.matrix);
-                ci += 1;
-            }
+        rimMist.forEach((m) => {
+            const a = m.a + t * 0.006 * speedK;
+            softClouds.add(Math.cos(a) * m.r, m.y + Math.sin(t * 0.3 + m.ph) * 0.1, Math.sin(a) * m.r, {
+                size: m.size, flat: m.flat, yaw: -a - Math.PI / 2 + Math.sin(t * 0.04 + m.ph) * 0.2, shape: VEIL, seed: m.seed,
+                opacity: m.opacity, rain: wet * 0.7, cover: 0.35, pull: 1.6,
+            });
         });
-        cloudMesh.instanceMatrix.needsUpdate = true;
-        cloudShadows.instanceMatrix.needsUpdate = true;
+        mist.forEach((m) => {
+            const gone = m.lift ? clamp01((t - 0.6) / 2.6) : 0;
+            const drift = Math.sin(t * 0.4 * speedK + m.ph) * 0.12;
+            softClouds.add(m.x + drift + Math.cos(m.out) * gone * 1.6, m.y + gone * 1.8, m.z + Math.sin(m.out) * gone * 1.6, {
+                size: m.s * (1 + gone * 0.5), flat: 0.66, yaw: m.yaw, shape: VEIL, seed: m.seed, opacity: 0.74 * (1 - gone), rain: wet * 0.35, cover: 0.6, pull: 1.3,
+            });
+        });
+        // spray where the waterfalls land
+        foam.forEach((f) => {
+            const puff = 0.85 + Math.sin(t * 2.4 * speedK + f.ph) * 0.15;
+            softClouds.add(f.x, CLIFF_BOTTOM + 0.22, f.z, { size: f.s * puff * 0.95, flat: 0.8, yaw: f.ph, shape: HEAP, seed: f.ph + t * 0.05, opacity: 0.8, rain: wet * 0.2, cover: 0.7, pull: 0.5 });
+        });
+        zones.update(t, dt, camera, reduced, softClouds, shades);
+        softClouds.commit(t * speedK, camera);
+        shadeFrame += 1;
+        if (shadeFrame % 3 === 1) cloudShade.draw(shades, (0.16 + wet * 0.02) * (1 - nightNow * 0.55));
 
         if (waterMat) waterMat.emissiveIntensity = 0.1 + Math.sin(t * 1.3) * 0.04;
         if (fallTex) fallTex.offset.y = (t * 0.55 * speedK) % 1;
-        if (foamMesh) {
-            foam.forEach((f, k) => {
-                dummy.position.set(f.x, CLIFF_BOTTOM + 0.1 + Math.abs(Math.sin(t * 2.2 + f.ph)) * 0.08, f.z);
-                dummy.scale.setScalar(f.s * (0.85 + Math.sin(t * 3 + f.ph) * 0.15));
-                dummy.updateMatrix();
-                foamMesh.setMatrixAt(k, dummy.matrix);
-            });
-            foamMesh.instanceMatrix.needsUpdate = true;
-        }
-        if (mistMesh) {
-            mist.forEach((m, k) => {
-                const gone = m.lift ? Math.min(1, Math.max(0, (t - 0.6) / 2.6)) : 0;
-                const drift = Math.sin(t * 0.5 + m.ph) * 0.12;
-                dummy.position.set(m.x + drift + Math.cos(m.out) * gone * 1.6, m.y + gone * 1.8, m.z + Math.sin(m.out) * gone * 1.6);
-                dummy.scale.set(m.s * (1 - gone) + 0.001, m.s * 0.6 * (1 - gone) + 0.001, m.s * (1 - gone) + 0.001);
-                dummy.updateMatrix();
-                mistMesh.setMatrixAt(k, dummy.matrix);
-            });
-            mistMesh.instanceMatrix.needsUpdate = true;
-        }
         if (balloon) {
             const [bx, by, bz] = decor.balloon;
             balloon.position.set(bx + Math.sin(t * 0.13) * 1.1, by + Math.sin(t * 0.6) * 0.16, bz + Math.cos(t * 0.11) * 0.7);
             balloon.rotation.y = t * 0.1;
         }
-        zones.update(t, dt, camera, reduced);
-
         actors.update(t, dt, camera, reduced);
     };
+
+    cloudShade.attach(root);
 
     const dispose = () => {
         actors.dispose();
@@ -1682,6 +1668,13 @@ export function buildDiorama(THREE, opts) {
         plantFlag: actors.plantFlag,
         hopMascot: actors.hop,
         setWeather,
+        /** Colours of the cloud tops and bellies at this time of day. */
+        setCloudLight(top, bottom, night) {
+            nightNow = night;
+            // thunder clouds go darker still
+            const heavy = 1 - Math.max(0, sky.darkNow - 0.6) * 1.1;
+            softClouds.setLight(cloudTop.copy(top).multiplyScalar(heavy), cloudBottom.copy(bottom).multiplyScalar(heavy), actors.flash);
+        },
         /** 0 = day … 1 = night: windows light up */
         setNight(k) { if (glassMat) glassMat.emissiveIntensity = k * 0.95; },
         heroes: heroes.map((h) => h.mesh),

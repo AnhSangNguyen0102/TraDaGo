@@ -83,9 +83,9 @@ const FOG_GREY = 0x9aa5b4;
 
 // light by the time of day
 const PHASES = {
-    day: { sun: 0xfff0d2, sunI: 2.3, sky: 0xeaf6ff, ground: 0xa08f66, hemiI: 1.25, haze: FOG_FAIR, night: 0 },
-    dusk: { sun: 0xffb070, sunI: 2.1, sky: 0xffdcb8, ground: 0x8f6f5a, hemiI: 1.05, haze: 0xf6c9a0, night: 0.55 },
-    night: { sun: 0xa9c0ff, sunI: 1.0, sky: 0x8ea3dc, ground: 0x3a4468, hemiI: 1.0, haze: 0x3a4a74, night: 1 },
+    day: { sun: 0xfff0d2, sunI: 2.3, sky: 0xeaf6ff, ground: 0xa08f66, hemiI: 1.25, haze: FOG_FAIR, night: 0, cloudTop: 0xfffdf5, cloudBottom: 0xd4e4f2 },
+    dusk: { sun: 0xffb070, sunI: 2.1, sky: 0xffdcb8, ground: 0x8f6f5a, hemiI: 1.05, haze: 0xf6c9a0, night: 0.55, cloudTop: 0xfff0da, cloudBottom: 0xdcaea6 },
+    night: { sun: 0xa9c0ff, sunI: 1.0, sky: 0x8ea3dc, ground: 0x3a4468, hemiI: 1.0, haze: 0x3a4a74, night: 1, cloudTop: 0xa9b8e0, cloudBottom: 0x4c5c8c },
 };
 const currentPhase = () => {
     // DEV: ?hour=20 previews another time of day
@@ -261,6 +261,7 @@ const CityDiorama = ({
             const light = {
                 sun: new THREE.Color(startPhase.sun), sky: new THREE.Color(startPhase.sky), ground: new THREE.Color(startPhase.ground),
                 haze: new THREE.Color(startPhase.haze), sunI: startPhase.sunI, hemiI: startPhase.hemiI, night: startPhase.night,
+                cloudTop: new THREE.Color(startPhase.cloudTop), cloudBottom: new THREE.Color(startPhase.cloudBottom),
             };
             const mixTo = new THREE.Color();
             const hemi = new THREE.HemisphereLight(startPhase.sky, startPhase.ground, startPhase.hemiI);
@@ -664,6 +665,8 @@ const CityDiorama = ({
                 light.sky.lerp(mixTo.set(ph.sky), kk);
                 light.ground.lerp(mixTo.set(ph.ground), kk);
                 light.haze.lerp(mixTo.set(ph.haze), kk);
+                light.cloudTop.lerp(mixTo.set(ph.cloudTop), kk);
+                light.cloudBottom.lerp(mixTo.set(ph.cloudBottom), kk);
                 light.sunI += (ph.sunI - light.sunI) * kk;
                 light.hemiI += (ph.hemiI - light.hemiI) * kk;
                 light.night += (ph.night - light.night) * kk;
@@ -672,7 +675,10 @@ const CityDiorama = ({
                 hemi.color.copy(light.sky).lerp(skyGrey, lightWx.dark * (1 - light.night * 0.6));
                 hemi.groundColor.copy(light.ground);
                 hemi.intensity = light.hemiI * (1 - lightWx.dark * 0.32) + flash * 1.1;
-                if (ctx && ctx.world) ctx.world.setNight(Math.max(light.night, lightWx.dark * 0.7));
+                if (ctx && ctx.world) {
+                    ctx.world.setNight(Math.max(light.night, lightWx.dark * 0.7));
+                    ctx.world.setCloudLight(light.cloudTop, light.cloudBottom, light.night);
+                }
                 scene.fog.color.copy(light.haze).lerp(fogGrey, Math.min(1, lightWx.dark + lightWx.fog * 0.4) * (1 - light.night * 0.6));
                 scene.fog.near = view.dist * (0.98 - lightWx.fog * 0.45);
                 scene.fog.far = view.dist * (2.3 - lightWx.fog * 0.6);

@@ -4,8 +4,7 @@
     height: 100%;
     min-height: 0;
     overflow-y: auto;
-    background-color: var(--st-bg, #e0f2fe);
-    font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+    font-family: var(--ui-font-head);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -25,7 +24,7 @@
     width: 100%;
     height: var(--chat-visual-height, 100dvh);
     padding-bottom: 0;
-    background-color: var(--st-bg, #e0f2fe);
+    background: var(--st-bg);
 }
 
 @media (max-width: 600px) {
@@ -54,13 +53,15 @@
 .chat-title {
     font-size: 26px;
     font-weight: 900;
-    color: var(--game-border-color, #2c3e50);
-    text-shadow: 2px 2px 0px #ffffff;
+    color: var(--ui-title);
+    text-shadow: var(--ui-title-shadow);
+    color: var(--ui-title);
+    text-shadow: var(--ui-title-shadow);
 }
 
 .chat-subtitle {
     font-size: 11px;
-    color: #747d8c;
+    color: var(--st-text-muted);
     font-weight: 700;
     margin-top: 2px;
 }
@@ -76,7 +77,7 @@
 
 .empty-friends {
     padding: 40px 20px;
-    background-color: #ffffff;
+    background: var(--ui-card);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -92,7 +93,7 @@
 }
 
 .friend-item-card {
-    background-color: #ffffff;
+    background: var(--ui-card);
     padding: 12px;
     display: flex;
     align-items: center;
@@ -108,9 +109,9 @@
 .friend-avatar {
     width: 48px;
     height: 48px;
-    border: 2px solid var(--game-border-color, #2c3e50);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 50%;
-    background-color: var(--game-yellow, #ffd32d);
+    background: var(--game-yellow, var(--ui-accent));
 }
 
 .friend-info {
@@ -130,12 +131,12 @@
 .friend-name {
     font-size: 14px;
     font-weight: 900;
-    color: var(--game-border-color, #2c3e50);
+    color: var(--st-text);
 }
 
 .friend-rank-badge {
-    background-color: var(--game-orange, #ff9f1a);
-    color: #ffffff;
+    background: var(--game-orange, var(--ui-warm));
+    color: var(--ui-on-warm);
     font-size: 8px;
     font-weight: 900;
     padding: 2px 6px;
@@ -144,7 +145,7 @@
 
 .friend-bio {
     font-size: 11px;
-    color: #747d8c;
+    color: var(--st-text-muted);
     font-weight: 600;
 }
 
@@ -157,7 +158,7 @@
 .chat-arrow {
     font-size: 20px;
     font-weight: 900;
-    color: #cbd5e1;
+    color: var(--st-text-muted);
 }
 
 /* Active Chat View */
@@ -170,7 +171,7 @@
 }
 
 .active-chat-header {
-    background-color: #ffffff;
+    background: var(--ui-card);
     padding: 12px;
     display: flex;
     flex-shrink: 0;
@@ -183,7 +184,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--game-border-color, #2c3e50);
+    color: var(--st-text);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -199,14 +200,14 @@
 .active-friend-avatar {
     width: 36px;
     height: 36px;
-    border: 2px solid var(--game-border-color, #2c3e50);
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 50%;
 }
 
 .active-friend-name {
     font-size: 13px;
     font-weight: 900;
-    color: var(--game-border-color, #2c3e50);
+    color: var(--st-text);
     margin: 0;
 }
 
@@ -214,7 +215,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--game-red, #ff4757);
+    color: var(--ui-bad-ink);
 }
 
 .chat-messages-area {
@@ -231,7 +232,7 @@
 
 .chat-empty-history {
     margin: auto;
-    color: #747d8c;
+    color: var(--st-text-muted);
     font-size: 12px;
     font-weight: 700;
     max-width: 220px;
@@ -263,22 +264,22 @@
 .bubble-avatar {
     width: 28px;
     height: 28px;
-    border: 1.5px solid var(--game-border-color, #2c3e50);
+    border: 1.5px solid var(--game-border-color);
     border-radius: 50%;
 }
 
 .message-bubble {
-    background-color: #ffffff;
+    background: var(--ui-card);
     padding: 10px 12px;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    border-radius: 16px !important;
+    border-radius: var(--ui-radius) !important;
 }
 
 .message-bubble.blue {
-    background-color: var(--game-sky, #70a1ff);
-    color: #ffffff;
+    background: var(--game-sky, var(--ui-info));
+    color: var(--ui-on-info);
 }
 
 .message-bubble.blue .message-time {
@@ -293,7 +294,7 @@
 
 .message-time {
     font-size: 8px;
-    color: #a4b0be;
+    color: var(--st-text-muted);
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -305,7 +306,7 @@
     bottom: 8px;
     left: 0;
     right: 0;
-    background-color: #ffffff;
+    background: var(--ui-card);
     padding: 6px;
     display: flex;
     align-items: center;
@@ -347,9 +348,9 @@ html.chat-keyboard-visible .chat-input-row {
 .chat-input-box {
     flex: 1;
     border: none;
-    background-color: #f1f2f6;
+    background: var(--st-surface-muted);
     padding: 10px 14px;
-    border-radius: 16px;
+    border-radius: var(--ui-radius);
     font-size: 12px;
     font-weight: 700;
     outline: none;
@@ -357,19 +358,19 @@ html.chat-keyboard-visible .chat-input-row {
 
 .send-msg-btn {
     padding: 10px 14px !important;
-    border-radius: 16px !important;
+    border-radius: var(--ui-radius) !important;
     height: auto !important;
 }
 
 .friend-last-message {
     font-size: 11px;
-    color: #747d8c;
+    color: var(--st-text-muted);
     font-weight: 600;
 }
 
 .friend-last-message.unread-bold {
     font-weight: 900;
-    color: var(--game-border-color, #2c3e50);
+    color: var(--st-text);
 }
 
 .friend-time-col {
@@ -382,71 +383,17 @@ html.chat-keyboard-visible .chat-input-row {
 
 .friend-time {
     font-size: 9px;
-    color: #a4b0be;
+    color: var(--st-text-muted);
     font-weight: 800;
 }
 
 .unread-badge {
     width: 8px;
     height: 8px;
-    background-color: var(--game-sky, #70a1ff);
+    background: var(--game-sky, var(--ui-info));
     border-radius: 50%;
     display: inline-block;
 }
 
 /* Dark Mode overrides for ChatScreen */
-body.dark-theme .empty-friends {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-    border: 3px solid var(--game-border-color);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .friend-item-card {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-    border: 3px solid var(--game-border-color);
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .friend-name {
-    color: var(--st-text);
-}
-body.dark-theme .active-chat-header {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-    border-bottom: 2px solid var(--st-border);
-}
-body.dark-theme .active-friend-name {
-    color: var(--st-text);
-}
-body.dark-theme .message-bubble {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-    border: 2px solid var(--st-border);
-}
-body.dark-theme .message-bubble.blue {
-    background-color: var(--game-sky);
-    color: #ffffff;
-    border-color: var(--game-border-color);
-}
-body.dark-theme .chat-input-row {
-    background-color: var(--st-surface);
-    border-top: 2px solid var(--st-border);
-}
-body.dark-theme .chat-input-box {
-    background-color: var(--st-surface-muted);
-    color: var(--st-text);
-    border: 2px solid var(--st-border);
-}
-body.dark-theme .chat-title {
-    color: var(--st-text);
-    text-shadow: 2px 2px 0px var(--st-bg);
-}
-body.dark-theme .chat-back-btn {
-    color: var(--st-text);
-}
-body.dark-theme .active-friend-name {
-    color: var(--st-text);
-}
-body.dark-theme .friend-last-message.unread-bold {
-    color: var(--st-text);
-}
+

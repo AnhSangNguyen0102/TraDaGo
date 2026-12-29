@@ -17,11 +17,10 @@ body {
 }
 
 body {
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
-    'Helvetica Neue', sans-serif;
+  font-family: var(--ui-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--st-bg);
+  background: var(--st-bg);
   color: var(--st-text);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -30,21 +29,6 @@ body {
   height: var(--app-height, 100%);
   min-height: var(--app-height, 100%);
   width: 100%;
-}
-
-body.dark-theme {
-  --st-bg: #0f172a;
-  --st-surface: #1e293b;
-  --st-surface-muted: #0f172a;
-  --st-text: #f8fafc;
-  --st-text-muted: #94a3b8;
-  --st-border: #334155;
-  --st-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --game-border-color: #0d131f;
-  
-  --podium-1-bg: #2e2610;
-  --podium-2-bg: #1e293b;
-  --podium-3-bg: #2b1d12;
 }
 
 /* An scrollbar nhung van scroll duoc */
@@ -94,50 +78,12 @@ select {
 }
 
 /* ===== CARTOON & 3D GAME STYLE UTILITY CLASSES ===== */
-:root {
-  --st-bg: #e0f2fe;
-  --st-surface: #ffffff;
-  --st-surface-muted: #f8fafc;
-  --st-text: #243447;
-  --st-text-muted: #64748b;
-  --st-border: #cbd5e1;
-  --st-primary: #2563eb;
-  --st-success: #16a34a;
-  --st-warning: #f59e0b;
-  --st-danger: #ef4444;
-  --st-radius: 16px;
-  --st-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-
-  --game-border-color: #2c3e50;
-  --game-border-width: 3px;
-  --game-shadow-offset: 6px;
-  
-  --podium-1-bg: #fff9e6;
-  --podium-2-bg: #f5f6fa;
-  --podium-3-bg: #fff3eb;
-  
-  /* Subway Surfers Colors */
-  --game-yellow: #ffd32d;
-  --game-yellow-dark: #e5b300;
-  --game-orange: #ff9f1a;
-  --game-orange-dark: #d37c00;
-  --game-green: #2ed573;
-  --game-green-dark: #26af5f;
-  --game-blue: #1e90ff;
-  --game-blue-dark: #0f75d8;
-  --game-sky: #70a1ff;
-  --game-red: #ff4757;
-  --game-red-dark: #d63031;
-  --game-purple: #9b59b6;
-  --game-purple-dark: #8e44ad;
-}
-
 /* Cartoon borders */
 .cartoon-card {
-  background-color: var(--st-surface);
-  border: var(--game-border-width) solid var(--game-border-color);
-  border-radius: 24px;
-  box-shadow: 0 var(--game-shadow-offset) 0 var(--game-border-color);
+  background: var(--ui-card);
+  border: var(--ui-bw) solid var(--game-border-color);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-lip-lg);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -151,11 +97,11 @@ select {
   font-weight: 800;
   font-size: 15px;
   text-transform: uppercase;
-  color: #ffffff;
-  background-color: var(--game-orange);
-  border: var(--game-border-width) solid var(--game-border-color);
-  border-radius: 20px;
-  box-shadow: 0 var(--game-shadow-offset) 0 var(--game-border-color);
+  color: var(--ui-on-warm);
+  background: var(--game-orange);
+  border: var(--ui-bw) solid var(--game-border-color);
+  border-radius: var(--ui-radius);
+  box-shadow: var(--ui-lip-lg);
   cursor: pointer;
   outline: none;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -163,29 +109,31 @@ select {
 
 .squishy-btn:hover {
   transform: translateY(2px);
-  box-shadow: 0 calc(var(--game-shadow-offset) - 2px) 0 var(--game-border-color);
+  box-shadow: var(--ui-lip);
 }
 
 .squishy-btn:active {
-  transform: translateY(var(--game-shadow-offset));
-  box-shadow: 0 0 0 var(--game-border-color);
+  transform: translateY(3px);
+  box-shadow: none;
 }
 
 .squishy-btn.green {
-  background-color: var(--game-green);
+  background: var(--game-green);
+  color: var(--ui-on-good);
 }
 
 .squishy-btn.yellow {
-  background-color: var(--game-yellow);
-  color: #2c3e50;
+  background: var(--game-yellow);
+  color: var(--ui-on-accent);
 }
 
 .squishy-btn.blue {
-  background-color: var(--game-blue);
+  background: var(--game-blue);
+  color: var(--ui-on-info);
 }
 
 .squishy-btn.red {
-  background-color: var(--game-red);
+  background: var(--game-red);
 }
 
 /* Keyframes for animations */
@@ -215,5 +163,5 @@ h1, h2, h3, h4, h5, h6,
 .tour-title,
 .quest-reward,
 .squishy-btn {
-  font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+  font-family: var(--ui-font-head);
 }

@@ -898,7 +898,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                 <div className="quest-modal-overlay">
                     <div className="quest-modal-content">
                         <div className="quest-modal-header">
-                            <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Sparkles size={18} style={{ color: '#e67e22' }} /> {selectedCampaign.title || 'Chiến dịch Doanh nghiệp'}</h3>
+                            <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Sparkles size={18} style={{ color: 'var(--ui-warm-ink)' }} /> {selectedCampaign.title || 'Chiến dịch Doanh nghiệp'}</h3>
                             <button className="quest-close-btn" onClick={() => {
                                 setShowCampaignModal(false);
                                 setQuestError('');
@@ -930,7 +930,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                 </div>
                                             ) : (
                                                 <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
-                                                    <Camera size={32} style={{ color: '#a4b0be' }} />
+                                                    <Camera size={32} style={{ color: 'var(--st-text-muted)' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>
                                             )}
@@ -1022,7 +1022,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                 </div>
                                             ) : (
                                                 <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
-                                                    <Camera size={32} style={{ color: '#a4b0be' }} />
+                                                    <Camera size={32} style={{ color: 'var(--st-text-muted)' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>
                                             )}
@@ -1036,12 +1036,12 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                 </>
                             ) : (
                                 <div className="quest-success-screen">
-                                    <div className="success-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Sparkles size={48} style={{ color: '#2ed573' }} /></div>
+                                    <div className="success-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Sparkles size={48} style={{ color: 'var(--ui-good-ink)' }} /></div>
                                     <h4>Chiến dịch hoàn thành!</h4>
                                     <p>Chúc mừng bạn đã nhận được phần thưởng:</p>
                                     <div className="success-reward-card">
-                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Flame size={20} style={{ color: '#ff7f50' }} /><span><strong>+{questSuccess.reward_exp}</strong> EXP</span></div>
-                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={20} style={{ color: '#fbc531' }} /><span><strong>+{questSuccess.reward_coin}</strong> xu</span></div>
+                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Flame size={20} style={{ color: 'var(--ui-warm-ink)' }} /><span><strong>+{questSuccess.reward_exp}</strong> EXP</span></div>
+                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={20} style={{ color: 'var(--ui-accent-ink)' }} /><span><strong>+{questSuccess.reward_coin}</strong> xu</span></div>
                                     </div>
                                     <button className="quest-close-success-btn" onClick={() => {
                                         setShowCampaignModal(false);
@@ -1080,7 +1080,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                 <div className="quest-modal-overlay">
                     <div className="quest-modal-content">
                         <div className="quest-modal-header">
-                            <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Sparkles size={18} style={{ color: '#fbc531' }} /> {selectedHiddenTask.title || 'Sự kiện Doanh nghiệp'}</h3>
+                            <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Sparkles size={18} style={{ color: 'var(--ui-accent-ink)' }} /> {selectedHiddenTask.title || 'Sự kiện Doanh nghiệp'}</h3>
                             <button className="quest-close-btn" onClick={() => {
                                 setShowQuestModal(false);
                                 setQuestError('');
@@ -1112,7 +1112,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                 </div>
                                             ) : (
                                                 <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
-                                                    <Camera size={32} style={{ color: '#a4b0be' }} />
+                                                    <Camera size={32} style={{ color: 'var(--st-text-muted)' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>
                                             )}
@@ -1202,7 +1202,7 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                                 </div>
                                             ) : (
                                                 <div className="photo-upload-placeholder" onClick={() => { setPhotoUrl('/assets/island/map-dao.webp'); setPhotoUploaded(true); }}>
-                                                    <Camera size={32} style={{ color: '#a4b0be' }} />
+                                                    <Camera size={32} style={{ color: 'var(--st-text-muted)' }} />
                                                     <span>Chạm để tải lên / Chụp ảnh</span>
                                                 </div>
                                             )}
@@ -1216,12 +1216,12 @@ const TripDetailScreen = ({ itineraryId, onBack, refreshUser, onPointsUpdate, us
                                 </>
                             ) : (
                                 <div className="quest-success-screen">
-                                    <div className="success-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Sparkles size={48} style={{ color: '#2ed573' }} /></div>
+                                    <div className="success-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Sparkles size={48} style={{ color: 'var(--ui-good-ink)' }} /></div>
                                     <h4>Thử thách hoàn thành!</h4>
                                     <p>Chúc mừng bạn đã nhận được phần thưởng:</p>
                                     <div className="success-reward-card">
-                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Flame size={20} style={{ color: '#ff7f50' }} /><span><strong>+{questSuccess.reward_exp}</strong> EXP</span></div>
-                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={20} style={{ color: '#fbc531' }} /><span><strong>+{questSuccess.reward_coin}</strong> Coin</span></div>
+                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Flame size={20} style={{ color: 'var(--ui-warm-ink)' }} /><span><strong>+{questSuccess.reward_exp}</strong> EXP</span></div>
+                                        <div className="success-reward-item" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={20} style={{ color: 'var(--ui-accent-ink)' }} /><span><strong>+{questSuccess.reward_coin}</strong> Coin</span></div>
                                     </div>
                                     <button className="quest-close-success-btn" onClick={() => { setShowQuestModal(false); setQuestSuccess(null); setQrTokenInput(''); setQuizAnswer(''); setPhotoUploaded(false); setPhotoUrl(''); syncUserPoints(); }}>
                                         Tuyệt vời! Tiếp tục hành trình

@@ -31,7 +31,7 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    background-color: #dfe6e9;
+    background: #dfe6e9;
     border: 2px solid #fff;
 }
 

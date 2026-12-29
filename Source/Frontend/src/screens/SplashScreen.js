@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BannerRig, HaLongPoster } from './SplashArt';
+import ThemeBackdrop from '../components/ThemeBackdrop/ThemeBackdrop';
+import { useAgeTheme } from '../theme/ageThemes';
 import './SplashScreen.css';
 
 const FILL_MS = 3000; // the mascot animation needs this long, even when everything is cached
@@ -18,6 +20,7 @@ const appLoaded = () => Promise.all([
 ]);
 
 const SplashScreen = ({ onFinish }) => {
+    const [theme] = useAgeTheme();
     const [progress, setProgress] = useState(0);
     // App passes a new callback on every render; that must not restart the timers.
     const onFinishRef = useRef(onFinish);
@@ -50,7 +53,8 @@ const SplashScreen = ({ onFinish }) => {
 
     return (
         <div className="splash-container">
-            <HaLongPoster />
+            {/* Ha Long Bay opens the default theme; the others open on their own landscape */}
+            {theme === 'jungle' ? <HaLongPoster /> : <ThemeBackdrop className="splash-backdrop" />}
             <BannerRig />
 
             <div className="splash-bottom-section">

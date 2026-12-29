@@ -276,7 +276,7 @@ const UserProfile = ({ user, onBack, onUpdateSuccess }) => {
                     <div style={{ display: 'flex', gap: '10px' }}>
                         <div className="user-profile-points-card" style={{ flex: 1 }}>
                             <div className="user-profile-points-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                <Award size={20} style={{ color: '#f1c40f' }} />
+                                <Award size={20} style={{ color: 'var(--ui-accent-ink)' }} />
                             </div>
                             <div>
                                 <div className="user-profile-points-label">EXP tích lũy</div>
@@ -287,7 +287,7 @@ const UserProfile = ({ user, onBack, onUpdateSuccess }) => {
                         </div>
                         <div className="user-profile-points-card" style={{ flex: 1 }}>
                             <div className="user-profile-points-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                <WalletCards size={20} style={{ color: '#f1c40f' }} />
+                                <WalletCards size={20} style={{ color: 'var(--ui-accent-ink)' }} />
                             </div>
                             <div>
                                 <div className="user-profile-points-label">Xu tích lũy</div>

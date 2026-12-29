@@ -120,13 +120,13 @@ const LocationScreen = ({
                             alignItems: 'center',
                             gap: '4px',
                             background: 'var(--st-surface)',
-                            border: '2.5px solid var(--game-border-color)',
+                            border: 'var(--ui-bw) solid var(--game-border-color)',
                             borderRadius: '20px',
                             padding: '4px 10px',
                             fontSize: '12px',
                             fontWeight: 'bold',
                             color: 'var(--st-text)',
-                            boxShadow: '0 3px 0 var(--game-border-color)',
+                            boxShadow: 'var(--ui-lip)',
                         }} title={`Thời tiết: ${weatherInfo.condition || 'Bình thường'}`}>
                             <span>{getWeatherEmoji(weatherInfo.weathercode)}</span>
                             <span>{Math.round(weatherInfo.temp)}°C</span>
@@ -149,10 +149,10 @@ const LocationScreen = ({
                     left: '20px',
                     right: '20px',
                     background: 'var(--st-surface)',
-                    border: '3px solid var(--game-border-color)',
+                    border: 'var(--ui-bw) solid var(--game-border-color)',
                     borderRadius: '16px',
                     padding: '12px',
-                    boxShadow: '0 5px 0 var(--game-border-color)',
+                    boxShadow: 'var(--ui-lip-lg)',
                     zIndex: 20
                 }}>
                     <div style={{ display: 'flex', gap: '8px' }}>
@@ -161,7 +161,7 @@ const LocationScreen = ({
                             placeholder="Gõ địa điểm tìm kiếm..."
                             style={{
                                 flex: 1,
-                                border: '2.5px solid var(--game-border-color)',
+                                border: 'var(--ui-bw) solid var(--game-border-color)',
                                 borderRadius: '10px',
                                 padding: '8px 12px',
                                 outline: 'none',
@@ -178,13 +178,13 @@ const LocationScreen = ({
                             onClick={() => fetchSearchResults(searchQuery)}
                             style={{
                                 background: 'var(--game-yellow)',
-                                border: '2.5px solid var(--game-border-color)',
+                                border: 'var(--ui-bw) solid var(--game-border-color)',
                                 borderRadius: '10px',
                                 padding: '8px 14px',
                                 fontWeight: 'bold',
                                 cursor: 'pointer',
-                                color: '#2c3e50',
-                                boxShadow: '0 3px 0 var(--game-border-color)'
+                                color: 'var(--ui-on-accent)',
+                                boxShadow: 'var(--ui-lip)'
                             }}
                         >
                             Tìm
@@ -202,7 +202,7 @@ const LocationScreen = ({
                             gap: '6px'
                         }}>
                             {searchLoading ? (
-                                <div style={{ textAlign: 'center', padding: '10px', fontWeight: 'bold', color: '#7f8c8d' }}>Đang tìm kiếm...</div>
+                                <div style={{ textAlign: 'center', padding: '10px', fontWeight: 'bold', color: 'var(--st-text-muted)' }}>Đang tìm kiếm...</div>
                             ) : (
                                 searchResults.map((item) => (
                                     <div
@@ -228,7 +228,7 @@ const LocationScreen = ({
             {/* Map Menu Overlay */}
             {showMapMenu && (
                 <div className="map-menu-overlay" style={{ position: 'absolute', top: '150px', right: '20px', background: 'var(--st-surface)', border: '2px solid var(--st-border)', borderRadius: '16px', padding: '12px', boxShadow: 'var(--st-shadow)', zIndex: 20, display: 'flex', flexDirection: 'column', gap: '10px', minWidth: '180px' }}>
-                    <button onClick={() => { setMapStyle('voyager'); setShowMapMenu(false); }} style={{ background: 'none', border: 'none', textAlign: 'left', fontSize: '14px', cursor: 'pointer', padding: '5px', color: '#3b82f6', fontWeight: mapStyle === 'voyager' ? 'bold' : 'normal', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <button onClick={() => { setMapStyle('voyager'); setShowMapMenu(false); }} style={{ background: 'none', border: 'none', textAlign: 'left', fontSize: '14px', cursor: 'pointer', padding: '5px', color: 'var(--ui-info-ink)', fontWeight: mapStyle === 'voyager' ? 'bold' : 'normal', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Map size={16} /> Bản đồ game
                     </button>
                     <button onClick={() => { setMapStyle('satellite'); setShowMapMenu(false); }} style={{ background: 'none', border: 'none', textAlign: 'left', fontSize: '14px', cursor: 'pointer', padding: '5px', color: 'var(--st-text)', fontWeight: mapStyle === 'satellite' ? 'bold' : 'normal', display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -237,7 +237,7 @@ const LocationScreen = ({
                     <button onClick={() => { setMapStyle('traffic'); setShowMapMenu(false); }} style={{ background: 'none', border: 'none', textAlign: 'left', fontSize: '14px', cursor: 'pointer', padding: '5px', color: 'var(--st-text)', fontWeight: mapStyle === 'traffic' ? 'bold' : 'normal', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Activity size={16} /> Bản đồ Tối (Giao thông)
                     </button>
-                    <button onClick={() => { setShowHiddenTasks(!showHiddenTasks); setShowMapMenu(false); }} style={{ background: 'none', border: 'none', textAlign: 'left', fontSize: '14px', cursor: 'pointer', padding: '5px', color: '#8e44ad', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <button onClick={() => { setShowHiddenTasks(!showHiddenTasks); setShowMapMenu(false); }} style={{ background: 'none', border: 'none', textAlign: 'left', fontSize: '14px', cursor: 'pointer', padding: '5px', color: 'var(--ui-violet-ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Sparkles size={16} /> {showHiddenTasks ? 'Ẩn nhiệm vụ' : 'Hiện nhiệm vụ ẩn'}
                     </button>
                 </div>
@@ -246,7 +246,7 @@ const LocationScreen = ({
             <button className="map-my-location-btn" onClick={() => {
                 mapComponentRef.current?.flyToUserLocation();
             }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ui-info-ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="12" y1="8" x2="12" y2="16"></line>
                     <line x1="8" y1="12" x2="16" y2="12"></line>

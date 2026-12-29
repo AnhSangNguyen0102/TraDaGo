@@ -135,7 +135,7 @@ const LoginScreen = ({ onBack, onSwitchToRegister, onLoginSuccess, onForgotPassw
                     <h2 className="login-title" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                         Kích hoạt tài khoản
                     </h2>
-                    <p className="auth-helper-text" style={{ fontSize: '11px', color: '#7f8c8d', marginBottom: '14px', textAlign: 'center' }}>
+                    <p className="auth-helper-text" style={{ fontSize: '11px', color: 'var(--st-text-muted)', marginBottom: '14px', textAlign: 'center' }}>
                         Tài khoản <strong>{email}</strong> chưa được xác thực. Vui lòng nhập mã OTP đã gửi đến hòm thư của bạn để đăng nhập.
                     </p>
                     {error && (
@@ -170,7 +170,7 @@ const LoginScreen = ({ onBack, onSwitchToRegister, onLoginSuccess, onForgotPassw
 
                     <div className="auth-link-row">
                         {resendCountdown > 0 ? (
-                            <span style={{ color: '#95a5a6', cursor: 'not-allowed', opacity: 0.8 }}>
+                            <span style={{ color: 'var(--st-text-muted)', cursor: 'not-allowed', opacity: 0.8 }}>
                                 Gửi lại mã OTP ({resendCountdown}s)
                             </span>
                         ) : (
@@ -251,7 +251,7 @@ const LoginScreen = ({ onBack, onSwitchToRegister, onLoginSuccess, onForgotPassw
                             onClick={handleGoogleLogin}
                             className="login-button"
                             disabled={loading}
-                            style={{ background: '#ffffff', color: '#2c3e50', border: '3px solid #2c3e50', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                            style={{ background: 'var(--ui-card)', color: 'var(--st-text)', border: 'var(--ui-bw) solid var(--game-border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                         >
                             <svg viewBox="0 0 24 24" className="w-4 h-4" style={{ width: '18px', height: '18px' }} fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />

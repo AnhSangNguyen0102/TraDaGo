@@ -37,6 +37,8 @@ import AudioControl from './components/AudioControl/AudioControl';
 import { playBGM, pauseBGM, playSound } from './utils/soundUtils';
 
 const AUTH_SCREENS = new Set(['login', 'register', 'forgot_password']);
+// screens that draw their own background instead of the shared theme landscape
+const OWN_SCENERY = new Set(['splash', 'welcome', 'trip_detail']);
 const EXIT_GUARD_SCREENS = new Set([
     'trip_detail',
     'plan_recommend',
@@ -465,6 +467,9 @@ function App() {
         <SocialQuestProvider user={currentUser?.user || currentUser}>
             <div className="app-outer">
                 <div className={`app-container ${isWorkMode ? 'app-container-workmode' : ''} ${isAdminMode ? 'app-container-adminmode' : ''}`}>
+                    {!OWN_SCENERY.has(currentScreen) && (
+                        <ThemeBackdrop className={AUTH_SCREENS.has(currentScreen) ? 'page-backdrop is-clear' : 'page-backdrop'} />
+                    )}
                     {['splash', 'welcome'].includes(currentScreen) && (
                         <AudioControl />
                     )}
@@ -484,10 +489,6 @@ function App() {
                             onCreateAccount={() => navigateTo('register')}
                             onSignIn={() => navigateTo('login')}
                         />
-                    )}
-
-                    {AUTH_SCREENS.has(currentScreen) && (
-                        <ThemeBackdrop className="auth-backdrop" idPrefix="auth" />
                     )}
 
                     {currentScreen === 'login' && (

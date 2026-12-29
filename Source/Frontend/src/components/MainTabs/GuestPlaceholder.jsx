@@ -5,7 +5,7 @@ import './GuestPlaceholder.css';
 
 const GuestPlaceholder = ({ title, icon, onRequireLogin }) => (
     <div className="guest-placeholder">
-        <div className="guest-placeholder-icon" style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px', color: '#636e72' }}>
+        <div className="guest-placeholder-icon" style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px', color: 'var(--st-text-muted)' }}>
             {icon}
         </div>
         <h2>{title}</h2>

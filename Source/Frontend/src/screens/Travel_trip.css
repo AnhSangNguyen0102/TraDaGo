@@ -1,7 +1,7 @@
 .home-container {
     padding: 16px;
     padding-top: 12px;
-    font-family: 'Be Vietnam Pro', sans-serif;
+    font-family: var(--ui-font);
     background: transparent;
     min-height: 100%;
     min-width: 0;
@@ -19,22 +19,23 @@
 .section-title {
     font-size: 15px;
     font-weight: 900;
-    color: #2c3e50;
+    color: var(--ui-title);
     margin-bottom: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     text-transform: uppercase;
+    text-shadow: var(--ui-title-shadow);
 }
 
 .history-link-btn {
-    border: 1.5px solid #2c3e50;
-    background: #ffffff;
-    border-radius: 12px;
+    border: 1.5px solid var(--game-border-color);
+    background: var(--ui-card);
+    border-radius: var(--ui-radius-sm);
     padding: 6px 12px;
     font-size: 12px;
     font-weight: 800;
-    color: #2c3e50;
+    color: var(--st-text);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -52,12 +53,12 @@
 }
 
 .ongoing-trip-card {
-    background: #ffffff;
-    border: 3px solid #2c3e50;
-    border-radius: 24px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
     padding: 16px;
     position: relative;
-    box-shadow: 0 6px 0 #2c3e50;
+    box-shadow: var(--ui-lip-lg);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
     display: grid;
@@ -69,7 +70,7 @@
 
 .ongoing-trip-card:hover {
     transform: translateY(2px);
-    box-shadow: 0 4px 0 #2c3e50;
+    box-shadow: var(--ui-lip);
 }
 
 .ongoing-trip-info {
@@ -81,7 +82,7 @@
     margin: 0 0 6px;
     font-size: 15px;
     font-weight: 900;
-    color: #2c3e50;
+    color: var(--st-text);
     overflow-wrap: anywhere;
     word-break: normal;
     white-space: normal;
@@ -91,7 +92,7 @@
 .ongoing-trip-meta {
     margin: 0 0 6px;
     font-size: 10px;
-    color: #747d8c;
+    color: var(--st-text-muted);
     font-weight: 700;
 }
 
@@ -100,7 +101,7 @@
     gap: 8px;
     flex-wrap: wrap;
     font-size: 11px;
-    color: #2c3e50;
+    color: var(--st-text);
     font-weight: 800;
 }
 
@@ -122,8 +123,8 @@
     padding: 8px 12px !important;
     height: auto !important;
     min-height: 0 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 3px 0 #2c3e50 !important;
+    border-radius: var(--ui-radius-sm) !important;
+    box-shadow: var(--ui-lip) !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -134,64 +135,64 @@
 
 .enter-btn:hover {
     transform: translateY(1px) !important;
-    box-shadow: 0 2px 0 #2c3e50 !important;
+    box-shadow: var(--ui-lip-sm) !important;
 }
 
 .enter-btn:active {
     transform: translateY(3px) !important;
-    box-shadow: 0 0 0 #2c3e50 !important;
+    box-shadow: none !important;
 }
 
 /* Plan Banner */
 .plan-banner {
     padding: 16px;
-    border: 3px solid #2c3e50;
-    border-radius: 24px;
-    color: #ffffff;
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
+    color: var(--ui-on-warm);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     margin-bottom: 24px;
-    background: linear-gradient(135deg, #ff9f1a 0%, #ffc048 100%);
-    box-shadow: 0 6px 0 #2c3e50;
+    background: linear-gradient(135deg, var(--ui-warm) 0%, var(--ui-accent) 100%);
+    box-shadow: var(--ui-lip-lg);
 }
 
 .plan-banner h3 {
     margin: 0;
     font-size: 16px;
     font-weight: 900;
-    text-shadow: 1.5px 1.5px 0 #2c3e50;
-    -webkit-text-stroke: 0.5px #2c3e50;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    color: inherit;
 }
 
 .plan-banner p {
     margin: 4px 0 0;
     font-size: 11px;
     font-weight: 700;
-    color: #fffdec;
+    color: inherit;
     line-height: 1.3;
 }
 
 .plan-banner-btn {
-    background-color: #ffd32d !important;
-    color: #2c3e50 !important;
+    background: var(--ui-accent) !important;
+    color: var(--ui-on-accent) !important;
     font-size: 11px !important;
     padding: 8px 12px !important;
-    border-radius: 12px !important;
+    border-radius: var(--ui-radius-sm) !important;
     height: auto !important;
     min-height: 0 !important;
-    box-shadow: 0 3px 0 #2c3e50 !important;
+    box-shadow: var(--ui-lip) !important;
     white-space: nowrap;
 }
 
 /* Daily Quests Board */
 .daily-quests-card {
-    background-color: #fffdf0;
-    border: 3.5px solid #2c3e50;
-    border-radius: 24px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
     padding: 16px;
-    box-shadow: 0 6px 0 #2c3e50;
+    box-shadow: var(--ui-lip-lg);
     margin-bottom: 24px;
 }
 
@@ -199,9 +200,8 @@
     margin: 0 0 12px;
     font-size: 14px;
     font-weight: 900;
-    color: #ff9f1a;
+    color: var(--ui-title);
     text-align: center;
-    -webkit-text-stroke: 0.5px #2c3e50;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -219,21 +219,21 @@
     align-items: center;
     gap: 10px;
     padding: 8px 12px;
-    background-color: #ffffff;
-    border: 2.5px solid #2c3e50;
-    border-radius: 16px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
     cursor: pointer;
     transition: transform 0.1s ease, background-color 0.2s ease;
 }
 
 .quest-item-row:hover:not(.quest-done) {
-    background-color: #f5f6fa;
+    background: var(--st-surface-muted);
 }
 
 .quest-item-row.quest-done {
     cursor: default;
-    background-color: #f1f2f6;
-    border-color: #bdc3c7;
+    background: var(--st-surface-muted);
+    border-color: var(--st-border);
     opacity: 0.8;
 }
 
@@ -244,15 +244,15 @@
 .checkbox-cartoon {
     width: 20px;
     height: 20px;
-    border: 2px solid #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
     border-radius: 6px;
-    background-color: #ffffff;
+    background: var(--ui-card);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 13px;
     font-weight: 900;
-    color: #2ed573;
+    color: var(--ui-good-ink);
     flex-shrink: 0;
 }
 
@@ -267,7 +267,7 @@
 .quest-label {
     font-size: 11px;
     font-weight: 700;
-    color: #2c3e50;
+    color: var(--st-text);
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -279,10 +279,10 @@
 .quest-reward {
     font-size: 9px;
     font-weight: 900;
-    color: #2ed573;
-    background-color: #e8f8f5;
-    border: 1.5px solid #2c3e50;
-    border-radius: 8px;
+    color: var(--ui-good-ink);
+    background: var(--st-surface-muted);
+    border: 1.5px solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 1px 6px;
     white-space: nowrap;
 }
@@ -293,26 +293,26 @@
 
 .quest-done .quest-label {
     text-decoration: line-through;
-    color: #747d8c;
+    color: var(--st-text-muted);
 }
 
 .quest-done .checkbox-cartoon {
-    background-color: #e8f8f5;
+    background: var(--st-surface-muted);
 }
 
 /* Mini Leaderboard */
 .mini-leaderboard-card {
-    background-color: #ffffff;
-    border: 3.5px solid #2c3e50;
-    border-radius: 24px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
     padding: 16px;
-    box-shadow: 0 6px 0 #2c3e50;
+    box-shadow: var(--ui-lip-lg);
     margin-bottom: 24px;
 }
 
 .mini-leaderboard-card .section-title {
     margin-bottom: 10px;
-    border-bottom: 2px dashed #dfe6e9;
+    border-bottom: 2px dashed var(--st-border);
     padding-bottom: 4px;
 }
 
@@ -326,20 +326,20 @@
     display: flex;
     align-items: center;
     padding: 6px 12px;
-    border-radius: 16px;
-    border: 2px solid #2c3e50;
+    border-radius: var(--ui-radius);
+    border: var(--ui-bw) solid var(--game-border-color);
 }
 
 .podium-row.place-1 {
-    background-color: #fff9e6;
+    background: var(--ui-accent-soft);
 }
 
 .podium-row.place-2 {
-    background-color: #f5f6fa;
+    background: var(--st-surface-muted);
 }
 
 .podium-row.place-3 {
-    background-color: #fff3eb;
+    background: var(--ui-warm-soft);
 }
 
 .place-medal {
@@ -349,7 +349,7 @@
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    color: #2c3e50;
+    color: var(--st-text);
     font-weight: 900;
 }
 
@@ -357,7 +357,7 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    border: 2px solid #2c3e50;
+    border: var(--ui-bw) solid var(--game-border-color);
     margin-right: 8px;
     object-fit: cover;
 }
@@ -365,7 +365,7 @@
 .player-podium-name {
     font-size: 11px;
     font-weight: 800;
-    color: #2c3e50;
+    color: var(--st-text);
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -375,10 +375,10 @@
 .player-podium-points {
     font-size: 10px;
     font-weight: 900;
-    color: #e67e22;
-    background-color: #fff2e6;
-    border: 1.5px solid #2c3e50;
-    border-radius: 8px;
+    color: var(--ui-warm-ink);
+    background: var(--ui-warm-soft);
+    border: 1.5px solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 1px 6px;
 }
 
@@ -404,11 +404,11 @@
     flex: 0 0 180px;
     min-width: 180px;
     max-width: 180px;
-    background: #ffffff;
-    border: 3px solid #2c3e50;
-    border-radius: 24px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
     padding: 10px;
-    box-shadow: 0 6px 0 #2c3e50;
+    box-shadow: var(--ui-lip-lg);
     position: relative;
     box-sizing: border-box;
     scroll-snap-align: start;
@@ -418,9 +418,9 @@
     position: absolute;
     top: 14px;
     left: 14px;
-    background-color: rgba(255, 255, 255, 0.9);
-    border: 2px solid #2c3e50;
-    border-radius: 8px;
+    background: color-mix(in srgb, var(--st-surface) 90%, transparent);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 1px 6px;
     font-size: 9px;
     font-weight: 900;
@@ -431,18 +431,18 @@
 }
 
 .zone-difficulty-badge.easy {
-    color: #166534;
+    color: var(--ui-good-ink);
 }
 
 .zone-difficulty-badge.medium {
-    color: #b45309;
+    color: var(--ui-warm-ink);
 }
 
 .tour-image {
     width: 100%;
     height: 100px;
-    border-radius: 16px;
-    border: 2px solid #2c3e50;
+    border-radius: var(--ui-radius);
+    border: var(--ui-bw) solid var(--game-border-color);
     object-fit: cover;
     margin-bottom: 8px;
 }
@@ -451,7 +451,7 @@
     margin: 0 0 4px;
     font-size: 14px;
     font-weight: 900;
-    color: #2c3e50;
+    color: var(--st-text);
 }
 
 .zone-rewards-row {
@@ -464,9 +464,9 @@
 .reward-item-badge {
     font-size: 9px;
     font-weight: 800;
-    border-radius: 8px;
+    border-radius: var(--ui-radius-sm);
     padding: 2px 6px;
-    border: 1.5px solid #2c3e50;
+    border: 1.5px solid var(--game-border-color);
     width: fit-content;
     display: inline-flex;
     align-items: center;
@@ -474,13 +474,13 @@
 }
 
 .reward-item-badge.star {
-    background-color: #e3f2fd;
-    color: #1e90ff;
+    background: var(--ui-info-soft);
+    color: var(--ui-info-ink);
 }
 
 .reward-item-badge.coin {
-    background-color: #fff9e6;
-    color: #ff9f1a;
+    background: var(--ui-accent-soft);
+    color: var(--ui-warm-ink);
 }
 
 .tour-footer {
@@ -490,13 +490,13 @@
 }
 
 .tour-rating {
-    background-color: #f1f2f6;
-    color: #2c3e50;
+    background: var(--st-surface-muted);
+    color: var(--st-text);
     padding: 2px 6px;
-    border-radius: 8px;
+    border-radius: var(--ui-radius-sm);
     font-size: 10px;
     font-weight: 900;
-    border: 1.5px solid #2c3e50;
+    border: 1.5px solid var(--game-border-color);
 }
 
 .explore-zone-btn {
@@ -504,14 +504,14 @@
     padding: 4px 8px !important;
     height: auto !important;
     min-height: 0 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 2px 0 #2c3e50 !important;
+    border-radius: var(--ui-radius-sm) !important;
+    box-shadow: var(--ui-lip-sm) !important;
 }
 
 .inline-loading {
     text-align: center;
     margin: 15px 0;
-    color: #747d8c;
+    color: var(--st-text-muted);
     font-size: 12px;
     font-weight: 700;
 }
@@ -526,15 +526,15 @@
     height: 8px;
     border-radius: 50%;
     display: inline-block;
-    border: 1px solid #2c3e50;
+    border: 1px solid var(--game-border-color);
 }
 
 .difficulty-dot.easy {
-    background: #22c55e;
+    background: var(--ui-good);
 }
 
 .difficulty-dot.medium {
-    background: #f59e0b;
+    background: var(--ui-warm);
 }
 
 @media (max-width: 380px) {
@@ -560,11 +560,11 @@
 
 /* Daily Attendance Card */
 .daily-attendance-card {
-    background-color: #fffdf0;
-    border: 3.5px solid #2c3e50;
-    border-radius: 24px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
     padding: 16px;
-    box-shadow: 0 6px 0 #2c3e50;
+    box-shadow: var(--ui-lip-lg);
     margin-bottom: 24px;
     min-width: 0;
     overflow: hidden;
@@ -573,7 +573,7 @@
 .attendance-guest-state {
     text-align: center;
     padding: 16px 8px;
-    color: #7f8c8d;
+    color: var(--st-text-muted);
     font-size: 13px;
     font-weight: 700;
 }
@@ -581,7 +581,7 @@
 .attendance-streak-header {
     font-size: 12px;
     font-weight: 800;
-    color: #2c3e50;
+    color: var(--st-text);
     margin-bottom: 12px;
     text-align: center;
 }
@@ -596,9 +596,9 @@
 }
 
 .attendance-day-box {
-    background-color: #ffffff;
-    border: 2.5px solid #2c3e50;
-    border-radius: 12px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-sm);
     padding: 8px 4px;
     display: flex;
     flex-direction: column;
@@ -617,7 +617,7 @@
 .attendance-day-box .day-name {
     font-size: 9px;
     font-weight: 800;
-    color: #7f8c8d;
+    color: var(--st-text-muted);
     min-width: 0;
     white-space: nowrap;
 }
@@ -627,13 +627,13 @@
     align-items: center;
     justify-content: center;
     height: 20px;
-    color: #bdc3c7;
+    color: var(--st-text-muted);
 }
 
 .attendance-day-box .day-bonus {
     font-size: 8px;
     font-weight: 900;
-    color: #7f8c8d;
+    color: var(--st-text-muted);
     line-height: 1.15;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -642,32 +642,32 @@
 
 /* Day states */
 .attendance-day-box.checked {
-    background-color: #2ed573;
-    border-color: #2c3e50;
+    background: var(--ui-good);
+    border-color: var(--game-border-color);
 }
 
 .attendance-day-box.checked .day-name,
 .attendance-day-box.checked .day-bonus {
-    color: #ffffff;
+    color: var(--ui-on-good);
 }
 
 .attendance-day-box.checked .day-status-icon {
-    color: #ffffff;
+    color: var(--ui-on-good);
 }
 
 .attendance-day-box.today {
-    border-color: #ff9f1a;
-    box-shadow: 0 0 0 2px #ffeaa7;
+    border-color: var(--ui-warm);
+    box-shadow: 0 0 0 2px var(--ui-accent);
     transform: scale(1.05);
 }
 
 .attendance-day-box.today .day-name {
-    color: #ff9f1a;
+    color: var(--ui-warm-ink);
 }
 
 .attendance-day-box.milestone {
-    background-color: #fff9e6;
-    border-color: #2c3e50;
+    background: var(--ui-accent-soft);
+    border-color: var(--game-border-color);
     grid-column: span 2;
     flex-direction: row !important;
     justify-content: space-around !important;
@@ -676,15 +676,15 @@
 }
 
 .attendance-day-box.milestone.checked {
-    background-color: #ffd32d;
+    background: var(--ui-accent);
 }
 
 .attendance-day-box.milestone .day-bonus {
-    color: #ff9f1a;
+    color: var(--ui-warm-ink);
 }
 
 .attendance-day-box.milestone.checked .day-bonus {
-    color: #ffffff;
+    color: var(--ui-on-accent);
 }
 
 .attendance-action-btn {
@@ -692,14 +692,14 @@
     font-size: 12px !important;
     font-weight: 900 !important;
     padding: 10px 16px !important;
-    border-radius: 14px !important;
+    border-radius: var(--ui-radius) !important;
     text-transform: uppercase;
 }
 
 .attendance-action-btn.disabled {
-    background-color: #bdc3c7 !important;
-    color: #7f8c8d !important;
-    box-shadow: 0 3px 0 #95a5a6 !important;
+    background: var(--st-surface-muted) !important;
+    color: var(--st-text-muted) !important;
+    box-shadow: 0 3px 0 var(--st-border) !important;
     cursor: not-allowed;
     pointer-events: none;
     opacity: 0.7;
@@ -708,7 +708,7 @@
 /* Quests Chest rewards */
 .chest-rewards-container {
     margin-top: 16px;
-    border-top: 2px dashed #dfe6e9;
+    border-top: 2px dashed var(--st-border);
     padding-top: 16px;
 }
 
@@ -716,27 +716,27 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    background-color: #ffffff;
-    border: 3px solid #2c3e50;
-    border-radius: 20px;
+    background: var(--ui-card);
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
     padding: 12px 16px;
     position: relative;
     box-sizing: border-box;
 }
 
 .chest-rewards-section.locked {
-    background-color: #f5f6fa;
+    background: var(--st-surface-muted);
     opacity: 0.8;
 }
 
 .chest-rewards-section.claimed {
-    background-color: #e8f8f5;
+    background: var(--st-surface-muted);
 }
 
 .chest-rewards-section.ready-to-claim {
-    background-color: #fffdec;
-    border-color: #ff9f1a;
-    box-shadow: 0 4px 0 #d35400;
+    background: var(--ui-accent-soft);
+    border-color: var(--ui-warm);
+    box-shadow: 0 4px 0 var(--ui-warm-deep);
 }
 
 .chest-icon-wrapper {
@@ -745,27 +745,27 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    border: 2.5px solid #2c3e50;
-    background-color: #ffffff;
+    border-radius: var(--ui-radius-sm);
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-card);
     flex-shrink: 0;
     position: relative;
 }
 
 .chest-icon-wrapper.locked {
-    background-color: #dfe6e9;
-    color: #7f8c8d;
+    background: var(--st-surface-muted);
+    color: var(--st-text-muted);
 }
 
 .chest-icon-wrapper.opened {
-    background-color: #e8f8f5;
-    color: #2ed573;
-    border-color: #2ed573;
+    background: var(--st-surface-muted);
+    color: var(--ui-good-ink);
+    border-color: var(--ui-good);
 }
 
 .chest-icon-wrapper.glowing {
-    background-color: #ffd32d;
-    color: #2c3e50;
+    background: var(--ui-accent);
+    color: var(--ui-on-accent);
     animation: chestGlow 1.5s infinite alternate;
 }
 
@@ -778,18 +778,18 @@
     margin: 0 0 4px;
     font-size: 12px;
     font-weight: 900;
-    color: #2c3e50;
+    color: var(--st-text);
     text-transform: uppercase;
 }
 
 .chest-rewards-section.ready-to-claim .chest-info-meta h4 {
-    color: #ff9f1a;
+    color: var(--ui-warm-ink);
 }
 
 .chest-info-meta p {
     margin: 0;
     font-size: 10px;
-    color: #7f8c8d;
+    color: var(--st-text-muted);
     font-weight: 700;
     line-height: 1.3;
 }
@@ -798,10 +798,10 @@
     margin-top: 8px;
     font-size: 10px !important;
     padding: 6px 12px !important;
-    border-radius: 10px !important;
+    border-radius: var(--ui-radius-sm) !important;
     height: auto !important;
     min-height: 0 !important;
-    box-shadow: 0 2px 0 #2c3e50 !important;
+    box-shadow: var(--ui-lip-sm) !important;
 }
 
 /* Animations */
@@ -833,103 +833,6 @@
 }
 
 /* Dark Mode overrides for Travel_trip */
-body.dark-theme .ongoing-trip-card {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-}
-body.dark-theme .ongoing-trip-title {
-    color: var(--st-text);
-}
-body.dark-theme .ongoing-trip-stats {
-    color: var(--st-text-muted);
-}
-body.dark-theme .history-link-btn {
-    background-color: var(--st-surface);
-    color: var(--st-text);
-}
-body.dark-theme .daily-quests-card {
-    background-color: var(--st-surface);
-}
-body.dark-theme .quest-item-row {
-    background-color: var(--st-surface-muted);
-}
-body.dark-theme .quest-item-row.quest-done {
-    background-color: var(--st-bg);
-}
-body.dark-theme .quest-label {
-    color: var(--st-text);
-}
-body.dark-theme .checkbox-cartoon {
-    background-color: var(--st-surface);
-}
-body.dark-theme .mini-leaderboard-card {
-    background-color: var(--st-surface);
-}
-body.dark-theme .podium-row.place-1 {
-    background-color: var(--podium-1-bg);
-}
-body.dark-theme .podium-row.place-2 {
-    background-color: var(--podium-2-bg);
-}
-body.dark-theme .podium-row.place-3 {
-    background-color: var(--podium-3-bg);
-}
-body.dark-theme .player-podium-name {
-    color: var(--st-text);
-}
-body.dark-theme .tour-card {
-    background-color: var(--st-surface);
-}
-body.dark-theme .tour-title {
-    color: var(--st-text);
-}
-body.dark-theme .tour-rating {
-    background-color: var(--st-surface-muted);
-    color: var(--st-text);
-}
-body.dark-theme .daily-attendance-card {
-    background-color: var(--st-surface);
-}
-body.dark-theme .attendance-streak-header {
-    color: var(--st-text);
-}
-body.dark-theme .attendance-day-box {
-    background-color: var(--st-surface-muted);
-}
-body.dark-theme .chest-rewards-section {
-    background-color: var(--st-surface-muted);
-}
-body.dark-theme .chest-icon-wrapper {
-    background-color: var(--st-surface);
-}
-body.dark-theme .chest-info-meta h4 {
-    color: var(--st-text);
-}
-body.dark-theme .section-title {
-    color: var(--st-text);
-}
-body.dark-theme .ongoing-trip-card {
-    border-color: var(--game-border-color);
-    box-shadow: 0 6px 0 var(--game-border-color);
-}
-body.dark-theme .ongoing-trip-card:hover {
-    box-shadow: 0 4px 0 var(--game-border-color);
-}
-body.dark-theme .enter-btn {
-    border-color: var(--game-border-color) !important;
-    box-shadow: 0 3px 0 var(--game-border-color) !important;
-}
-body.dark-theme .enter-btn:hover {
-    box-shadow: 0 2px 0 var(--game-border-color) !important;
-}
-body.dark-theme .plan-banner {
-    border-color: var(--game-border-color);
-    box-shadow: 0 6px 0 var(--game-border-color);
-}
-body.dark-theme .plan-banner h3 {
-    text-shadow: 1.5px 1.5px 0 var(--game-border-color);
-    -webkit-text-stroke: 0.5px var(--game-border-color);
-}
 
 /* Theme-only ornaments (shown by theme/age-themes.css where a theme uses them) */
 .plan-banner-watermark,

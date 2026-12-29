@@ -200,7 +200,7 @@ const ForgotPasswordScreen = ({ onBack, onSwitchToLogin }) => {
 
             {step === 1 && (
                 <form onSubmit={handleSendResetOtp} className="auth-form-stack">
-                    <p className="auth-helper-text" style={{ fontSize: '11px', color: '#7f8c8d', marginBottom: '14px', textAlign: 'center' }}>
+                    <p className="auth-helper-text" style={{ fontSize: '11px', color: 'var(--st-text-muted)', marginBottom: '14px', textAlign: 'center' }}>
                         Nhập email bạn đã đăng ký để nhận mã OTP khôi phục mật khẩu.
                     </p>
                     <input 
@@ -215,17 +215,17 @@ const ForgotPasswordScreen = ({ onBack, onSwitchToLogin }) => {
                     <button type="submit" className="login-button forgot-submit-btn" disabled={loading}>
                         {loading ? 'Đang gửi mã OTP...' : 'Gửi mã OTP'}
                     </button>
-                    {error && <p className="error-msg" style={{ marginTop: '12px', color: '#e74c3c', fontSize: '12px', textAlign: 'center' }}>{error}</p>}
-                    {success && <p className="auth-success-msg" style={{ color: '#2ecc71', fontSize: '12px', fontWeight: 'bold', marginTop: '12px', textAlign: 'center' }}>{success}</p>}
+                    {error && <p className="error-msg" style={{ marginTop: '12px', color: 'var(--ui-bad-ink)', fontSize: '12px', textAlign: 'center' }}>{error}</p>}
+                    {success && <p className="auth-success-msg" style={{ color: 'var(--ui-good-ink)', fontSize: '12px', fontWeight: 'bold', marginTop: '12px', textAlign: 'center' }}>{success}</p>}
                 </form>
             )}
 
             {step === 2 && (
                 <form onSubmit={handleVerifyOtp} className="auth-form-stack">
-                    <p className="auth-helper-text" style={{ fontSize: '11px', color: '#7f8c8d', marginBottom: '14px', textAlign: 'center' }}>
+                    <p className="auth-helper-text" style={{ fontSize: '11px', color: 'var(--st-text-muted)', marginBottom: '14px', textAlign: 'center' }}>
                         Mã OTP đã được gửi đến <strong>{email}</strong>. Vui lòng nhập mã bên dưới để tiếp tục.
                     </p>
-                    <p style={{ fontSize: '12px', color: '#e74c3c', marginTop: '-8px', marginBottom: '14px', textAlign: 'center', fontStyle: 'italic' }}>
+                    <p style={{ fontSize: '12px', color: 'var(--ui-bad-ink)', marginTop: '-8px', marginBottom: '14px', textAlign: 'center', fontStyle: 'italic' }}>
                         * Lưu ý: Nếu không nhận được mã, vui lòng kiểm tra kỹ cả trong hộp thư rác (Spam).
                     </p>
                     <input 
@@ -249,7 +249,7 @@ const ForgotPasswordScreen = ({ onBack, onSwitchToLogin }) => {
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px', fontSize: '14px' }}>
                         {resendCountdown > 0 ? (
                             <span 
-                                style={{ color: '#95a5a6', cursor: 'not-allowed', opacity: 0.8 }}
+                                style={{ color: 'var(--st-text-muted)', cursor: 'not-allowed', opacity: 0.8 }}
                             >
                                 Gửi lại mã OTP ({resendCountdown}s)
                             </span>
@@ -275,14 +275,14 @@ const ForgotPasswordScreen = ({ onBack, onSwitchToLogin }) => {
                         </span>
                     </div>
 
-                    {success && <p className="auth-success-msg" style={{ color: '#2ecc71', fontSize: '12px', fontWeight: 'bold', marginTop: '12px', textAlign: 'center' }}>{success}</p>}
-                    {error && <p className="error-msg" style={{ marginTop: '12px', color: '#e74c3c', fontSize: '12px', textAlign: 'center' }}>{error}</p>}
+                    {success && <p className="auth-success-msg" style={{ color: 'var(--ui-good-ink)', fontSize: '12px', fontWeight: 'bold', marginTop: '12px', textAlign: 'center' }}>{success}</p>}
+                    {error && <p className="error-msg" style={{ marginTop: '12px', color: 'var(--ui-bad-ink)', fontSize: '12px', textAlign: 'center' }}>{error}</p>}
                 </form>
             )}
 
             {step === 3 && (
                 <form onSubmit={handleResetPassword} className="auth-form-stack">
-                    <p className="auth-helper-text" style={{ fontSize: '11px', color: '#7f8c8d', marginBottom: '14px', textAlign: 'center' }}>
+                    <p className="auth-helper-text" style={{ fontSize: '11px', color: 'var(--st-text-muted)', marginBottom: '14px', textAlign: 'center' }}>
                         Đặt lại mật khẩu mới cho tài khoản của bạn.
                     </p>
                     
@@ -346,8 +346,8 @@ const ForgotPasswordScreen = ({ onBack, onSwitchToLogin }) => {
                         </span>
                     </div>
 
-                    {success && <p className="auth-success-msg" style={{ color: '#2ecc71', fontSize: '12px', fontWeight: 'bold', marginTop: '12px', textAlign: 'center' }}>{success}</p>}
-                    {error && <p className="error-msg" style={{ marginTop: '12px', color: '#e74c3c', fontSize: '12px', textAlign: 'center' }}>{error}</p>}
+                    {success && <p className="auth-success-msg" style={{ color: 'var(--ui-good-ink)', fontSize: '12px', fontWeight: 'bold', marginTop: '12px', textAlign: 'center' }}>{success}</p>}
+                    {error && <p className="error-msg" style={{ marginTop: '12px', color: 'var(--ui-bad-ink)', fontSize: '12px', textAlign: 'center' }}>{error}</p>}
                 </form>
             )}
         </div>

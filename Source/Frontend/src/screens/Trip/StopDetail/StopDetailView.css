@@ -4,12 +4,8 @@
    stone and brass. The other age themes re-skin the same markup below.
    ========================================================================== */
 .sdv {
-    --sdv-font: 'Fredoka', 'Be Vietnam Pro', sans-serif;
-    --sdv-body: 'Be Vietnam Pro', sans-serif;
-    --sdv-bg:
-        radial-gradient(120% 60% at 50% 0%, rgba(255, 236, 179, 0.55) 0%, transparent 60%),
-        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 22px),
-        linear-gradient(180deg, #2f5d2a 0%, #3d6b2f 35%, #2a4d24 100%);
+    --sdv-font: var(--ui-font-head);
+    --sdv-body: var(--ui-font);
     --wood-1: #b97a43; --wood-2: #8d5a32; --wood-3: #5e3a1d; --wood-4: #3f2511;
     --brass-1: #ffe7a1; --brass-2: #e0b04f; --brass-3: #a46d1e;
     --stone-1: #b9b2a2; --stone-2: #8d8677; --stone-3: #5f594d;
@@ -23,7 +19,9 @@
     min-height: 0;
     max-height: var(--app-height, 100dvh);
     overflow: hidden;
-    background: var(--sdv-bg);
+    /* the theme's landscape (ThemeBackdrop) lies behind the content */
+    isolation: isolate;
+    background: var(--st-bg);
     font-family: var(--sdv-body);
     color: var(--paper-ink);
 }
@@ -322,8 +320,8 @@
     font-family: var(--sdv-font);
     font-weight: 700;
     font-size: 18px;
-    color: #fff1c9;
-    text-shadow: 0 2px 0 #1f3a19, 0 3px 6px rgba(0, 0, 0, 0.4);
+    color: var(--ui-title);
+    text-shadow: var(--ui-title-shadow);
 }
 .sdv-map__title::after {
     content: '';
@@ -461,196 +459,85 @@
 }
 
 /* ==========================================================================
-   KIDS – cartoon sky, cloud frames, candy buttons
+   KIDS and TEEN – plain cards from the theme tokens: no timber, no stone
    ========================================================================== */
-body[data-age-theme='kids'] .sdv {
-    --sdv-bg: radial-gradient(60% 30% at 80% 8%, rgba(255, 255, 255, 0.8) 0 30%, transparent 31%),
-        radial-gradient(40% 20% at 15% 20%, rgba(255, 255, 255, 0.7) 0 30%, transparent 31%),
-        linear-gradient(180deg, #7fd3ff 0%, #bfe9ff 45%, #c9f0a8 100%);
-    --paper-ink: #2f3b52;
-    --title-1: #fff59d; --title-2: #ff8a00; --title-3: #c2410c;
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv { --paper-ink: var(--st-text); }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) :is(.sdv-hero__frame, .sdv-map__frame, .sdv-card, .sdv-actions__plinth) {
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius-lg);
+    background: var(--ui-card);
+    box-shadow: var(--ui-lip-lg);
 }
-body[data-age-theme='kids'] .sdv-hero__frame {
-    padding: 8px;
-    border-radius: 34px;
-    background: #fff;
+body:is([data-age-theme='kids'], [data-age-theme='teen']) :is(.sdv-hero__frame, .sdv-map__frame) { padding: 6px; }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) :is(.sdv-hero__frame, .sdv-map__frame, .sdv-card)::before,
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-card::after { display: none; }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) :is(.sdv-hero__img, .sdv-hero__empty, .sdv-map__inner) {
     border: 0;
-    box-shadow: 0 0 0 4px #ffd54f, 0 8px 0 4px #ffb300, 0 16px 24px rgba(30, 90, 140, 0.25);
+    border-radius: calc(var(--ui-radius-lg) - 6px);
+    box-shadow: none;
 }
-body[data-age-theme='kids'] .sdv-hero__frame::before { display: none; }
-body[data-age-theme='kids'] .sdv-hero__img,
-body[data-age-theme='kids'] .sdv-hero__empty { border-radius: 27px; box-shadow: none; }
-body[data-age-theme='kids'] .sdv-hero__empty { color: #0277bd; background: radial-gradient(circle at 30% 30%, #ffffff, transparent 55%), linear-gradient(160deg, #b3e5fc, #81d4fa); }
-body[data-age-theme='kids'] .sdv-back {
-    border: 4px solid #fff;
-    background: linear-gradient(180deg, #ffe57a, #ffc727);
-    color: #c2410c;
-    box-shadow: 0 5px 0 #e09a00, 0 9px 14px rgba(0, 0, 0, 0.2);
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-hero__empty {
+    color: var(--st-text-muted);
+    background: var(--st-surface-muted);
+}
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-back {
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: var(--ui-card);
+    color: var(--st-text);
+    box-shadow: var(--ui-lip);
     filter: none;
 }
-body[data-age-theme='kids'] .sdv-back:active { box-shadow: 0 1px 0 #e09a00; }
-body[data-age-theme='kids'] .sdv-card {
-    border-radius: 34px;
-    border: 4px dashed #81d4fa;
-    background: #ffffff;
-    box-shadow: 0 0 0 6px #fff, 0 10px 0 6px #9ad7f5, 0 18px 26px rgba(30, 90, 140, 0.2);
-}
-body[data-age-theme='kids'] .sdv-card::before,
-body[data-age-theme='kids'] .sdv-card::after {
-    opacity: 1;
-    width: 28px;
-    height: 28px;
-    background: radial-gradient(circle, #ffd54f 0 40%, transparent 42%), conic-gradient(from 0deg, #ffd54f 0 10%, transparent 10% 25%, #ffd54f 25% 35%, transparent 35% 50%, #ffd54f 50% 60%, transparent 60% 75%, #ffd54f 75% 85%, transparent 85%);
-    border-radius: 50%;
-}
-body[data-age-theme='kids'] .sdv-card__ribbon span {
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-back:active { box-shadow: none; }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-card__ribbon span {
     clip-path: none;
     border-radius: 999px;
-    background: linear-gradient(180deg, #ff8a80, #ff5252);
-    border: 3px solid #fff;
-    box-shadow: 0 4px 0 #d32f2f;
-    font-size: 14px;
+    border: var(--ui-bw) solid var(--game-border-color);
+    background: linear-gradient(180deg, var(--ui-primary), var(--ui-primary-deep));
+    color: var(--ui-on-primary);
+    box-shadow: var(--ui-lip-sm);
 }
-body[data-age-theme='kids'] .sdv-title { -webkit-text-stroke: 1.5px var(--title-3); font-size: 27px; }
-body[data-age-theme='kids'] .sdv-desc { color: #46546b; }
-body[data-age-theme='kids'] .sdv-fact {
-    border-radius: 20px;
-    background: #f1faff;
-    border: 2.5px solid #b3e5fc;
-    box-shadow: 0 3px 0 #b3e5fc;
-}
-body[data-age-theme='kids'] .sdv-fact__label { color: #0288d1; }
-body[data-age-theme='kids'] .sdv-map__title { color: #fff; text-shadow: 0 2px 0 #0288d1, 0 0 10px rgba(2, 136, 209, 0.4); }
-body[data-age-theme='kids'] .sdv-map__title::after { background: repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 18px); }
-body[data-age-theme='kids'] .sdv-map__frame {
-    border-radius: 34px;
-    border: 0;
-    background: #fff;
-    box-shadow: 0 0 0 4px #a5d6a7, 0 8px 0 4px #66bb6a, 0 16px 24px rgba(30, 90, 140, 0.25);
-}
-body[data-age-theme='kids'] .sdv-map__frame::before { display: none; }
-body[data-age-theme='kids'] .sdv-map__inner { border-radius: 26px; border: 0; }
-body[data-age-theme='kids'] .sdv-actions__plinth {
-    border-radius: 999px;
-    border: 0;
-    background: radial-gradient(120% 140% at 50% 120%, #7cb342 0 60%, #9ccc65 61%);
-    box-shadow: 0 -6px 18px rgba(30, 90, 140, 0.2), inset 0 3px 0 rgba(255, 255, 255, 0.45);
-}
-body[data-age-theme='kids'] .sdv-btn { border-radius: 999px; border-width: 3px; --b-rim: #fff; }
-body[data-age-theme='kids'] .sdv-btn--tasks { --b-top: #81d4fa; --b-mid: #29b6f6; --b-bot: #0288d1; --b-depth: #01579b; }
-
-/* ==========================================================================
-   TEEN – comic pop: neon, thick black outlines, hard shadows, stickers
-   ========================================================================== */
-body[data-age-theme='teen'] .sdv {
-    --sdv-bg:
-        radial-gradient(rgba(255, 255, 255, 0.12) 1.3px, transparent 1.5px) 0 0 / 12px 12px,
-        radial-gradient(circle at 10% 15%, rgba(255, 45, 149, 0.6) 0, transparent 35%),
-        radial-gradient(circle at 90% 60%, rgba(0, 229, 255, 0.45) 0, transparent 35%),
-        #141a3a;
-    --paper-ink: #ffffff;
-}
-body[data-age-theme='teen'] .sdv-hero__frame {
-    padding: 0;
-    border-radius: 18px;
-    border: 3px solid #000;
-    background: #000;
-    box-shadow: 7px 7px 0 #ff2d95, 0 0 24px rgba(0, 229, 255, 0.35);
-    transform: rotate(-1.2deg);
-}
-body[data-age-theme='teen'] .sdv-hero__frame::before { display: none; }
-body[data-age-theme='teen'] .sdv-hero__img,
-body[data-age-theme='teen'] .sdv-hero__empty { border-radius: 15px; box-shadow: none; }
-body[data-age-theme='teen'] .sdv-hero__empty { color: #00e5ff; background: radial-gradient(rgba(255, 255, 255, 0.1) 1.3px, transparent 1.5px) 0 0 / 10px 10px, linear-gradient(160deg, #2b2f66, #141a3a); }
-body[data-age-theme='teen'] .sdv-hero__stamp { background: #ffe600; color: #141a3a; border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
-body[data-age-theme='teen'] .sdv-back {
-    border-radius: 12px;
-    border: 3px solid #000;
-    background: #ffe600;
-    color: #000;
-    box-shadow: 4px 4px 0 #000;
-    filter: none;
-}
-body[data-age-theme='teen'] .sdv-back:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #000; }
-body[data-age-theme='teen'] .sdv-card {
-    border-radius: 18px;
-    border: 3px solid #000;
-    background: linear-gradient(160deg, #232a5c, #1a1f47);
-    box-shadow: 7px 7px 0 #00e5ff, 0 0 30px rgba(124, 77, 255, 0.35);
-}
-body[data-age-theme='teen'] .sdv-card::before,
-body[data-age-theme='teen'] .sdv-card::after { display: none; }
-body[data-age-theme='teen'] .sdv-card__ribbon span {
-    clip-path: none;
-    border-radius: 8px;
-    background: #ff2d95;
-    border: 3px solid #000;
-    box-shadow: 3px 3px 0 #000;
-    transform: rotate(-3deg);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-body[data-age-theme='teen'] .sdv-title {
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-title {
     background: none;
-    -webkit-text-fill-color: #fff;
-    color: #fff;
+    color: var(--ui-title);
+    -webkit-text-fill-color: currentColor;
     -webkit-text-stroke: 0;
-    text-shadow: 3px 3px 0 #ff2d95, 0 0 14px rgba(0, 229, 255, 0.8);
+    text-shadow: none;
     filter: none;
 }
-body[data-age-theme='teen'] .sdv-rating { background: #ffe600; border: 2px solid #000; color: #000; box-shadow: 2px 2px 0 #000; }
-body[data-age-theme='teen'] .sdv-desc { color: #cfd6ff; }
-body[data-age-theme='teen'] .sdv-fact {
-    background: rgba(255, 255, 255, 0.06);
-    border: 2px solid #00e5ff;
-    box-shadow: 3px 3px 0 #000;
-    border-radius: 12px;
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-rating {
+    border: 1.5px solid var(--game-border-color);
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent-ink);
+    box-shadow: none;
 }
-body[data-age-theme='teen'] .sdv-fact:nth-child(2n) { border-color: #ff2d95; }
-body[data-age-theme='teen'] .sdv-fact__label { color: #00e5ff; }
-body[data-age-theme='teen'] .sdv-fact__value { color: #fff; }
-body[data-age-theme='teen'] .sdv-fact.is-free .sdv-fact__value { color: #69f0ae; }
-body[data-age-theme='teen'] .sdv-map__title { color: #ffe600; text-shadow: 2px 2px 0 #000, 0 0 12px rgba(255, 230, 0, 0.5); text-transform: uppercase; letter-spacing: 1px; }
-body[data-age-theme='teen'] .sdv-map__title::after { background: linear-gradient(90deg, #ff2d95, #00e5ff); height: 4px; }
-body[data-age-theme='teen'] .sdv-map__frame {
-    padding: 0;
-    border-radius: 18px;
-    border: 3px solid #000;
-    background: #000;
-    box-shadow: 7px 7px 0 #7c4dff, 0 0 26px rgba(0, 229, 255, 0.4);
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-desc { color: var(--st-text-muted); }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-fact {
+    border: 1.5px solid var(--st-border);
+    border-radius: var(--ui-radius);
+    background: var(--st-surface-muted);
+    box-shadow: none;
 }
-body[data-age-theme='teen'] .sdv-map__frame::before { display: none; }
-body[data-age-theme='teen'] .sdv-map__inner { border: 0; border-radius: 15px; }
-body[data-age-theme='teen'] .sdv-actions__plinth {
-    border-radius: 18px;
-    border: 3px solid #000;
-    background: rgba(20, 26, 58, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 -4px 0 #00e5ff, 0 -10px 30px rgba(0, 0, 0, 0.5);
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-fact__label { color: var(--ui-info-ink); }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-fact__value { color: var(--st-text); }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-fact.is-free .sdv-fact__value { color: var(--ui-good-ink); }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-map__title::after { background: var(--game-border-color); opacity: 0.5; }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-btn {
+    border: var(--ui-bw) solid var(--game-border-color);
+    border-radius: var(--ui-radius);
+    background: linear-gradient(180deg, var(--b-top), var(--b-bot));
+    box-shadow: var(--ui-lip);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    animation: none;
 }
-body[data-age-theme='teen'] .sdv-btn {
-    border-radius: 12px;
-    border: 3px solid #000;
-    background: var(--b-mid);
-    box-shadow: 5px 5px 0 #000;
-    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
-}
-body[data-age-theme='teen'] .sdv-btn:active:not(:disabled) { transform: translate(5px, 5px); box-shadow: 0 0 0 #000; }
-body[data-age-theme='teen'] .sdv-btn--checkin.is-ready { --b-mid: #ff2d95; }
-body[data-age-theme='teen'] .sdv-btn--tasks { --b-mid: #00b8d4; }
-body[data-age-theme='teen'] .sdv-btn--checkin.is-done { --b-mid: #00c853; }
-body[data-age-theme='teen'] .sdv-btn--checkin.is-locked { --b-mid: #4b5280; }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-btn--checkin.is-ready { --b-top: var(--ui-primary); --b-bot: var(--ui-primary-deep); }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-btn--tasks { --b-top: var(--ui-info); --b-bot: var(--ui-info-deep); }
+body:is([data-age-theme='kids'], [data-age-theme='teen']) .sdv-btn--checkin.is-done { --b-top: var(--ui-good); --b-bot: var(--ui-good-deep); }
 
 /* ==========================================================================
    ADULT – ink-wash: rice paper, thin wood, serif, vermilion seal
    ========================================================================== */
 body[data-age-theme='adult'] .sdv {
-    --sdv-font: 'Noto Serif', Georgia, serif;
-    --sdv-bg:
-        radial-gradient(70% 30% at 85% 10%, rgba(79, 93, 67, 0.18), transparent 70%),
-        radial-gradient(60% 25% at 10% 90%, rgba(79, 93, 67, 0.15), transparent 70%),
-        linear-gradient(180deg, #f3eee3, #e7dfcd);
     --paper-ink: #3b2a1a;
 }
 body[data-age-theme='adult'] .sdv-hero__frame {
@@ -759,8 +646,6 @@ body[data-age-theme='adult'] .sdv-btn--tasks { --b-top: #6b7b5c; --b-mid: #4f5d4
    SENIOR – large type, high contrast, no motion, labels on everything
    ========================================================================== */
 body[data-age-theme='senior'] .sdv {
-    --sdv-font: 'Be Vietnam Pro', sans-serif;
-    --sdv-bg: #fffaf0;
     --paper-ink: #111827;
 }
 body[data-age-theme='senior'] .sdv *,
@@ -863,4 +748,34 @@ body[data-age-theme='senior'] .sdv-btn--checkin.is-locked { --b-mid: #6b7280; --
 @media (prefers-reduced-motion: reduce) {
     .sdv-btn--checkin.is-ready,
     .sdv-btn--checkin.is-ready .sdv-btn__icon { animation: none; }
+}
+
+/* ==========================================================================
+   NIGHT – dark mode: the paper turns dark, the frames stay
+   ========================================================================== */
+body.dark-theme[data-age-theme] .sdv { --paper-ink: var(--st-text); }
+body.dark-theme[data-age-theme] .sdv-card { background: var(--ui-card); }
+body.dark-theme[data-age-theme='adult'] .sdv-card { box-shadow: inset 0 0 0 6px var(--st-surface), inset 0 0 0 7px var(--game-border-color); }
+body.dark-theme[data-age-theme] .sdv-title {
+    background: none;
+    color: var(--ui-title);
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+    filter: none;
+}
+body.dark-theme[data-age-theme] .sdv-desc,
+body.dark-theme[data-age-theme] .sdv-fact__label { color: var(--st-text-muted); }
+body.dark-theme[data-age-theme] .sdv-fact {
+    background: var(--st-surface-muted);
+    border-color: var(--st-border);
+}
+body.dark-theme[data-age-theme] .sdv-fact__value { color: var(--st-text); }
+body.dark-theme[data-age-theme] .sdv-fact.is-free .sdv-fact__value { color: var(--ui-good-ink); }
+body.dark-theme[data-age-theme] .sdv-map__title { color: var(--ui-title); }
+body.dark-theme[data-age-theme] .sdv-map__title::after { background: var(--game-border-color); }
+body.dark-theme[data-age-theme='senior'] :is(.sdv-back, .sdv-card, .sdv-hero__frame, .sdv-map__frame, .sdv-actions__plinth) { border-color: var(--game-border-color); }
+body.dark-theme[data-age-theme='senior'] :is(.sdv-back, .sdv-actions__plinth) {
+    background: var(--ui-card);
+    color: var(--st-text);
 }

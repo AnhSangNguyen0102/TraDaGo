@@ -281,10 +281,10 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
                 </div>
 
                 <h2 className="login-title">Xác thực OTP</h2>
-                <p style={{ fontSize: '14px', color: '#555', marginBottom: '20px', lineHeight: '1.6', textAlign: 'center' }}>
+                <p style={{ fontSize: '14px', color: 'var(--st-text-muted)', marginBottom: '20px', lineHeight: '1.6', textAlign: 'center' }}>
                     Một mã OTP gồm 6 chữ số đã được gửi đến email <strong>{formData.email}</strong>. Vui lòng nhập mã để kích hoạt tài khoản của bạn.
                 </p>
-                <p style={{ fontSize: '12px', color: '#e74c3c', marginTop: '-15px', marginBottom: '20px', textAlign: 'center', fontStyle: 'italic' }}>
+                <p style={{ fontSize: '12px', color: 'var(--ui-bad-ink)', marginTop: '-15px', marginBottom: '20px', textAlign: 'center', fontStyle: 'italic' }}>
                     * Lưu ý: Nếu không nhận được mã, vui lòng kiểm tra kỹ cả trong hộp thư rác (Spam).
                 </p>
 
@@ -314,7 +314,7 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
 
                 <div className="auth-center-link-row" style={{ marginTop: '20px', fontSize: '14px' }}>
                     {countdown > 0 ? (
-                        <span style={{ color: '#7f8c8d' }}>Gửi lại mã sau {countdown} giây</span>
+                        <span style={{ color: 'var(--st-text-muted)' }}>Gửi lại mã sau {countdown} giây</span>
                     ) : (
                         <span 
                             className="auth-link"
@@ -475,7 +475,7 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
                         />
                     </div>
                 )}
-                <div className="privacy-checkbox-container" style={{ margin: '15px 0', display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '14px', color: '#555', textAlign: 'left' }}>
+                <div className="privacy-checkbox-container" style={{ margin: '15px 0', display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '14px', color: 'var(--st-text-muted)', textAlign: 'left' }}>
                     <input 
                         type="checkbox" 
                         id="privacyPolicy"
@@ -485,10 +485,10 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
                     />
                     <label htmlFor="privacyPolicy" style={{ cursor: 'pointer', lineHeight: '1.5' }}>
                         <div style={{ marginBottom: '4px' }}>
-                            Tôi đồng ý với <button type="button" onClick={() => setShowPolicyModal('privacy')} style={{ background: 'none', border: 'none', padding: 0, color: '#4facfe', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>Chính sách quyền riêng tư</button>
+                            Tôi đồng ý với <button type="button" onClick={() => setShowPolicyModal('privacy')} style={{ background: 'none', border: 'none', padding: 0, color: 'var(--ui-info-ink)', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>Chính sách quyền riêng tư</button>
                         </div>
                         <div>
-                            và <button type="button" onClick={() => setShowPolicyModal('terms')} style={{ background: 'none', border: 'none', padding: 0, color: '#4facfe', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>Điều khoản sử dụng</button>
+                            và <button type="button" onClick={() => setShowPolicyModal('terms')} style={{ background: 'none', border: 'none', padding: 0, color: 'var(--ui-info-ink)', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>Điều khoản sử dụng</button>
                         </div>
                     </label>
                 </div>
@@ -521,7 +521,7 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
                             type="button"
                             onClick={handleGoogleRegister}
                             className="login-button"
-                            style={{ background: '#ffffff', color: '#2c3e50', border: '3px solid #2c3e50', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                            style={{ background: 'var(--ui-card)', color: 'var(--st-text)', border: 'var(--ui-bw) solid var(--game-border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                         >
                             <svg viewBox="0 0 24 24" className="w-4 h-4" style={{ width: '18px', height: '18px' }} fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -576,10 +576,10 @@ const RegisterScreen = ({ onBack, onSwitchToLogin, onRegisterSuccess }) => {
                         >
                             <X size={18} />
                         </button>
-                        <h3 style={{ marginTop: 0, color: '#1a2980', fontSize: '20px', paddingRight: '20px' }}>
+                        <h3 style={{ marginTop: 0, color: 'var(--ui-info-ink)', fontSize: '20px', paddingRight: '20px' }}>
                             {showPolicyModal === 'privacy' ? 'Chính sách quyền riêng tư' : 'Điều khoản sử dụng'}
                         </h3>
-                        <div style={{ maxHeight: '300px', overflowY: 'auto', fontSize: '14px', color: '#555', lineHeight: '1.6', marginTop: '15px', paddingRight: '10px' }}>
+                        <div style={{ maxHeight: '300px', overflowY: 'auto', fontSize: '14px', color: 'var(--st-text-muted)', lineHeight: '1.6', marginTop: '15px', paddingRight: '10px' }}>
                             {showPolicyModal === 'privacy' ? (
                                 <>
                                     <p><strong>1. Thu thập thông tin:</strong> Chúng tôi thu thập thông tin cá nhân của bạn như tên, email khi bạn đăng ký tài khoản.</p>

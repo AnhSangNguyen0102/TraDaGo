@@ -363,7 +363,7 @@ export default function ChatScreen({ user, onRequireLogin }) {
                     <div className="chat-messages-area" ref={messagesAreaRef}>
                         {messages.length === 0 ? (
                             <div className="chat-empty-history text-center">
-                                <Smile size={32} style={{ color: '#a4b0be', marginBottom: '8px' }} />
+                                <Smile size={32} style={{ color: 'var(--st-text-muted)', marginBottom: '8px' }} />
                                 <p>Hãy bắt đầu câu chuyện thú vị với {selectedFriend.name} ngay!</p>
                             </div>
                         ) : (
