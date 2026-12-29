@@ -23,6 +23,9 @@
 
 ---
 
+https://github.com/user-attachments/assets/cf103bbd-607c-48c9-a839-4768f819da98
+
+
 ## 🌏 About
 
 **TraDaGo** is a smart travel app for Vietnam. Pick a city and your interests, and TraDaGo suggests an itinerary of **sights, places to stay and places to eat**. Then it turns the trip into a game: go there in person to check in, complete tasks, open treasure chests, earn **coins** and trade them for vouchers from local businesses.
